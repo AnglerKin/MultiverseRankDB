@@ -1,7 +1,7 @@
 // Vercel serverless proxy: web search results for the compare panel.
 // Backends:
 //   - Brave Search API if BRAVE_API_KEY is set (server-side env var, never exposed to browser)
-//   - otherwise a keyless DuckDuckGo HTML scrape (real result list, title/url/snippet)
+//   - otherwise a keyless Bing search HTML scrape (real result list, title/url/snippet)
 // Frontend calls /api/search?q=... and expects {results:[{title,url,snippet}]}.
 
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36';
@@ -19,11 +19,17 @@ function unescapeHtml(s) {
     .trim();
 }
 
-function decodeDdgHref(href) {
+function decodeBingRedirect(href) {
   if (!href) return '';
-  const m = href.match(/[?&]uddg=([^&]+)/);
-  if (!m) return href.startsWith('//') ? 'https:' + href : href;
-  try { return decodeURIComponent(m[1]); } catch { return href; }
+  const m = href.match(/u=a1([^&]+)/);
+  if (!m) return href;
+  let b = m[1].replace(/-/g, '+').replace(/_/g, '/');
+  while (b.length % 4) b += '=';
+  try {
+    return Buffer.from(b, 'base64').toString('utf8') || href;
+  } catch {
+    return href;
+  }
 }
 
 async function searchBrave(q, num) {
@@ -46,24 +52,27 @@ async function searchBrave(q, num) {
   return results;
 }
 
-async function searchDdg(q, num) {
-  const url = 'https://html.duckduckgo.com/html/?q=' + encodeURIComponent(q);
+async function searchBing(q, num) {
+  const url = 'https://www.bing.com/search?q=' + encodeURIComponent(q) + '&ensearch=1&count=' + num;
   const g = await fetch(url, {
-    headers: { 'User-Agent': UA, 'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8', 'Accept-Language': 'en-US,en;q=0.9', 'Referer': 'https://duckduckgo.com/', 'Upgrade-Insecure-Requests': '1' },
+    headers: { 'User-Agent': UA, 'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8', 'Accept-Language': 'en-US,en;q=0.9', 'Referer': 'https://www.bing.com/' },
     signal: AbortSignal.timeout(8000)
   });
   const html = await g.text();
   if (!g.ok) throw { status: 502, detail: g.status };
 
   const results = [];
-  const titleRe = /<a[^>]+class="result__a"[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g;
-  let tm;
-  while ((tm = titleRe.exec(html)) !== null && results.length < num) {
-    const link = decodeDdgHref(tm[1]);
-    const title = unescapeHtml(tm[2]);
-    const block = html.slice(tm.index, tm.index + 4000);
-    const sm = block.match(/<a[^>]+class="result__snippet"[^>]*>([\s\S]*?)<\/a>/);
-    const snippet = sm ? unescapeHtml(sm[1]) : '';
+  const blockRe = /<li class="b_algo"[\s\S]*?<\/li>/g;
+  let bm;
+  while ((bm = blockRe.exec(html)) !== null && results.length < num) {
+    const block = bm[0];
+    const hm = block.match(/<h2><a[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/);
+    if (!hm) continue;
+    const link = decodeBingRedirect(unescapeHtml(hm[1]));
+    const title = unescapeHtml(hm[2]);
+    const pm = block.match(/<p[^>]*>([\s\S]*?)<\/p>/);
+    let snippet = pm ? unescapeHtml(pm[1]) : '';
+    snippet = snippet.replace(/\s*Read more\s*$/i, '').trim();
     if (link && title) results.push({ title, url: link, snippet });
   }
   return results;
@@ -79,7 +88,7 @@ export default async function handler(req, res) {
 
   try {
     const num = 5;
-    const results = process.env.BRAVE_API_KEY ? await searchBrave(q, num) : await searchDdg(q, num);
+    const results = process.env.BRAVE_API_KEY ? await searchBrave(q, num) : await searchBing(q, num);
     res.statusCode = 200;
     return res.end(JSON.stringify({ results }));
   } catch (e) {

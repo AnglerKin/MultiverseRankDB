@@ -167,3 +167,13 @@ h1{font-size:26px}
 .bio p{margin:4px 0}
 .cmp-ability{font-size:12px;color:var(--muted);margin-top:8px}
 .score-sub{color:var(--muted);font-size:11px;margin-left:6px}
+.cmp-web{display:flex;flex-direction:column;gap:12px}
+.web-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.web-group{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
+.web-group-title{font-weight:700;font-size:13px;margin-bottom:8px}
+.web-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.web-list a{color:var(--accent);font-size:13px;font-weight:600}
+.web-list p{font-size:12px;color:var(--muted);margin:3px 0 0;line-height:1.5}
+.web-empty{color:var(--muted);font-size:12.5px}
+.web-note{color:var(--muted);font-size:11.5px;margin-top:8px}
+@media(max-width:760px){.web-grid{grid-template-columns:1fr}}

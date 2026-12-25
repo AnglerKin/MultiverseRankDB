@@ -421,8 +421,16 @@ function scenarioOf(r){
   return s.length?s.join(sep):(lang==='en'?'favorable terrain and timing':'有利场地与时机');
 }
 function aiPrompt(a,b){
-  const line=r=>`${enName(r)}（${r.version||''}，${r.tier}）：能力 ${r.ability||''}${(r.powers&&r.powers.length)?'；手段 '+r.powers.join('；'):''}${r.note?'；备注 '+r.note:''}${r.peer?'；对位 '+r.peer:''}`;
-  return `${line(a)}\n${line(b)}\n请按漫画/正史设定对比双方：背景、核心能力、版本形态、力量/速度/耐久/能量/技巧/规则现实、克制关系、各自取胜与落败条件、估算胜率，并说明在什么剧情/临场条件下哪一方可能翻盘。`;
+  const en=lang==='en';
+  const line=r=>{
+    const nm=dispName(r);
+    if(en) return `${nm} (${r.version||''}, ${r.tier}): abilities ${r.ability||''}${(r.powers&&r.powers.length)?'; moves '+r.powers.join(';'):''}${r.note?'; note '+r.note:''}${r.peer?'; peer '+r.peer:''}`;
+    return `${nm}（${r.version||''}，${r.tier}）：能力 ${r.ability||''}${(r.powers&&r.powers.length)?'；手段 '+r.powers.join('；'):''}${r.note?'；备注 '+r.note:''}${r.peer?'；'+r.peer:''}`;
+  };
+  const ask=en
+    ? 'Compare both by canon/comic setting: background, core abilities, version/form, strength/speed/durability/energy/skill/reality, counters, each side\'s winning and losing conditions, estimated win rate, and under which story/field conditions either side could turn it around. Answer in English.'
+    : '请按漫画/正史设定对比双方：背景、核心能力、版本形态、力量/速度/耐久/能量/技巧/规则现实、克制关系、各自取胜与落败条件、估算胜率，并说明在什么剧情/临场条件下哪一方可能翻盘。请用中文回答。';
+  return `${line(a)}\n${line(b)}\n${ask}`;
 }
 
 function renderCompare(){
@@ -480,7 +488,9 @@ function renderCompare(){
   const abilityBrief=r=>{const p=featList(r);return p.length>46?p.slice(0,46)+'…':p;};
   const settingLine=t('settingCompare',{a:dispName(a),aAb:esc(abilityBrief(a)),b:dispName(b),bAb:esc(abilityBrief(b)),assump:t('assumption')});
 
-  const gq=encodeURIComponent(`${enName(a)} vs ${enName(b)} powerscaling feats who wins`);
+  const gq=lang==='en'
+    ? encodeURIComponent(`${enName(a)} vs ${enName(b)} powerscaling feats who wins`)
+    : encodeURIComponent(`${dispName(a)} 和 ${dispName(b)} 谁更强 战力对比 设定 战绩 谁赢`);
   const dp=encodeURIComponent(aiPrompt(a,b));
   cmpResult.innerHTML=`
     <div class="cmp-grid ${cls}">

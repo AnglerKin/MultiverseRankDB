@@ -11,16 +11,20 @@
   <header class="top">
     <div class="top-row">
       <div>
-        <h1>跨体系战力排行榜</h1>
-        <p class="sub">Marvel · DC · 日漫 · 神话 · 变形金刚 · 游戏影视 跨体系实力对照（内部参考排名）</p>
+        <h1 id="siteTitle">跨体系战力排行榜</h1>
+        <p id="siteSub" class="sub">Marvel · DC · 日漫 · 神话 · 变形金刚 · 游戏影视 跨体系实力对照（内部参考排名）</p>
       </div>
-      <button id="cmpToggle" class="btn btn-primary" type="button">⚔ 战力对比</button>
+      <div class="top-actions">
+        <button id="langToggle" class="btn btn-ghost" type="button">EN</button>
+        <button id="cmpToggle" class="btn btn-primary" type="button">⚔ 战力对比</button>
+      </div>
     </div>
     <div class="filters">
       <input id="search" type="search" placeholder="搜索角色 / 体系…" autocomplete="off">
       <select id="tierFilter"><option value="">全部梯队</option></select>
       <select id="sysFilter"><option value="">全部体系</option></select>
     </div>
+    <p id="legend" class="legend"></p>
   </header>
 
   <section id="cmpPanel" class="cmp-panel hidden">

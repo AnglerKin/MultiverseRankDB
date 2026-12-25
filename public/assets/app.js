@@ -8,23 +8,127 @@ const modal = document.getElementById('modal');
 const modalBody = document.getElementById('modalBody');
 const toast = document.getElementById('toast');
 
+// ---------- i18n ----------
+const I18N = {
+  zh: {
+    title: '跨体系战力排行榜',
+    sub: 'Marvel · DC · 日漫 · 神话 · 变形金刚 · 游戏影视 跨体系实力对照（内部参考排名）',
+    compare: '⚔ 战力对比',
+    searchPh: '搜索角色 / 体系…',
+    allTiers: '全部梯队',
+    allSystems: '全部体系',
+    total: '共 {n} 名',
+    background: '故事背景',
+    abilities: '核心能力',
+    source: '原作 / 漫画',
+    media: '电影 / 动画 / 游戏改编',
+    peer: '同级对位',
+    rank: '档位',
+    note: '备注',
+    related: '关联角色',
+    figure: '量产人偶',
+    totalPower: '综合战力',
+    headToHead: '六维逐项对比',
+    process: '对比过程与结论',
+    external: '核对真实战绩 / 设定依据（外部检索）：',
+    google: '🔍 Google 检索对比',
+    gemini: '🤖 AI 对话核对（Gemini）',
+    wishlist: '待添加清单',
+    notIn: '尚未收录进当前排行榜',
+    addWish: '加入待添加清单',
+    addedWish: '已在清单中',
+    close: '关闭',
+    wishToast: '已把「{n}」记入待添加清单',
+    wishExist: '该角色已在待添加清单中',
+    wiki: '📖 Wiki 资料',
+    legend: '评分锚点：普通人 5 · 凡人巅峰 25 · 超级英雄 100 · 行星级 300 · 宇宙级 500 · 本源 1000',
+    cmpVerdict: '综合占优',
+    cmpTie: '双方综合战力持平',
+    cmpGap: '分差 {n}',
+    cmpTie2: '平局',
+    tierNoteSame: '二者处于同一梯队档位区间',
+    tierNoteAbove: '{a} 梯队高于 {b}',
+    axesLead: '分项领先：{a} 在 {ax} 领先；{b} 在 {bx} 领先。',
+    judge: '综合判断：{w} 凭借 {ax} 占优；{l} 需依靠特定剧情、装备或形态口径才可能反超。',
+    hax: '「规则/现实」维度差距较大，hax / 权能可能在实战中颠覆纯数值排序，需结合具体剧情口径判断。',
+    hax2: '双方规则权能差距不大，数值对比参考性相对更高。',
+    cmpNote: '注：本站为纯静态页面，不做服务端实时 AI 推理；综合分值以「普通人=5」为锚点按梯队与角色设定关键词生成，分项为 0–100 相对评级，仅供同口径参考，不代表实战必胜。影视 / 漫画战绩请以上述外部检索为准。',
+    noMatch: '没有匹配的角色'
+  },
+  en: {
+    title: 'Multiverse Power Rankings',
+    sub: 'Cross-franchise power comparison (Marvel · DC · Anime · Mythology · Transformers · Games/Film) — reference ranking',
+    compare: '⚔ Versus',
+    searchPh: 'Search character / franchise…',
+    allTiers: 'All tiers',
+    allSystems: 'All franchises',
+    total: '{n} characters',
+    background: 'Background',
+    abilities: 'Abilities',
+    source: 'Source / Comics',
+    media: 'Film / Anime / Game',
+    peer: 'Peer',
+    rank: 'Rank',
+    note: 'Notes',
+    related: 'Related characters',
+    figure: 'Figure',
+    totalPower: 'Total power',
+    headToHead: 'Head-to-head by axis',
+    process: 'Comparison process & verdict',
+    external: 'Verify feats / canon (external):',
+    google: '🔍 Google search',
+    gemini: '🤖 Ask Gemini',
+    wishlist: 'Wishlist',
+    notIn: 'Not in the current ranking yet',
+    addWish: 'Add to wishlist',
+    addedWish: 'Already in wishlist',
+    close: 'Close',
+    wishToast: 'Added “{n}” to your wishlist',
+    wishExist: 'Already in wishlist',
+    wiki: '📖 Wiki',
+    legend: 'Score anchors: civilian 5 · peak human 25 · superhero 100 · planetary 300 · cosmic 500 · origin 1000',
+    cmpVerdict: 'takes the edge',
+    cmpTie: 'Overall tie',
+    cmpGap: 'gap {n}',
+    cmpTie2: 'tie',
+    tierNoteSame: 'Both are in the same tier band',
+    tierNoteAbove: '{a} tier is above {b}',
+    axesLead: 'Axis lead: {a} leads in {ax}; {b} leads in {bx}.',
+    judge: 'Verdict: {w} takes the edge on {ax}; {l} would need a specific story, item or form to overturn it.',
+    hax: 'The Reality/Hax gap is large; hax / authority may overturn raw numbers in canon and must be judged per storyline.',
+    hax2: 'Reality/hax levels are close; the numeric comparison is more reliable.',
+    cmpNote: 'Note: this is a static site with no server-side AI. The total score is anchored to “civilian = 5” and generated from tier + canon keywords; axes are 0–100 relative ratings. Reference only, not a guaranteed win. Check external sources for feats.',
+    noMatch: 'No matching character'
+  }
+};
+
+let lang = localStorage.getItem('mr_lang') || 'zh';
+if (!I18N[lang]) lang = 'zh';
+function t(key, vars) {
+  let s = (I18N[lang][key] || I18N.zh[key] || key);
+  if (vars) Object.keys(vars).forEach(k => { s = s.replace('{' + k + '}', vars[k]); });
+  return s;
+}
+
 const TIER_ORDER = ['T0','T1','T2','T2.5','T3','T4','T5','T6','T7'];
 const TIER_DESC = {
-  T0:'叙事/本源层', T1:'宇宙级 / 法庭级', T2:'宇宙实体 / 顶级概念', 'T2.5':'亚全能 / 改写现实',
-  T3:'单体宇宙顶级', T4:'行星·强者级', T5:'英雄天花板', T6:'常规英雄 / 中坚', T7:'杂兵 / 低层'
+  zh: { T0:'叙事/本源层', T1:'宇宙级 / 法庭级', T2:'宇宙实体 / 顶级概念', 'T2.5':'亚全能 / 改写现实', T3:'单体宇宙顶级', T4:'行星·强者级', T5:'英雄天花板', T6:'常规英雄 / 中坚', T7:'杂兵 / 低层' },
+  en: { T0:'Narrative / Origin', T1:'Cosmic / Tribunal', T2:'Cosmic entity / concept', 'T2.5':'Near-omnipotent / reality warp', T3:'Top of a universe', T4:'Planetary powerhouse', T5:'Hero ceiling', T6:'Regular hero / mid-tier', T7:'Fodder / low-tier' }
 };
 const AXES = [
-  ['pow','力量','物理蛮力与力量级'],
-  ['spe','速度','移动 / 反应速度'],
-  ['dur','耐久','耐久度与恢复力'],
-  ['enr','能量','能量输出与远程投射'],
-  ['int','技巧','战斗技巧与策略头脑'],
-  ['real','规则/现实','规则权能 / 现实改写（hax）']
+  ['pow','力量','物理蛮力与力量级','Strength','Raw physical strength'],
+  ['spe','速度','移动 / 反应速度','Speed','Movement / reaction speed'],
+  ['dur','耐久','耐久度与恢复力','Durability','Stamina & recovery'],
+  ['enr','能量','能量输出与远程投射','Energy','Energy projection / output'],
+  ['int','技巧','战斗技巧与策略头脑','Skill','Combat skill & tactics'],
+  ['real','规则/现实','规则权能 / 现实改写（hax）','Reality','Hax / reality warping']
 ];
 
 function uniq(arr){return [...new Set(arr)].filter(Boolean).sort();}
 function esc(s){return (s||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
 function findByName(n){return RANK_DATA.find(r=>r.name===n);}
+function enName(r){const m=(r.name||'').match(/[A-Za-z][A-Za-z0-9 .'-]*/g);const en=(m||[]).map(x=>x.trim()).filter(x=>x.length>=2).join(' ');return en||r.name;}
+function dispName(r){return lang==='en'?enName(r):r.name;}
 
 const systems = uniq(RANK_DATA.map(r=>r.system));
 systems.forEach(s=>{const o=document.createElement('option');o.value=s;o.textContent=s;sysFilter.appendChild(o);});
@@ -37,23 +141,25 @@ const ordered = RANK_DATA.slice().sort((a,b)=>{
   return (parseInt(a.rank)||0)-(parseInt(b.rank)||0);
 });
 
-// 梯队内序号（按完整榜单的 canonical 顺序编号，筛选不改变序号）
 const seqMap = {};
 TIER_ORDER.forEach(t=>{
   ordered.filter(r=>r.tier===t).forEach((r,i)=>{seqMap[r.name]=i+1;});
 });
 
+function axisLabel(k){const a=AXES.find(x=>x[0]===k);return lang==='en'?a[3]:a[1];}
+function axisReason(k){const a=AXES.find(x=>x[0]===k);return lang==='en'?a[4]:a[2];}
+
 function axisBars(score){
-  return AXES.map(([k,label])=>{
+  return AXES.map(([k,label,,enL])=>{
     const v=score[k]||0;
-    return `<div class="bar-row"><span class="bar-label">${label}</span>
+    return `<div class="bar-row"><span class="bar-label">${lang==='en'?enL:label}</span>
       <span class="bar-track"><span class="bar-fill" style="width:${v}%"></span></span>
       <span class="bar-val">${v}</span></div>`;
   }).join('');
 }
 
 function scoreLine(r){
-  return `<div class="score-line"><span class="score-total">综合 <b>${r.score.total}</b></span></div>`;
+  return `<div class="score-line"><span class="score-total">${t('totalPower')} <b>${r.score.total}</b></span></div>`;
 }
 
 function render(){
@@ -64,25 +170,25 @@ function render(){
     if(q){const hay=(r.name+' '+r.system+' '+r.version+' '+r.ability).toLowerCase();if(!hay.includes(q))return false;}
     return true;
   });
-  count.textContent=`共 ${rows.length} 名`;
+  count.textContent=t('total',{n:rows.length});
   board.innerHTML='';
-  TIER_ORDER.forEach(t=>{
-    const list=rows.filter(r=>r.tier===t);
+  TIER_ORDER.forEach(tier=>{
+    const list=rows.filter(r=>r.tier===tier);
     if(!list.length) return;
     const sec=document.createElement('section');
-    sec.className='tier tier-'+t.replace('.','\\.');
+    sec.className='tier tier-'+tier.replace('.','\\.');
     const head=document.createElement('div'); head.className='tier-head';
-    head.innerHTML=`<h2>${t}</h2><span class="desc">${TIER_DESC[t]||''}</span>`;
+    head.innerHTML=`<h2>${tier}</h2><span class="desc">${TIER_DESC[lang][tier]||''}</span>`;
     sec.appendChild(head);
     const grid=document.createElement('div'); grid.className='grid';
     list.forEach(r=>{
       const card=document.createElement('article'); card.className='card';
       card.dataset.name=r.name;
-      const av=r.av?`<img class="av" src="${r.av}" alt="${esc(r.name)}" loading="lazy">`:`<div class="av"></div>`;
-      const ty=r.ty?`<div class="toyline"><img src="${r.ty}" alt="玩具" loading="lazy"><span>量产人偶</span></div>`:'';
+      const av=r.av?`<img class="av" src="${r.av}" alt="${esc(dispName(r))}" loading="lazy">`:`<div class="av"></div>`;
+      const ty=r.ty?`<div class="toyline"><img src="${r.ty}" alt="figure" loading="lazy"><span>${t('figure')}</span></div>`:'';
       card.innerHTML=`${av}
         <div class="body">
-          <div class="name">${esc(r.name)}</div>
+          <div class="name">${esc(dispName(r))}</div>
           <div class="badges"><span class="badge sys">${esc(r.system)}</span><span class="badge seq">#${seqMap[r.name]}</span><span class="badge">${esc(r.version)}</span></div>
           ${scoreLine(r)}
           <p class="ability">${esc(r.ability)}</p>
@@ -93,7 +199,7 @@ function render(){
     });
     sec.appendChild(grid); board.appendChild(sec);
   });
-  if(!board.children.length){board.innerHTML='<div class="empty">没有匹配的角色</div>';}
+  if(!board.children.length){board.innerHTML=`<div class="empty">${t('noMatch')}</div>`;}
 }
 
 // ---------- Detail modal ----------
@@ -107,34 +213,40 @@ function relChip(name, matched){
   return el;
 }
 
+function bioParagraphs(r){
+  const bio=r.bio||r.story||r.ability||'';
+  return bio.split(/(?<=。)/).map(x=>x.trim()).filter(Boolean).map(x=>`<p>${esc(x)}</p>`).join('');
+}
+
 function openDetail(name){
   const r=findByName(name); if(!r) return;
   const seq=seqMap[name]||'-';
-  const av=r.av?`<img class="modal-av" src="${r.av}" alt="${esc(r.name)}">`:`<div class="modal-av empty"></div>`;
-  const ty=r.ty?`<div class="meta"><b>量产人偶：</b><img class="toy-mini" src="${r.ty}" alt="玩具"></div>`:'';
+  const av=r.av?`<img class="modal-av" src="${r.av}" alt="${esc(dispName(r))}">`:`<div class="modal-av empty"></div>`;
+  const ty=r.ty?`<div class="meta"><b>${t('figure')}：</b><img class="toy-mini" src="${r.ty}" alt="figure"></div>`:'';
   const rels=(r.rels||[]).map(n=>relChip(n,true));
   const miss=(r.missingRels||[]).map(n=>relChip(n,false));
-  const comics=(r.comics||[]).length?`<div class="modal-section"><b>原作 / 漫画</b><ul class="media-list">${r.comics.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:'';
-  const films=(r.films||[]).length?`<div class="modal-section"><b>电影 / 动画 / 游戏改编</b><ul class="media-list">${r.films.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:'';
+  const comics=(r.comics||[]).length?`<div class="modal-section"><b>${t('source')}</b><ul class="media-list">${r.comics.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:'';
+  const films=(r.films||[]).length?`<div class="modal-section"><b>${t('media')}</b><ul class="media-list">${r.films.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:'';
+  const powers=(r.powers&&r.powers.length)?`<ul class="media-list">${r.powers.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:(r.ability?`<p>${esc(r.ability)}</p>`:'—');
   modalBody.innerHTML=`
     <div class="modal-head">${av}
       <div>
-        <div class="modal-name">${esc(r.name)}</div>
-        <div class="badges"><span class="badge sys">${esc(r.system)}</span><span class="badge">${esc(r.version)}</span><span class="badge">${r.tier} · 梯队内 #${seq} · 档位 ${esc(r.rank)}</span></div>
-        <div class="score-line big"><span class="score-total">综合战力 <b>${r.score.total}</b> / 1000</span></div>
+        <div class="modal-name">${esc(dispName(r))}</div>
+        <div class="badges"><span class="badge sys">${esc(r.system)}</span><span class="badge">${esc(r.version)}</span><span class="badge">${r.tier} · #${seq} · ${t('rank')} ${esc(r.rank)}</span></div>
+        <div class="score-line big"><span class="score-total">${t('totalPower')} <b>${r.score.total}</b> / 1000</span></div>
+        ${r.wiki?`<a class="btn wiki-btn" href="${esc(r.wiki)}" target="_blank" rel="noopener">${t('wiki')}</a>`:''}
       </div>
     </div>
     <div class="modal-score">${axisBars(r.score)}</div>
-    <div class="modal-section"><b>故事背景</b><p>${esc(r.story||r.ability)}</p></div>
-    <div class="modal-section"><b>核心能力</b><p>${esc(r.ability)||'—'}</p></div>
+    <div class="modal-section"><b>${t('background')}</b><div class="bio">${bioParagraphs(r)}</div></div>
+    <div class="modal-section"><b>${t('abilities')}</b>${powers}</div>
     ${comics}
     ${films}
-    ${r.peer?`<div class="modal-section"><b>同级对位</b><p>${esc(r.peer)}</p></div>`:''}
-    ${r.note?`<div class="modal-section"><b>备注</b><p>${esc(r.note)}</p></div>`:''}
+    ${r.peer?`<div class="modal-section"><b>${t('peer')}</b><p>${esc(r.peer)}</p></div>`:''}
+    ${r.note?`<div class="modal-section"><b>${t('note')}</b><p>${esc(r.note)}</p></div>`:''}
     ${ty}
-    ${rels.length||miss.length?`<div class="modal-section"><b>关联角色</b><div class="chips">${rels.map(c=>c.outerHTML).join('')}${miss.map(c=>c.outerHTML).join('')}</div></div>`:''}
+    ${rels.length||miss.length?`<div class="modal-section"><b>${t('related')}</b><div class="chips">${rels.map(c=>c.outerHTML).join('')}${miss.map(c=>c.outerHTML).join('')}</div></div>`:''}
   `;
-  // rebind relation chips (outerHTML strips listeners)
   modalBody.querySelectorAll('.chip-link').forEach((c,i)=>{const n=r.rels[i];c.addEventListener('click',()=>openDetail(n));});
   let mi=0; modalBody.querySelectorAll('.chip-add').forEach(c=>{const n=r.missingRels[mi++];c.addEventListener('click',()=>openAddPrompt(n));});
   modal.classList.remove('hidden');
@@ -145,17 +257,17 @@ function openAddPrompt(name){
   const already=wish.includes(name);
   modalBody.innerHTML=`
     <div class="modal-head"><div class="modal-av empty">?</div>
-      <div><div class="modal-name">${esc(name)}</div><div class="meta">尚未收录进当前排行榜</div></div>
+      <div><div class="modal-name">${esc(name)}</div><div class="meta">${t('notIn')}</div></div>
     </div>
-    <div class="modal-section"><p>「${esc(name)}」目前不在战力榜中。是否加入<b>待添加清单</b>，方便后续补录？</p></div>
+    <div class="modal-section"><p>「${esc(name)}」${t('notIn')}。</p></div>
     <div class="modal-actions">
-      <button id="wishAdd" class="btn btn-primary" type="button">${already?'已在清单中':'加入待添加清单'}</button>
-      <button class="btn btn-ghost" data-close type="button">关闭</button>
+      <button id="wishAdd" class="btn btn-primary" type="button">${already?t('addedWish'):t('addWish')}</button>
+      <button class="btn btn-ghost" data-close type="button">${t('close')}</button>
     </div>`;
   const addBtn=document.getElementById('wishAdd');
   addBtn.addEventListener('click',()=>{
-    if(!already){wish.push(name);saveWishlist(wish);showToast(`已把「${name}」记入待添加清单`);}
-    else showToast('该角色已在待添加清单中');
+    if(!already){wish.push(name);saveWishlist(wish);showToast(t('wishToast',{n:name}));}
+    else showToast(t('wishExist'));
     openAddPrompt(name);
   });
   modal.classList.remove('hidden');
@@ -170,40 +282,44 @@ const cmpPanel=document.getElementById('cmpPanel');
 const cmpA=document.getElementById('cmpA'), cmpB=document.getElementById('cmpB');
 const cmpResult=document.getElementById('cmpResult');
 
-ordered.forEach(r=>{
-  const oa=document.createElement('option');oa.value=r.name;oa.textContent=`${r.tier} · #${seqMap[r.name]} · ${r.name}`;cmpA.appendChild(oa);
-  const ob=document.createElement('option');ob.value=r.name;ob.textContent=`${r.tier} · #${seqMap[r.name]} · ${r.name}`;cmpB.appendChild(ob);
-});
+function fillOptions(sel){
+  sel.innerHTML='';
+  ordered.forEach(r=>{
+    const o=document.createElement('option');o.value=r.name;o.textContent=`${r.tier} · #${seqMap[r.name]} · ${dispName(r)}`;sel.appendChild(o);
+  });
+}
+fillOptions(cmpA); fillOptions(cmpB);
 cmpA.value=ordered[0].name; cmpB.value=ordered[Math.min(1,ordered.length-1)].name;
 
 function cmpCard(r, side){
   if(!r) return '<div class="cmp-card empty">未选择</div>';
-  const av=r.av?`<img class="cmp-av" src="${r.av}" alt="${esc(r.name)}">`:`<div class="cmp-av empty"></div>`;
+  const av=r.av?`<img class="cmp-av" src="${r.av}" alt="${esc(dispName(r))}">`:`<div class="cmp-av empty"></div>`;
   return `<div class="cmp-card ${side}">
     ${av}
-    <div class="cmp-name">${esc(r.name)}</div>
+    <div class="cmp-name">${esc(dispName(r))}</div>
     <div class="badges"><span class="badge sys">${esc(r.system)}</span><span class="badge">${r.tier} · #${seqMap[r.name]}</span></div>
     <div class="cmp-total">${r.score.total}<span>/1000</span></div>
     <div class="cmp-bars">${axisBars(r.score)}</div>
+    <p class="cmp-ability">${esc(r.ability)}</p>
   </div>`;
 }
 
 // 逐项六维对比行
 function axisVs(a,b){
-  return AXES.map(([k,label,reason])=>{
+  return AXES.map(([k,label,,enL])=>{
     const va=a.score[k]||0, vb=b.score[k]||0;
     const d=va-vb;
-    let cls='tie', lead='持平';
-    if(d>0){cls='lead-a';lead=`${esc(a.name)} 领先`;}
-    else if(d<0){cls='lead-b';lead=`${esc(b.name)} 领先`;}
+    let cls='tie', lead=lang==='en'?'Tied':'持平';
+    if(d>0){cls='lead-a';lead=`${esc(dispName(a))} ${lang==='en'?'leads':'领先'}`;}
+    else if(d<0){cls='lead-b';lead=`${esc(dispName(b))} ${lang==='en'?'leads':'领先'}`;}
     const gap=Math.abs(d);
-    const gapTxt=gap>=20?'显著领先':(gap>0?'小幅领先':'持平');
-    const why=d>0?`${esc(a.name)} 在${reason}领先 ${gap} 点（${gapTxt}）`
-      :d<0?`${esc(b.name)} 在${reason}领先 ${gap} 点（${gapTxt}）`
-      :`双方在${reason}持平`;
+    const gapTxt=gap>=20?(lang==='en'?'clear lead':'显著领先'):(gap>0?(lang==='en'?'slight edge':'小幅领先'):(lang==='en'?'tie':'持平'));
+    const why=d>0?`${esc(dispName(a))} ${lang==='en'?'leads in ':'在'}${axisReason(k)}${gap?` ${gap} 点（${gapTxt}）`:''}`
+      :d<0?`${esc(dispName(b))} ${lang==='en'?'leads in ':'在'}${axisReason(k)}${gap?` ${gap} 点（${gapTxt}）`:''}`
+      :`${lang==='en'?'Both tie on ':'双方在'}${axisReason(k)}`;
     return `<div class="axis-vs ${cls}">
       <span class="axis-num">${va}</span>
-      <div class="axis-mid"><span class="axis-label">${label}</span><span class="axis-why">${why}</span></div>
+      <div class="axis-mid"><span class="axis-label">${lang==='en'?enL:label}</span><span class="axis-why">${why}</span></div>
       <span class="axis-num">${vb}</span>
     </div>`;
   }).join('');
@@ -213,64 +329,83 @@ function renderCompare(){
   const a=findByName(cmpA.value), b=findByName(cmpB.value);
   if(!a||!b){cmpResult.innerHTML='';return;}
   let verdict, cls='';
-  if(a.score.total>b.score.total){verdict=`${a.name} 综合占优`;cls='win-a';}
-  else if(b.score.total>a.score.total){verdict=`${b.name} 综合占优`;cls='win-b';}
-  else{verdict='双方综合战力持平';cls='tie';}
+  if(a.score.total>b.score.total){verdict=`${dispName(a)} ${t('cmpVerdict')}`;cls='win-a';}
+  else if(b.score.total>a.score.total){verdict=`${dispName(b)} ${t('cmpVerdict')}`;cls='win-b';}
+  else{verdict=t('cmpTie');cls='tie';}
   const gap=Math.abs(a.score.total-b.score.total);
 
-  // 统计各轴领先情况
   let leadA=0, leadB=0, axesA=[], axesB=[];
-  AXES.forEach(([k,label])=>{
+  AXES.forEach(([k,label, ,enL])=>{
     const d=(a.score[k]||0)-(b.score[k]||0);
-    if(d>0){leadA++;axesA.push(label);} else if(d<0){leadB++;axesB.push(label);}
+    const lx=lang==='en'?enL:label;
+    if(d>0){leadA++;axesA.push(lx);} else if(d<0){leadB++;axesB.push(lx);}
   });
   const ta=TIER_ORDER.indexOf(a.tier), tb=TIER_ORDER.indexOf(b.tier);
-  const tierNote = ta===tb ? '二者处于同一梯队档位区间'
-    : ta<tb ? `${a.tier} 梯队高于 ${b.tier}` : `${b.tier} 梯队高于 ${a.tier}`;
+  const tierNote = ta===tb ? t('tierNoteSame')
+    : ta<tb ? t('tierNoteAbove',{a:a.tier,b:b.tier}) : t('tierNoteAbove',{a:b.tier,b:a.tier});
   const winner = a.score.total>=b.score.total?a:b;
   const loser = winner===a?b:a;
   const dominant = winner===a?axesA:axesB;
   const realGap=Math.abs((a.score.real||0)-(b.score.real||0));
-  const haxNote = realGap>=15 ? '「规则/现实」维度差距较大，hax / 权能可能在实战中颠覆纯数值排序，需结合具体剧情口径判断。'
-    : '双方规则权能差距不大，数值对比参考性相对更高。';
+  const haxNote = realGap>=15 ? t('hax') : t('hax2');
 
-  const gq=encodeURIComponent(`${a.name} vs ${b.name} powerscaling feats who wins`);
-  const aiq=encodeURIComponent(`对比「${a.name}」与「${b.name}」的实力、能力配置与战绩，谁更强？请分维度说明理由。`);
+  const gq=encodeURIComponent(`${enName(a)} vs ${enName(b)} powerscaling feats who wins`);
+  const aiq=encodeURIComponent(`${lang==='en'?'Compare':'对比'} ${enName(a)} and ${enName(b)}: powers, abilities and feats, who wins? Explain by axis.`);
   cmpResult.innerHTML=`
     <div class="cmp-grid ${cls}">
       ${cmpCard(a,'a')}
-      <div class="cmp-mid"><div class="cmp-verdict">${verdict}</div><div class="cmp-gap">${gap?`分差 ${gap}`:'平局'}</div></div>
+      <div class="cmp-mid"><div class="cmp-verdict">${verdict}</div><div class="cmp-gap">${gap?t('cmpGap',{n:gap}):t('cmpTie2')}</div></div>
       ${cmpCard(b,'b')}
     </div>
 
     <div class="cmp-section">
-      <h3>六维逐项对比</h3>
-      <div class="axis-head"><span>${esc(a.name)}</span><span>维度 / 依据</span><span>${esc(b.name)}</span></div>
+      <h3>${t('headToHead')}</h3>
+      <div class="axis-head"><span>${esc(dispName(a))}</span><span>${lang==='en'?'Axis / basis':'维度 / 依据'}</span><span>${esc(dispName(b))}</span></div>
       ${axisVs(a,b)}
     </div>
 
     <div class="cmp-section">
-      <h3>对比过程与结论</h3>
+      <h3>${t('process')}</h3>
       <ul class="analysis-list">
-        <li>${tierNote}；综合总分 ${a.score.total} : ${b.score.total}，${gap?`分差 ${gap}`:'完全持平'}。</li>
-        <li>分项领先：${esc(a.name)} 在 ${axesA.length?axesA.join('、'):'无'} 领先；${esc(b.name)} 在 ${axesB.length?axesB.join('、'):'无'} 领先。</li>
-        <li>综合判断：${esc(winner.name)} 凭借 ${dominant.length?dominant.join('、'):'更均衡的配置'} 占优；${esc(loser.name)} 需依靠特定剧情、装备或形态口径才可能反超。</li>
+        <li>${tierNote}；${lang==='en'?'total':'综合总分'} ${a.score.total} : ${b.score.total}，${gap?`${t('cmpGap',{n:gap})}`:t('cmpTie2')}。</li>
+        <li>${t('axesLead',{a:dispName(a),ax:axesA.length?axesA.join('、'):(lang==='en'?'none':'无'),b:dispName(b),bx:axesB.length?axesB.join('、'):(lang==='en'?'none':'无')})}</li>
+        <li>${t('judge',{w:dispName(winner),ax:dominant.length?dominant.join('、'):(lang==='en'?'balanced loadout':'更均衡的配置'),l:dispName(loser)})}</li>
         <li>${haxNote}</li>
       </ul>
     </div>
 
     <div class="cmp-search">
-      <span class="cmp-search-label">核对真实战绩 / 设定依据（外部检索）：</span>
-      <a class="btn" href="https://www.google.com/search?q=${gq}" target="_blank" rel="noopener">🔍 Google 检索对比</a>
-      <a class="btn btn-primary" href="https://gemini.google.com/?q=${aiq}" target="_blank" rel="noopener">🤖 AI 对话核对（Gemini）</a>
+      <span class="cmp-search-label">${t('external')}</span>
+      <a class="btn" href="https://www.google.com/search?q=${gq}" target="_blank" rel="noopener">${t('google')}</a>
+      <a class="btn btn-primary" href="https://gemini.google.com/?q=${aiq}" target="_blank" rel="noopener">${t('gemini')}</a>
     </div>
-    <p class="cmp-note">注：本站为纯静态页面，不做服务端实时 AI 推理；分值为按梯队与档位生成的综合估算，仅供同口径参考，不代表实战必胜。影视 / 漫画战绩请以上述外部检索为准。`;
+    <p class="cmp-note">${t('cmpNote')}`;
 }
 
 document.getElementById('cmpToggle').addEventListener('click',()=>{cmpPanel.classList.toggle('hidden');renderCompare();});
 document.getElementById('cmpClose').addEventListener('click',()=>cmpPanel.classList.add('hidden'));
 cmpA.addEventListener('change',renderCompare);
 cmpB.addEventListener('change',renderCompare);
+
+// ---------- language toggle ----------
+const langBtn=document.getElementById('langToggle');
+function applyLang(){
+  document.documentElement.lang = lang==='en'?'en':'zh-CN';
+  document.getElementById('siteTitle').textContent=t('title');
+  document.getElementById('siteSub').textContent=t('sub');
+  document.getElementById('cmpToggle').textContent=t('compare');
+  document.getElementById('search').placeholder=t('searchPh');
+  tierFilter.options[0].textContent=t('allTiers');
+  sysFilter.options[0].textContent=t('allSystems');
+  langBtn.textContent=lang==='en'?'中':'EN';
+  document.getElementById('legend').textContent=t('legend');
+  render(); renderCompare();
+}
+langBtn.addEventListener('click',()=>{
+  lang = lang==='en'?'zh':'en';
+  localStorage.setItem('mr_lang',lang);
+  applyLang();
+});
 
 // ---------- modal close ----------
 modal.addEventListener('click',e=>{if(e.target.hasAttribute('data-close'))modal.classList.add('hidden');});
@@ -285,4 +420,4 @@ function showToast(msg){
 search.addEventListener('input',render);
 tierFilter.addEventListener('change',render);
 sysFilter.addEventListener('change',render);
-render();
+applyLang();

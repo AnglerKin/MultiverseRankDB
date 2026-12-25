@@ -7,6 +7,9 @@ const count = document.getElementById('count');
 const modal = document.getElementById('modal');
 const modalBody = document.getElementById('modalBody');
 const toast = document.getElementById('toast');
+const VERSION = 'v1.1.0';
+const homeBtn = document.getElementById('homeBtn');
+const backTop = document.getElementById('backTop');
 
 // ---------- i18n ----------
 const I18N = {
@@ -37,6 +40,10 @@ const I18N = {
     process: '对比过程与结论',
     external: '核对真实战绩 / 设定依据（外部检索）：',
     google: '🔍 Google 检索对比',
+    baidu: '🔍 百度检索对比',
+    home: '🏠 主页',
+    backTop: '⬆ 置顶',
+    version: '版本 {v}',
     gemini: '🤖 AI 对话核对（Gemini）',
     wishlist: '待添加清单',
     notIn: '尚未收录进当前排行榜',
@@ -107,6 +114,10 @@ const I18N = {
     process: 'Comparison process & verdict',
     external: 'Verify feats / canon (external):',
     google: '🔍 Google search',
+    baidu: '🔍 Baidu search',
+    home: '🏠 Home',
+    backTop: '⬆ Top',
+    version: '{v}',
     gemini: '🤖 Ask Gemini',
     wishlist: 'Wishlist',
     notIn: 'Not in the current ranking yet',
@@ -423,18 +434,6 @@ function scenarioOf(r){
   const sep=lang==='en'?', ':'、';
   return s.length?s.join(sep):(lang==='en'?'favorable terrain and timing':'有利场地与时机');
 }
-function aiPrompt(a,b){
-  const en=lang==='en';
-  const line=r=>{
-    const nm=dispName(r);
-    if(en) return `${nm} (${r.version||''}, ${r.tier}): abilities ${r.ability||''}${(r.powers&&r.powers.length)?'; moves '+r.powers.join(';'):''}${r.note?'; note '+r.note:''}${r.peer?'; peer '+r.peer:''}`;
-    return `${nm}（${r.version||''}，${r.tier}）：能力 ${r.ability||''}${(r.powers&&r.powers.length)?'；手段 '+r.powers.join('；'):''}${r.note?'；备注 '+r.note:''}${r.peer?'；'+r.peer:''}`;
-  };
-  const ask=en
-    ? 'Compare both by canon/comic setting: background, core abilities, version/form, strength/speed/durability/energy/skill/reality, counters, each side\'s winning and losing conditions, estimated win rate, and under which story/field conditions either side could turn it around. Answer in English.'
-    : '请按漫画/正史设定对比双方：背景、核心能力、版本形态、力量/速度/耐久/能量/技巧/规则现实、克制关系、各自取胜与落败条件、估算胜率，并说明在什么剧情/临场条件下哪一方可能翻盘。请用中文回答。';
-  return `${line(a)}\n${line(b)}\n${ask}`;
-}
 
 function renderCompare(){
   const a=findByName(cmpA.value), b=findByName(cmpB.value);
@@ -494,7 +493,6 @@ function renderCompare(){
   const gq=lang==='en'
     ? encodeURIComponent(`${enName(a)} vs ${enName(b)} powerscaling feats who wins`)
     : encodeURIComponent(`${dispName(a)} 和 ${dispName(b)} 谁更强 战力对比 设定 战绩 谁赢`);
-  const dp=encodeURIComponent(aiPrompt(a,b));
   cmpResult.innerHTML=`
     <div class="cmp-grid ${cls}">
       ${cmpCard(a,'a')}
@@ -530,20 +528,31 @@ function renderCompare(){
       </ul>
     </div>
 
-    <p class="cmp-ai-hint">${t('aiDeepHint')}</p>
     <div class="cmp-search">
       <span class="cmp-search-label">${t('external')}</span>
       <a class="btn" href="https://www.google.com/search?q=${gq}" target="_blank" rel="noopener">${t('google')}</a>
-      <a class="btn btn-primary" href="https://www.doubao.com/chat/?q=${dp}" target="_blank" rel="noopener">${t('aiDeep')} · ${lang==='en'?'Doubao':'豆包'}</a>
-      <a class="btn btn-primary" href="https://gemini.google.com/?q=${dp}" target="_blank" rel="noopener">${t('aiDeep')} · Gemini</a>
+      <a class="btn" href="https://www.baidu.com/s?wd=${gq}" target="_blank" rel="noopener">${t('baidu')}</a>
     </div>
     <p class="cmp-note">${t('cmpNote')}`;
 }
 
-document.getElementById('cmpToggle').addEventListener('click',()=>{cmpPanel.classList.toggle('hidden');renderCompare();});
+document.getElementById('cmpToggle').addEventListener('click',()=>{
+  cmpPanel.classList.toggle('hidden');
+  if(!cmpPanel.classList.contains('hidden')){
+    renderCompare();
+    cmpPanel.scrollIntoView({behavior:'smooth',block:'center'});
+  }
+});
 document.getElementById('cmpClose').addEventListener('click',()=>cmpPanel.classList.add('hidden'));
 cmpA.addEventListener('change',renderCompare);
 cmpB.addEventListener('change',renderCompare);
+
+homeBtn.addEventListener('click',()=>{
+  search.value=''; tierFilter.value=''; sysFilter.value=''; render();
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+backTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+window.addEventListener('scroll',()=>{backTop.classList.toggle('hidden',window.scrollY<300);},{passive:true});
 
 // ---------- language toggle ----------
 const langBtn=document.getElementById('langToggle');
@@ -552,6 +561,9 @@ function applyLang(){
   document.getElementById('siteTitle').textContent=t('title');
   document.getElementById('siteSub').textContent=t('sub');
   document.getElementById('cmpToggle').textContent=t('compare');
+  homeBtn.textContent=t('home');
+  document.getElementById('version').textContent=t('version',{v:VERSION});
+  backTop.setAttribute('aria-label',t('backTop'));
   document.getElementById('search').placeholder=t('searchPh');
   tierFilter.options[0].textContent=t('allTiers');
   sysFilter.options[0].textContent=t('allSystems');

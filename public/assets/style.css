@@ -25,7 +25,7 @@ h1{font-size:26px}
 .cmp-panel{max-width:1280px;margin:16px auto 0;padding:16px 18px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius)}
 .cmp-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
 .cmp-head h2{font-size:18px}
-.cmp-pickers{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.cmp-pickers{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:center}
 .cmp-vs{color:var(--muted);font-weight:700}
 .cmp-result{margin-top:18px}
 .cmp-grid{display:grid;grid-template-columns:1fr 160px 1fr;gap:16px;align-items:stretch}
@@ -124,15 +124,32 @@ h1{font-size:26px}
 /* toast */
 .toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 18px;z-index:60;font-size:14px}
 
+.back-top{position:fixed;right:18px;bottom:26px;z-index:55;width:46px;height:46px;border-radius:50%;background:var(--panel);border:1px solid var(--line);color:var(--text);font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.back-top:hover{filter:brightness(1.15)}
+
 .foot{max-width:1280px;margin:10px auto 30px;padding:0 18px;color:var(--muted);font-size:12px}
 .empty{color:var(--muted);padding:40px;text-align:center}
 .hidden{display:none!important}
 
 @media(max-width:760px){
-  .cmp-grid{grid-template-columns:1fr;gap:12px}
-  .cmp-mid{order:-1}
+  /* 手机 / 平板：两角色卡片始终左右分屏，不上下堆叠 */
+  .cmp-grid{grid-template-columns:1fr 46px 1fr;gap:8px}
+  .cmp-card{padding:10px}
+  .cmp-av{width:56px;height:56px}
+  .cmp-total{font-size:20px;margin:6px 0}
+  .cmp-name{font-size:13px;margin-bottom:4px}
+  .cmp-bars{margin-top:6px}
+  .bar-row{grid-template-columns:54px 1fr 30px;gap:5px;margin:4px 0}
+  .bar-label{font-size:11px}
+  .cmp-ability{display:none}
   .grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
   .axis-head,.axis-vs{grid-template-columns:1fr 1.2fr 1fr;gap:4px}
+}
+@media(max-width:380px){
+  .cmp-grid{grid-template-columns:1fr 38px 1fr;gap:6px}
+  .cmp-card{padding:8px}
+  .bar-row{grid-template-columns:44px 1fr 28px}
+  .bar-label{font-size:10px}
 }
 
 .top-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}

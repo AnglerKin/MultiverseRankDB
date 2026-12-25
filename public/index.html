@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>跨体系战力排行榜</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/style.css?v=20261226b">
 </head>
 <body>
   <header class="top">
@@ -15,6 +15,7 @@
         <p id="siteSub" class="sub">Marvel · DC · 日漫 · 神话 · 变形金刚 · 游戏影视 跨体系实力对照（内部参考排名）</p>
       </div>
       <div class="top-actions">
+        <button id="homeBtn" class="btn btn-ghost" type="button">🏠 主页</button>
         <button id="langToggle" class="btn btn-ghost" type="button">EN</button>
         <button id="cmpToggle" class="btn btn-primary" type="button">⚔ 战力对比</button>
       </div>
@@ -46,7 +47,7 @@
 
   <main id="board"></main>
   <footer class="foot">
-    <span id="count"></span> · 排名含漫画正史 / 峰值形态 / 外挂态等口径；分值为综合估算，详见角色详情
+    <span id="count"></span> · <span id="version"></span> · 排名含漫画正史 / 峰值形态 / 外挂态等口径；分值为综合估算，详见角色详情
   </footer>
 
   <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
@@ -59,7 +60,9 @@
 
   <div id="toast" class="toast hidden"></div>
 
-  <script src="assets/data.js"></script>
-  <script src="assets/app.js"></script>
+  <button id="backTop" class="back-top hidden" type="button" aria-label="back to top">⬆</button>
+
+  <script src="assets/data.js?v=20261226b"></script>
+  <script src="assets/app.js?v=20261226b"></script>
 </body>
 </html>

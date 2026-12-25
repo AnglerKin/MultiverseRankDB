@@ -55,6 +55,10 @@ h1{font-size:26px}
 .axis-vs.lead-b .axis-num:last-child{color:var(--good)}
 .analysis-list{padding-left:18px}
 .analysis-list li{font-size:13px;margin:6px 0;color:var(--text)}
+.rate-line{font-size:14px;font-weight:700;margin:6px 0 8px}
+.rate-bar{display:flex;height:10px;border-radius:6px;overflow:hidden;background:var(--line);margin:6px 0 10px}
+.rate-a{background:var(--good)}
+.rate-b{background:var(--bad)}
 .cmp-search{margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .cmp-search-label{font-size:13px;color:var(--muted)}
 

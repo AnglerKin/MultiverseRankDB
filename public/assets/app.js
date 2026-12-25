@@ -58,6 +58,14 @@ const I18N = {
     judgeTie: '综合判断：双方处于同一层级，按现有设定难分高下；胜负取决于具体剧情口径、临场条件与形态选择。',
     hax: '「规则/现实」维度差距较大，hax / 权能可能在实战中颠覆纯数值排序，需结合具体剧情口径判断。',
     hax2: '双方规则权能差距不大，数值对比参考性相对更高。',
+    winRateTitle: '估算胜率与胜负条件',
+    winRateLine: '估算胜率：{a} {pa}% ：{pb}% {b}',
+    condWin: '{n} 更可能获胜的情况：{cond}',
+    condLose: '{n} 更可能获胜的情况：{cond}',
+    favCond: '正面交手、双方均取榜单所列峰值形态与装备时，凭借{ax}优势主动压制；只要不被拖入对方克制领域或长期消耗战，胜算较高。',
+    undCond: '需借助{ax}、主场/场地、准备时间、特定装备或偷袭；只有触发剧情级克制、规则权能或对手失误时，才存在翻盘可能。',
+    tieCond: '双方处于同一层级，上述两种取胜路径都成立，差距不足以稳定判出高下。',
+    rateCaveat: '胜率是按设定层级、六维分项与倍率估算的参考值，会随版本形态、剧情口径与临场条件变化，不代表剧情必然结果。',
     cmpNote: '注：本站为纯静态页面，不做服务端实时 AI 推理。倍率以「普通人=1」为锚点，按梯队指数级放大；T0 本源层不封顶记为 ∞。分项为 0–100 相对评级，仅供同口径参考，不代表实战必胜。影视 / 漫画战绩请以上述外部检索为准。',
     noMatch: '没有匹配的角色'
   },
@@ -109,6 +117,14 @@ const I18N = {
     judgeTie: 'Verdict: both sit at the same level; by current settings it is too close to call — the outcome depends on story context, conditions and form.',
     hax: 'The Reality/Hax gap is large; hax / authority may overturn raw numbers in canon and must be judged per storyline.',
     hax2: 'Reality/hax levels are close; the numeric comparison is more reliable.',
+    winRateTitle: 'Estimated win rate & conditions',
+    winRateLine: 'Estimated win rate: {a} {pa}% : {pb}% {b}',
+    condWin: 'Path where {n} is more likely to win: {cond}',
+    condLose: 'Path where {n} is more likely to win: {cond}',
+    favCond: 'In an on-par head-on clash with peak forms/gear as listed, {ax} lets them press the advantage; as long as they avoid the opponent’s counter matchup or a long grind, they are favored.',
+    undCond: 'They need {ax}, home field, prep time, a specific item or an ambush; a comeback is only realistic via plot-level counter, reality/hax authority or the opponent’s mistake.',
+    tieCond: 'Both are at the same level; both paths hold, and the gap is too small to call consistently.',
+    rateCaveat: 'The rate is an estimate from setting tier, axes and multiplier; it shifts with version/form, storyline context and in-fight conditions, and is not a guaranteed canon outcome.',
     cmpNote: 'Note: this is a static site with no server-side AI. The multiplier is anchored to “civilian = 1” and grows exponentially by tier; T0 origin-tier is uncapped (∞). Axes are 0–100 relative ratings. Reference only, not a guaranteed win. Check external sources for feats.',
     noMatch: 'No matching character'
   }
@@ -374,6 +390,28 @@ function renderCompare(){
   const realGap=Math.abs((a.score.real||0)-(b.score.real||0));
   const haxNote = realGap>=15 ? t('hax') : t('hax2');
 
+  // 估算胜率：不封顶对可计量按 95/5，双不封顶 50/50；其余由梯队差、倍率比、分项领先、规则权能加权
+  let prob;
+  if(aUnc&&bUnc){prob={pa:50,pb:50};}
+  else if(aUnc){prob={pa:95,pb:5};}
+  else if(bUnc){prob={pa:5,pb:95};}
+  else{
+    const tierAdv=(tb-ta)/(TIER_ORDER.length-1);
+    const ratioAdv=Math.log10((a.score.total||1)/(b.score.total||1))/6;
+    const axisAdv=(leadA-leadB)/6;
+    const realAdv=((a.score.real||0)-(b.score.real||0))/100;
+    let adv=0.45*tierAdv+0.25*ratioAdv+0.18*axisAdv+0.12*realAdv;
+    adv=Math.max(-1,Math.min(1,adv));
+    let pa=Math.max(5,Math.min(95,Math.round(50+50*adv)));
+    prob={pa,pb:100-pa};
+  }
+  const favAxes=(winner===a?axesA:axesB);
+  const undAxes=(winner===a?axesB:axesA);
+  const loadout=lang==='en'?'tier and overall loadout':'梯队层级与综合配置';
+  const haxword=lang==='en'?'specific authority / hax':'特定权能 / hax';
+  const favCond=cls==='tie'?t('tieCond'):t('favCond',{ax:favAxes.length?favAxes.join(sep):loadout});
+  const undCond=cls==='tie'?t('tieCond'):t('undCond',{ax:undAxes.length?undAxes.join(sep):haxword});
+
   const abilityBrief=r=>{const p=(r.powers&&r.powers.length)?r.powers.slice(0,2).join('；'):(r.ability||'');return p.length>46?p.slice(0,46)+'…':p;};
   const settingLine=t('settingCompare',{a:dispName(a),aAb:esc(abilityBrief(a)),b:dispName(b),bAb:esc(abilityBrief(b)),assump:t('assumption')});
 
@@ -400,6 +438,17 @@ function renderCompare(){
         <li>${t('axesLead',{a:dispName(a),ax:axesA.length?axesA.join(sep):(lang==='en'?'none':'无'),b:dispName(b),bx:axesB.length?axesB.join(sep):(lang==='en'?'none':'无')})}</li>
         <li>${cls==='tie'?t('judgeTie'):t('judge',{w:dispName(winner),ax:dominant.length?dominant.join(sep):(lang==='en'?'balanced loadout':'更均衡的配置'),l:dispName(loser)})}</li>
         <li>${haxNote}</li>
+      </ul>
+    </div>
+
+    <div class="cmp-section">
+      <h3>${t('winRateTitle')}</h3>
+      <div class="rate-line">${t('winRateLine',{a:dispName(a),pa:prob.pa,pb:prob.pb,b:dispName(b)})}</div>
+      <div class="rate-bar"><span class="rate-a" style="width:${prob.pa}%"></span><span class="rate-b" style="width:${prob.pb}%"></span></div>
+      <ul class="analysis-list">
+        <li>${t('condWin',{n:dispName(winner),cond:favCond})}</li>
+        <li>${t('condLose',{n:dispName(loser),cond:undCond})}</li>
+        <li>${t('rateCaveat')}</li>
       </ul>
     </div>
 

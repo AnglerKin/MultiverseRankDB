@@ -16,7 +16,7 @@ h1{font-size:26px}
   border-radius:10px;padding:9px 12px;font-size:14px;min-width:140px}
 .filters input{flex:1;min-width:200px}
 
-.btn{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:10px;padding:9px 15px;font-size:14px;cursor:pointer}
+.btn{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:10px;padding:9px 15px;font-size:14px;cursor:pointer;text-decoration:none;display:inline-block}
 .btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}
 .btn-ghost{background:transparent}
 .btn:hover{filter:brightness(1.15)}
@@ -42,6 +42,22 @@ h1{font-size:26px}
 .cmp-bars{text-align:left;margin-top:10px}
 .cmp-note{color:var(--muted);font-size:12px;margin-top:14px}
 
+/* compare: sections / axis-vs */
+.cmp-section{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.cmp-section h3{font-size:15px;margin-bottom:10px}
+.axis-head{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:8px;font-size:12px;color:var(--muted);margin-bottom:6px;text-align:center}
+.axis-vs{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.axis-num{font-weight:700;text-align:center}
+.axis-mid{text-align:center}
+.axis-label{display:block;font-size:13px}
+.axis-why{display:block;font-size:11px;color:var(--muted)}
+.axis-vs.lead-a .axis-num:first-child{color:var(--good)}
+.axis-vs.lead-b .axis-num:last-child{color:var(--good)}
+.analysis-list{padding-left:18px}
+.analysis-list li{font-size:13px;margin:6px 0;color:var(--text)}
+.cmp-search{margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.cmp-search-label{font-size:13px;color:var(--muted)}
+
 /* board */
 #board{max-width:1280px;margin:0 auto;padding:18px}
 .tier{margin-bottom:28px}
@@ -58,6 +74,7 @@ h1{font-size:26px}
 .badges{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
 .badge{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:2px 8px;font-size:12px;color:var(--muted)}
 .badge.sys{color:var(--accent)}
+.badge.seq{color:var(--good);border-color:var(--good)}
 .score-line{margin:6px 0}
 .score-total{font-size:13px;color:var(--muted)}
 .score-total b{color:var(--text);font-size:16px}
@@ -89,6 +106,8 @@ h1{font-size:26px}
 .modal-section b{color:var(--accent)}
 .modal-section p{margin-top:4px;font-size:14px;color:var(--text)}
 .modal-section .meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.media-list{margin-top:6px;padding-left:18px}
+.media-list li{font-size:13px;color:var(--text);margin:3px 0}
 .toy-mini{width:64px;height:64px;object-fit:cover;border-radius:10px;background:#000}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .chip{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:10px;padding:6px 11px;font-size:13px;cursor:pointer}
@@ -108,4 +127,5 @@ h1{font-size:26px}
   .cmp-grid{grid-template-columns:1fr;gap:12px}
   .cmp-mid{order:-1}
   .grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+  .axis-head,.axis-vs{grid-template-columns:1fr 1.2fr 1fr;gap:4px}
 }

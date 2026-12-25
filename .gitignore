@@ -1,3 +1,5 @@
 .vercel
 .env*
 *.backup.js
+*.backup2.js
+_backup/

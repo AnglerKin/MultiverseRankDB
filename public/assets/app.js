@@ -32,6 +32,7 @@ const I18N = {
     figure: '量产人偶',
     totalPower: '战力倍率',
     powerUnit: '≈ 可匹敌普通成年人',
+    powerCivilian: '≈ 可匹敌普通人 ×{n}',
     uncapped: '凌驾可计量范围（∞）',
     cmpRatio: '倍率约 {n} 倍',
     settingCompare: '设定比对：{a} 具备「{aAb}」；{b} 具备「{bAb}」。{assump}',
@@ -55,10 +56,11 @@ const I18N = {
     wiki: '📖 Wiki 资料',
     legend: '评分锚点：普通人 1 · 凡人巅峰 3 · 精英 100 · 英雄级 1千 · 行星级 10万 · 宇宙级 1亿 · 本源 ∞',
     guideTitle: '六维评级说明',
-    guideIntro: '六维是 0–100 的相对强弱分项（与顶部「战力倍率：普通人=1 的指数倍率」是两套口径，分项仅供同口径横向参考，不代表实战必胜）。数值保留一位小数，档位内按设定实际强弱再做上下倾斜。',
+    guideIntro: '六维是 0–100 的相对强弱分项（与顶部「战力倍率：普通人=1 的指数倍率」是两套口径，分项仅供同口径横向参考，不代表实战必胜）；每项保留一位小数。',
     guideAnchorTitle: '刻度锚点（0–100）',
     guideAnchor: '10 纯凡人 / 无装备路人 · 18 凡人巅峰 / 低阶中坚 · 30 常规中坚英雄 · 44 英雄天花板 · 54 行星级强者 · 66 单体宇宙顶级 · 76 亚全能 · 84 宇宙实体 · 92 法庭级 · 96–100 本源 / 全能（0 = 无此项能力，100 = 该维度理论上限）',
-    guideSub: '档位内再分上 / 中 / 下：凡人细分为 5 老幼病弱 · 10 普通成年 · 13 健壮常人 · 18 训练有素；其余档位按年龄、体格、训练、装备、经验与能力类型上下倾斜，不取整取平。',
+    guideSub: '档位内再分（上 / 中 / 下，按六维各自属性倾斜）',
+    guideSubBody: '力量 / 速度 / 耐久 按体格、年龄、训练与恢复力上下浮动；能量按远程输出量级；技巧按实战经验与策略；规则 / 现实按权能层级与因果干涉。同一角色六项可高低不一，不按同一总分拉平；凡人基线：5 老幼病弱 · 10 普通成年 · 13 健壮常人 · 18 训练有素。',
     guideAxesTitle: '分项定义',
     guideOpen: '展开六维说明',
     guideClose: '收起六维说明',
@@ -106,6 +108,7 @@ const I18N = {
     figure: 'Figure',
     totalPower: 'Power multiplier',
     powerUnit: '≈ equivalents of an adult civilian',
+    powerCivilian: '≈ equivalent to {n} ordinary civilians',
     uncapped: 'Beyond measurable (∞)',
     cmpRatio: '≈ {n}× multiplier',
     settingCompare: 'Setting check: {a} has “{aAb}”; {b} has “{bAb}”. {assump}',
@@ -129,10 +132,11 @@ const I18N = {
     wiki: '📖 Wiki',
     legend: 'Anchors: civilian 1 · peak human 3 · elite 100 · hero 1k · planetary 100k · cosmic 100M · origin ∞',
     guideTitle: 'Six-axis rating guide',
-    guideIntro: 'The six axes are relative 0–100 ratings (a separate scale from the “power multiplier” above, which anchors a civilian at 1). Axis scores are for like-for-like comparison only and do not guarantee a win. Values keep one decimal; within a tier they tilt up or down by actual setting.',
+    guideIntro: 'The six axes are relative 0–100 ratings (a separate scale from the “power multiplier” above, which anchors a civilian at 1). Axis scores are for like-for-like comparison only and do not guarantee a win; each value keeps one decimal.',
     guideAnchorTitle: 'Scale anchors (0–100)',
     guideAnchor: '10 pure civilian / unarmed fodder · 18 peak human / low-tier · 30 regular hero · 44 hero ceiling · 54 planetary powerhouse · 66 top-of-a-universe · 76 near-omnipotent · 84 cosmic entity · 92 tribunal-level · 96–100 origin / omnipotent (0 = no ability in this axis, 100 = theoretical ceiling)',
-    guideSub: 'Within a tier split into upper / mid / lower: mortals break down as 5 weak/elderly/child · 10 average adult · 13 fit civilian · 18 trained fighter; other tiers tilt by age, physique, training, gear, experience and power type instead of flattening.',
+    guideSub: 'Within-tier split (upper / mid / lower, per-axis)',
+    guideSubBody: 'Strength / Speed / Durability follow physique, age, training and recovery; Energy follows ranged output; Skill follows experience and tactics; Reality follows hax tier and causal interference. A single character’s six axes can differ; they are not flattened to one total. Civilian baseline: 5 weak/elderly/child · 10 average adult · 13 fit · 18 trained fighter.',
     guideAxesTitle: 'Axis definitions',
     guideOpen: 'Show six-axis guide',
     guideClose: 'Hide six-axis guide',
@@ -177,12 +181,12 @@ const TIER_DESC = {
   en: { T0:'Narrative / Origin', T1:'Cosmic / Tribunal', T2:'Cosmic entity / concept', 'T2.5':'Near-omnipotent / reality warp', T3:'Top of a universe', T4:'Planetary powerhouse', T5:'Hero ceiling', T6:'Regular hero / mid-tier', T7:'Fodder / low-tier' }
 };
 const AXES = [
-  ['pow','力量','物理蛮力与力量级','Strength','Raw physical strength'],
-  ['spe','速度','移动 / 反应速度','Speed','Movement / reaction speed'],
-  ['dur','耐久','耐久度与恢复力','Durability','Stamina & recovery'],
-  ['enr','能量','能量输出与远程投射','Energy','Energy projection / output'],
-  ['int','技巧','战斗技巧与策略头脑','Skill','Combat skill & tactics'],
-  ['real','规则/现实','规则权能 / 现实改写（hax）','Reality','Hax / reality warping']
+  ['pow','力量','物理蛮力与力量级；按体格、训练与爆发上限倾斜','Strength','Raw strength; tilts with physique, training and burst limit'],
+  ['spe','速度','移动 / 反应速度；按极速、机动与反应倾斜','Speed','Movement / reaction; tilts with top speed, agility and reflexes'],
+  ['dur','耐久','耐久与恢复；按抗打击、防御与再生倾斜','Durability','Durability; tilts with resilience, defense and regeneration'],
+  ['enr','能量','能量输出与远程投射；按量级与射程倾斜','Energy','Energy projection; tilts with output scale and range'],
+  ['int','技巧','战斗技巧与策略；按经验、招式与智谋倾斜','Skill','Combat skill & tactics; tilts with experience, moves and strategy'],
+  ['real','规则/现实','规则权能 / 现实改写；按权能层级与因果干涉倾斜','Reality','Hax / reality warping; tilts with hax tier and causal reach']
 ];
 
 function uniq(arr){return [...new Set(arr)].filter(Boolean).sort();}
@@ -224,7 +228,7 @@ function renderGuide(){
   body.innerHTML=`
     <p class="guide-intro">${esc(t('guideIntro'))}</p>
     <div class="guide-block"><div class="guide-sub">${esc(t('guideAnchorTitle'))}</div><div class="guide-anchors">${esc(t('guideAnchor'))}</div></div>
-    <div class="guide-block"><div class="guide-sub">${esc(t('guideSub'))}</div><div class="guide-anchors">${esc(t('guideSub'))}</div></div>
+    <div class="guide-block"><div class="guide-sub">${esc(t('guideSub'))}</div><div class="guide-anchors">${esc(t('guideSubBody'))}</div></div>
     <div class="guide-block"><div class="guide-sub">${esc(t('guideAxesTitle'))}</div><ul class="guide-axes">${defs}</ul></div>`;
   const btn=document.getElementById('axisGuideToggle');
   btn.textContent=openGuide?t('guideClose'):t('guideOpen');
@@ -242,7 +246,9 @@ function axisBars(score){
 }
 
 function scoreLine(r){
-  const sub=r.score.uncapped?`<span class="score-sub">${t('uncapped')}</span>`:`<span class="score-sub">${t('powerUnit')}</span>`;
+  if(r.score.uncapped) return `<div class="score-line"><span class="score-total">${t('totalPower')} <b>${t('uncapped')}</b></span></div>`;
+  const mult=Number(r.score.total).toLocaleString('en-US');
+  const sub=`<span class="score-sub">${t('powerCivilian',{n:mult})}</span>`;
   return `<div class="score-line"><span class="score-total">${t('totalPower')} <b>${fmtPower(r)}</b></span> ${sub}</div>`;
 }
 
@@ -317,7 +323,7 @@ function openDetail(name){
       <div>
         <div class="modal-name">${esc(dispName(r))}</div>
         <div class="badges"><span class="badge sys">${esc(r.system)}</span><span class="badge">${esc(r.version)}</span><span class="badge">${r.tier} · #${seq} · ${t('rank')} ${esc(r.rank)}</span></div>
-        <div class="score-line big"><span class="score-total">${t('totalPower')} <b>${fmtPower(r)}</b></span><span class="score-sub">${r.score.uncapped?t('uncapped'):t('powerUnit')}</span></div>
+        <div class="score-line big"><span class="score-total">${t('totalPower')} <b>${fmtPower(r)}</b></span><span class="score-sub">${r.score.uncapped?t('uncapped'):t('powerCivilian',{n:Number(r.score.total).toLocaleString('en-US')})}</span></div>
         ${r.wiki?`<a class="btn wiki-btn" href="${esc(r.wiki)}" target="_blank" rel="noopener">${t('wiki')}</a>`:''}
       </div>
     </div>

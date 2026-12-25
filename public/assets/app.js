@@ -51,6 +51,7 @@ const I18N = {
     guideIntro: '六维是 0–100 的相对强弱分项（与顶部「战力倍率：普通人=1 的指数倍率」是两套口径，分项仅供同口径横向参考，不代表实战必胜）。数值保留一位小数，档位内按设定实际强弱再做上下倾斜。',
     guideAnchorTitle: '刻度锚点（0–100）',
     guideAnchor: '10 纯凡人 / 无装备路人 · 18 凡人巅峰 / 低阶中坚 · 30 常规中坚英雄 · 44 英雄天花板 · 54 行星级强者 · 66 单体宇宙顶级 · 76 亚全能 · 84 宇宙实体 · 92 法庭级 · 96–100 本源 / 全能（0 = 无此项能力，100 = 该维度理论上限）',
+    guideSub: '档位内再分上 / 中 / 下：凡人细分为 5 老幼病弱 · 10 普通成年 · 13 健壮常人 · 18 训练有素；其余档位按年龄、体格、训练、装备、经验与能力类型上下倾斜，不取整取平。',
     guideAxesTitle: '分项定义',
     guideOpen: '展开六维说明',
     guideClose: '收起六维说明',
@@ -120,6 +121,7 @@ const I18N = {
     guideIntro: 'The six axes are relative 0–100 ratings (a separate scale from the “power multiplier” above, which anchors a civilian at 1). Axis scores are for like-for-like comparison only and do not guarantee a win. Values keep one decimal; within a tier they tilt up or down by actual setting.',
     guideAnchorTitle: 'Scale anchors (0–100)',
     guideAnchor: '10 pure civilian / unarmed fodder · 18 peak human / low-tier · 30 regular hero · 44 hero ceiling · 54 planetary powerhouse · 66 top-of-a-universe · 76 near-omnipotent · 84 cosmic entity · 92 tribunal-level · 96–100 origin / omnipotent (0 = no ability in this axis, 100 = theoretical ceiling)',
+    guideSub: 'Within a tier split into upper / mid / lower: mortals break down as 5 weak/elderly/child · 10 average adult · 13 fit civilian · 18 trained fighter; other tiers tilt by age, physique, training, gear, experience and power type instead of flattening.',
     guideAxesTitle: 'Axis definitions',
     guideOpen: 'Show six-axis guide',
     guideClose: 'Hide six-axis guide',
@@ -211,6 +213,7 @@ function renderGuide(){
   body.innerHTML=`
     <p class="guide-intro">${esc(t('guideIntro'))}</p>
     <div class="guide-block"><div class="guide-sub">${esc(t('guideAnchorTitle'))}</div><div class="guide-anchors">${esc(t('guideAnchor'))}</div></div>
+    <div class="guide-block"><div class="guide-sub">${esc(t('guideSub'))}</div><div class="guide-anchors">${esc(t('guideSub'))}</div></div>
     <div class="guide-block"><div class="guide-sub">${esc(t('guideAxesTitle'))}</div><ul class="guide-axes">${defs}</ul></div>`;
   const btn=document.getElementById('axisGuideToggle');
   btn.textContent=openGuide?t('guideClose'):t('guideOpen');

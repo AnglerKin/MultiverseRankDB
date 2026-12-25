@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>跨体系战力排行榜</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>跨体系战力排行榜</h1>
+    <p class="sub">Marvel · DC · 日漫 · 神话 · 变形金刚 · 游戏影视 跨体系实力对照（内部参考排名）</p>
+    <div class="filters">
+      <input id="search" type="search" placeholder="搜索角色 / 体系…" autocomplete="off">
+      <select id="tierFilter"><option value="">全部梯队</option></select>
+      <select id="sysFilter"><option value="">全部体系</option></select>
+    </div>
+  </header>
+  <main id="board"></main>
+  <footer class="foot">
+    <span id="count"></span> · 排名含漫画正史 / 峰值形态 / 外挂态等口径，详见各行「形态/版本」说明
+  </footer>
+  <script src="assets/data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

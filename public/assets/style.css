@@ -1,0 +1,44 @@
+:root{
+  --bg:#0e1116; --panel:#171c24; --panel2:#1f2630; --line:#2b333f;
+  --text:#e6ebf2; --muted:#93a1b3; --accent:#5aa9ff; --badge:#243040;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+.top{padding:24px 20px 14px;max-width:1180px;margin:0 auto}
+h1{margin:0 0 6px;font-size:26px;letter-spacing:.5px}
+.sub{color:var(--muted);margin:0 0 16px;font-size:14px}
+.filters{display:flex;gap:10px;flex-wrap:wrap}
+.filters input,.filters select{
+  background:var(--panel2);border:1px solid var(--line);color:var(--text);
+  border-radius:10px;padding:9px 12px;font-size:14px}
+#search{flex:1;min-width:200px}
+main{max-width:1180px;margin:0 auto;padding:10px 20px 60px}
+.tier{margin:26px 0}
+.tier-head{display:flex;align-items:baseline;gap:12px;margin:14px 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.tier-head h2{font-size:19px;margin:0}
+.tier-head .desc{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;gap:13px}
+.card .av{width:74px;height:74px;border-radius:12px;background:var(--panel2);object-fit:cover;flex:none}
+.card .body{min-width:0;flex:1}
+.name{font-weight:700;font-size:15.5px;margin:0 0 4px}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 7px}
+.badge{background:var(--badge);color:var(--muted);border-radius:8px;padding:2px 8px;font-size:11.5px}
+.badge.sys{color:var(--accent)}
+.ability{color:#cdd7e3;font-size:13px;line-height:1.55;margin:0 0 6px}
+.meta{color:var(--muted);font-size:12px;line-height:1.5}
+.meta b{color:#b9c6d6;font-weight:600}
+.toyline{margin-top:8px;display:flex;align-items:center;gap:8px}
+.toyline img{width:46px;height:46px;border-radius:9px;background:var(--panel2);object-fit:cover}
+.toyline span{font-size:12px;color:var(--muted)}
+.foot{max-width:1180px;margin:0 auto;padding:18px 20px 40px;color:var(--muted);font-size:12.5px}
+.tier-T0 .tier-head h2{color:#ff6b6b}
+.tier-T1 .tier-head h2{color:#ffb454}
+.tier-T2 .tier-head h2{color:#ffd85e}
+.tier-T2\.5 .tier-head h2{color:#9be15d}
+.tier-T3 .tier-head h2{color:#5aa9ff}
+.tier-T4 .tier-head h2{color:#7cc7ff}
+.tier-T5 .tier-head h2{color:#9b8cff}
+.tier-T6 .tier-head h2{color:#b0a8ff}
+.tier-T7 .tier-head h2{color:#8a93a3}
+.empty{color:var(--muted);padding:30px 0;text-align:center}

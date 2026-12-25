@@ -7,7 +7,7 @@ const count = document.getElementById('count');
 const modal = document.getElementById('modal');
 const modalBody = document.getElementById('modalBody');
 const toast = document.getElementById('toast');
-const VERSION = 'v1.2.0';
+const VERSION = 'v1.2.1';
 const homeBtn = document.getElementById('homeBtn');
 const backTop = document.getElementById('backTop');
 
@@ -48,7 +48,7 @@ const I18N = {
     webEmpty: '未检索到条目',
     webUnconfigured: '检索接口尚未配置密钥，可点下方外链检索。',
     webFail: '检索暂不可达，可点下方外链检索。',
-    webNote: '结果来自 Google 自定义搜索（服务端代理），仅作背景核对；排名与胜负以本站设定为准。',
+    webNote: '结果来自 Bing 网页检索（服务端代理），仅作背景核对；排名与胜负以本站设定为准。',
     webGroupA: '「{n}」资料',
     webGroupB: '「{n}」资料',
     webGroupMatch: '双方对决',
@@ -134,7 +134,7 @@ const I18N = {
     webEmpty: 'No entries found',
     webUnconfigured: 'Search API key is not configured; use the external search below.',
     webFail: 'Search unreachable; use the external search below.',
-    webNote: 'Results via Google Custom Search (server proxy); background reference only — rankings follow this site’s settings.',
+    webNote: 'Results via Bing web search (server proxy); background reference only — rankings follow this site’s settings.',
     webGroupA: 'About {n}',
     webGroupB: 'About {n}',
     webGroupMatch: 'Matchup',
@@ -675,3 +675,5 @@ search.addEventListener('input',render);
 tierFilter.addEventListener('change',render);
 sysFilter.addEventListener('change',render);
 applyLang();
+
+

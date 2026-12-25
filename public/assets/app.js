@@ -27,7 +27,12 @@ const I18N = {
     note: '备注',
     related: '关联角色',
     figure: '量产人偶',
-    totalPower: '综合战力',
+    totalPower: '战力倍率',
+    powerUnit: '≈ 可匹敌普通成年人',
+    uncapped: '凌驾可计量范围（∞）',
+    cmpRatio: '倍率约 {n} 倍',
+    settingCompare: '设定比对：{a} 具备「{aAb}」；{b} 具备「{bAb}」。{assump}',
+    assumption: '假设双方同口径正面交手、装备与形态取榜单所列峰值，仅按设定层级与分项判断，不代入具体剧情偶然因素。',
     headToHead: '六维逐项对比',
     process: '对比过程与结论',
     external: '核对真实战绩 / 设定依据（外部检索）：',
@@ -41,7 +46,7 @@ const I18N = {
     wishToast: '已把「{n}」记入待添加清单',
     wishExist: '该角色已在待添加清单中',
     wiki: '📖 Wiki 资料',
-    legend: '评分锚点：普通人 5 · 凡人巅峰 25 · 超级英雄 100 · 行星级 300 · 宇宙级 500 · 本源 1000',
+    legend: '评分锚点：普通人 1 · 凡人巅峰 3 · 精英 100 · 英雄级 1千 · 行星级 10万 · 宇宙级 1亿 · 本源 ∞',
     cmpVerdict: '综合占优',
     cmpTie: '双方综合战力持平',
     cmpGap: '分差 {n}',
@@ -50,9 +55,10 @@ const I18N = {
     tierNoteAbove: '{a} 梯队高于 {b}',
     axesLead: '分项领先：{a} 在 {ax} 领先；{b} 在 {bx} 领先。',
     judge: '综合判断：{w} 凭借 {ax} 占优；{l} 需依靠特定剧情、装备或形态口径才可能反超。',
+    judgeTie: '综合判断：双方处于同一层级，按现有设定难分高下；胜负取决于具体剧情口径、临场条件与形态选择。',
     hax: '「规则/现实」维度差距较大，hax / 权能可能在实战中颠覆纯数值排序，需结合具体剧情口径判断。',
     hax2: '双方规则权能差距不大，数值对比参考性相对更高。',
-    cmpNote: '注：本站为纯静态页面，不做服务端实时 AI 推理；综合分值以「普通人=5」为锚点按梯队与角色设定关键词生成，分项为 0–100 相对评级，仅供同口径参考，不代表实战必胜。影视 / 漫画战绩请以上述外部检索为准。',
+    cmpNote: '注：本站为纯静态页面，不做服务端实时 AI 推理。倍率以「普通人=1」为锚点，按梯队指数级放大；T0 本源层不封顶记为 ∞。分项为 0–100 相对评级，仅供同口径参考，不代表实战必胜。影视 / 漫画战绩请以上述外部检索为准。',
     noMatch: '没有匹配的角色'
   },
   en: {
@@ -72,7 +78,12 @@ const I18N = {
     note: 'Notes',
     related: 'Related characters',
     figure: 'Figure',
-    totalPower: 'Total power',
+    totalPower: 'Power multiplier',
+    powerUnit: '≈ equivalents of an adult civilian',
+    uncapped: 'Beyond measurable (∞)',
+    cmpRatio: '≈ {n}× multiplier',
+    settingCompare: 'Setting check: {a} has “{aAb}”; {b} has “{bAb}”. {assump}',
+    assumption: 'Assuming an on-par head-on clash with peak forms/gear as listed, judged by setting tier and axes only, without plot-specific luck.',
     headToHead: 'Head-to-head by axis',
     process: 'Comparison process & verdict',
     external: 'Verify feats / canon (external):',
@@ -86,7 +97,7 @@ const I18N = {
     wishToast: 'Added “{n}” to your wishlist',
     wishExist: 'Already in wishlist',
     wiki: '📖 Wiki',
-    legend: 'Score anchors: civilian 5 · peak human 25 · superhero 100 · planetary 300 · cosmic 500 · origin 1000',
+    legend: 'Anchors: civilian 1 · peak human 3 · elite 100 · hero 1k · planetary 100k · cosmic 100M · origin ∞',
     cmpVerdict: 'takes the edge',
     cmpTie: 'Overall tie',
     cmpGap: 'gap {n}',
@@ -95,9 +106,10 @@ const I18N = {
     tierNoteAbove: '{a} tier is above {b}',
     axesLead: 'Axis lead: {a} leads in {ax}; {b} leads in {bx}.',
     judge: 'Verdict: {w} takes the edge on {ax}; {l} would need a specific story, item or form to overturn it.',
+    judgeTie: 'Verdict: both sit at the same level; by current settings it is too close to call — the outcome depends on story context, conditions and form.',
     hax: 'The Reality/Hax gap is large; hax / authority may overturn raw numbers in canon and must be judged per storyline.',
     hax2: 'Reality/hax levels are close; the numeric comparison is more reliable.',
-    cmpNote: 'Note: this is a static site with no server-side AI. The total score is anchored to “civilian = 5” and generated from tier + canon keywords; axes are 0–100 relative ratings. Reference only, not a guaranteed win. Check external sources for feats.',
+    cmpNote: 'Note: this is a static site with no server-side AI. The multiplier is anchored to “civilian = 1” and grows exponentially by tier; T0 origin-tier is uncapped (∞). Axes are 0–100 relative ratings. Reference only, not a guaranteed win. Check external sources for feats.',
     noMatch: 'No matching character'
   }
 };
@@ -129,6 +141,8 @@ function esc(s){return (s||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>
 function findByName(n){return RANK_DATA.find(r=>r.name===n);}
 function enName(r){const m=(r.name||'').match(/[A-Za-z][A-Za-z0-9 .'-]*/g);const en=(m||[]).map(x=>x.trim()).filter(x=>x.length>=2).join(' ');return en||r.name;}
 function dispName(r){return lang==='en'?enName(r):r.name;}
+function fmtNum(v){return v==null?'∞':Number(v).toLocaleString('en-US');}
+function fmtPower(r){return r.score.uncapped?'∞':'×'+Number(r.score.total).toLocaleString('en-US');}
 
 const systems = uniq(RANK_DATA.map(r=>r.system));
 systems.forEach(s=>{const o=document.createElement('option');o.value=s;o.textContent=s;sysFilter.appendChild(o);});
@@ -159,7 +173,8 @@ function axisBars(score){
 }
 
 function scoreLine(r){
-  return `<div class="score-line"><span class="score-total">${t('totalPower')} <b>${r.score.total}</b></span></div>`;
+  const sub=r.score.uncapped?`<span class="score-sub">${t('uncapped')}</span>`:`<span class="score-sub">${t('powerUnit')}</span>`;
+  return `<div class="score-line"><span class="score-total">${t('totalPower')} <b>${fmtPower(r)}</b></span> ${sub}</div>`;
 }
 
 function render(){
@@ -233,7 +248,7 @@ function openDetail(name){
       <div>
         <div class="modal-name">${esc(dispName(r))}</div>
         <div class="badges"><span class="badge sys">${esc(r.system)}</span><span class="badge">${esc(r.version)}</span><span class="badge">${r.tier} · #${seq} · ${t('rank')} ${esc(r.rank)}</span></div>
-        <div class="score-line big"><span class="score-total">${t('totalPower')} <b>${r.score.total}</b> / 1000</span></div>
+        <div class="score-line big"><span class="score-total">${t('totalPower')} <b>${fmtPower(r)}</b></span><span class="score-sub">${r.score.uncapped?t('uncapped'):t('powerUnit')}</span></div>
         ${r.wiki?`<a class="btn wiki-btn" href="${esc(r.wiki)}" target="_blank" rel="noopener">${t('wiki')}</a>`:''}
       </div>
     </div>
@@ -298,7 +313,7 @@ function cmpCard(r, side){
     ${av}
     <div class="cmp-name">${esc(dispName(r))}</div>
     <div class="badges"><span class="badge sys">${esc(r.system)}</span><span class="badge">${r.tier} · #${seqMap[r.name]}</span></div>
-    <div class="cmp-total">${r.score.total}<span>/1000</span></div>
+    <div class="cmp-total">${fmtPower(r)}</div>
     <div class="cmp-bars">${axisBars(r.score)}</div>
     <p class="cmp-ability">${esc(r.ability)}</p>
   </div>`;
@@ -328,11 +343,22 @@ function axisVs(a,b){
 function renderCompare(){
   const a=findByName(cmpA.value), b=findByName(cmpB.value);
   if(!a||!b){cmpResult.innerHTML='';return;}
-  let verdict, cls='';
-  if(a.score.total>b.score.total){verdict=`${dispName(a)} ${t('cmpVerdict')}`;cls='win-a';}
-  else if(b.score.total>a.score.total){verdict=`${dispName(b)} ${t('cmpVerdict')}`;cls='win-b';}
-  else{verdict=t('cmpTie');cls='tie';}
-  const gap=Math.abs(a.score.total-b.score.total);
+  const aUnc=!!a.score.uncapped, bUnc=!!b.score.uncapped;
+  let verdict, cls='', winner, loser;
+  if(aUnc && !bUnc){winner=a;loser=b;verdict=`${dispName(a)} ${t('cmpVerdict')}`;cls='win-a';}
+  else if(bUnc && !aUnc){winner=b;loser=a;verdict=`${dispName(b)} ${t('cmpVerdict')}`;cls='win-b';}
+  else if(aUnc && bUnc){winner=a;loser=b;verdict=t('cmpTie');cls='tie';}
+  else if(a.score.total>b.score.total){winner=a;loser=b;verdict=`${dispName(a)} ${t('cmpVerdict')}`;cls='win-a';}
+  else if(b.score.total>a.score.total){winner=b;loser=a;verdict=`${dispName(b)} ${t('cmpVerdict')}`;cls='win-b';}
+  else{winner=a;loser=b;verdict=t('cmpTie');cls='tie';}
+
+  // 倍率对比（双方都可计量时给比值；不封顶层记 ∞）
+  let ratioTxt='';
+  if(aUnc||bUnc){ratioTxt=t('uncapped');}
+  else if(loser.score.total>0){
+    const r=Math.round((winner.score.total/loser.score.total)*10)/10;
+    ratioTxt=r>1?t('cmpRatio',{n:r.toLocaleString('en-US')}):t('cmpTie2');
+  }
 
   let leadA=0, leadB=0, axesA=[], axesB=[];
   AXES.forEach(([k,label, ,enL])=>{
@@ -343,18 +369,20 @@ function renderCompare(){
   const ta=TIER_ORDER.indexOf(a.tier), tb=TIER_ORDER.indexOf(b.tier);
   const tierNote = ta===tb ? t('tierNoteSame')
     : ta<tb ? t('tierNoteAbove',{a:a.tier,b:b.tier}) : t('tierNoteAbove',{a:b.tier,b:a.tier});
-  const winner = a.score.total>=b.score.total?a:b;
-  const loser = winner===a?b:a;
   const dominant = winner===a?axesA:axesB;
+  const sep=lang==='en'?', ':'、';
   const realGap=Math.abs((a.score.real||0)-(b.score.real||0));
   const haxNote = realGap>=15 ? t('hax') : t('hax2');
+
+  const abilityBrief=r=>{const p=(r.powers&&r.powers.length)?r.powers.slice(0,2).join('；'):(r.ability||'');return p.length>46?p.slice(0,46)+'…':p;};
+  const settingLine=t('settingCompare',{a:dispName(a),aAb:esc(abilityBrief(a)),b:dispName(b),bAb:esc(abilityBrief(b)),assump:t('assumption')});
 
   const gq=encodeURIComponent(`${enName(a)} vs ${enName(b)} powerscaling feats who wins`);
   const aiq=encodeURIComponent(`${lang==='en'?'Compare':'对比'} ${enName(a)} and ${enName(b)}: powers, abilities and feats, who wins? Explain by axis.`);
   cmpResult.innerHTML=`
     <div class="cmp-grid ${cls}">
       ${cmpCard(a,'a')}
-      <div class="cmp-mid"><div class="cmp-verdict">${verdict}</div><div class="cmp-gap">${gap?t('cmpGap',{n:gap}):t('cmpTie2')}</div></div>
+      <div class="cmp-mid"><div class="cmp-verdict">${verdict}</div><div class="cmp-gap">${ratioTxt}</div></div>
       ${cmpCard(b,'b')}
     </div>
 
@@ -367,9 +395,10 @@ function renderCompare(){
     <div class="cmp-section">
       <h3>${t('process')}</h3>
       <ul class="analysis-list">
-        <li>${tierNote}；${lang==='en'?'total':'综合总分'} ${a.score.total} : ${b.score.total}，${gap?`${t('cmpGap',{n:gap})}`:t('cmpTie2')}。</li>
-        <li>${t('axesLead',{a:dispName(a),ax:axesA.length?axesA.join('、'):(lang==='en'?'none':'无'),b:dispName(b),bx:axesB.length?axesB.join('、'):(lang==='en'?'none':'无')})}</li>
-        <li>${t('judge',{w:dispName(winner),ax:dominant.length?dominant.join('、'):(lang==='en'?'balanced loadout':'更均衡的配置'),l:dispName(loser)})}</li>
+        <li>${tierNote}；${lang==='en'?'multiplier':'倍率'} ${fmtNum(a.score.total)} : ${fmtNum(b.score.total)}${ratioTxt?`，${ratioTxt}`:''}。</li>
+        <li>${settingLine}</li>
+        <li>${t('axesLead',{a:dispName(a),ax:axesA.length?axesA.join(sep):(lang==='en'?'none':'无'),b:dispName(b),bx:axesB.length?axesB.join(sep):(lang==='en'?'none':'无')})}</li>
+        <li>${cls==='tie'?t('judgeTie'):t('judge',{w:dispName(winner),ax:dominant.length?dominant.join(sep):(lang==='en'?'balanced loadout':'更均衡的配置'),l:dispName(loser)})}</li>
         <li>${haxNote}</li>
       </ul>
     </div>

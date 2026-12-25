@@ -3,3 +3,5 @@
 *.backup.js
 *.backup2.js
 _backup/
+
+*.js.bak-*

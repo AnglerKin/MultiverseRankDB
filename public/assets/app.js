@@ -62,9 +62,12 @@ const I18N = {
     winRateLine: '估算胜率：{a} {pa}% ：{pb}% {b}',
     condWin: '{n} 更可能获胜的情况：{cond}',
     condLose: '{n} 更可能获胜的情况：{cond}',
-    favCond: '正面交手、双方均取榜单所列峰值形态与装备时，凭借{ax}优势主动压制；只要不被拖入对方克制领域或长期消耗战，胜算较高。',
-    undCond: '需借助{ax}、主场/场地、准备时间、特定装备或偷袭；只有触发剧情级克制、规则权能或对手失误时，才存在翻盘可能。',
+    favSetting: '{n}（{ver}）：核心手段为「{feats}」。正面交手、完整发挥这套能力时，在{sc}上保持主动；只要不落入对方的克制领域、不被拖入长期消耗、也未被其规则权能先手，胜面更大。',
+    undSetting: '{n}（{ver}）：可凭借「{feats}」反制。要翻盘需在{sc}下出手，利用准备时间、主场/场地、特定装备、偷袭或触发规则级克制；只有出现对手失误、或版本/剧情口径偏向己方时才可能反超。短板：{wk}。',
     tieCond: '双方处于同一层级，上述两种取胜路径都成立，差距不足以稳定判出高下。',
+    weakDefault: '自身在剧情中的上限与短板',
+    aiDeep: '🤖 交给 AI 深度分析',
+    aiDeepHint: '以上为本站按角色设定做的推演；点下方按钮可把双方完整设定带入 AI 对话，得到更细的取胜条件与胜率研判。',
     rateCaveat: '胜率是按设定层级、六维分项与倍率估算的参考值，会随版本形态、剧情口径与临场条件变化，不代表剧情必然结果。',
     cmpNote: '注：本站为纯静态页面，不做服务端实时 AI 推理。倍率以「普通人=1」为锚点，按梯队指数级放大；T0 本源层不封顶记为 ∞。分项为 0–100 相对评级，仅供同口径参考，不代表实战必胜。影视 / 漫画战绩请以上述外部检索为准。',
     noMatch: '没有匹配的角色'
@@ -121,9 +124,12 @@ const I18N = {
     winRateLine: 'Estimated win rate: {a} {pa}% : {pb}% {b}',
     condWin: 'Path where {n} is more likely to win: {cond}',
     condLose: 'Path where {n} is more likely to win: {cond}',
-    favCond: 'In an on-par head-on clash with peak forms/gear as listed, {ax} lets them press the advantage; as long as they avoid the opponent’s counter matchup or a long grind, they are favored.',
-    undCond: 'They need {ax}, home field, prep time, a specific item or an ambush; a comeback is only realistic via plot-level counter, reality/hax authority or the opponent’s mistake.',
+    favSetting: '{n} ({ver}): core toolkit is “{feats}”. At full output in a head-on clash they stay active on {sc}; as long as they avoid the opponent’s counter matchup, a long grind, or being preempted by reality/hax, they are favored.',
+    undSetting: '{n} ({ver}): they can counter via “{feats}”. A comeback needs {sc}: prep time, home field, a specific item, an ambush or a plot-level counter; an overturn is realistic only on the opponent’s slip-up or a version/context favoring them. Weakness: {wk}.',
     tieCond: 'Both are at the same level; both paths hold, and the gap is too small to call consistently.',
+    weakDefault: 'their in-story limits and weaknesses',
+    aiDeep: '🤖 Ask an AI for a deep read',
+    aiDeepHint: 'The local verdict is a setting-based inference; open the buttons below to paste both full profiles into an AI chat for a finer read on conditions and win rate.',
     rateCaveat: 'The rate is an estimate from setting tier, axes and multiplier; it shifts with version/form, storyline context and in-fight conditions, and is not a guaranteed canon outcome.',
     cmpNote: 'Note: this is a static site with no server-side AI. The multiplier is anchored to “civilian = 1” and grows exponentially by tier; T0 origin-tier is uncapped (∞). Axes are 0–100 relative ratings. Reference only, not a guaranteed win. Check external sources for feats.',
     noMatch: 'No matching character'
@@ -356,6 +362,35 @@ function axisVs(a,b){
   }).join('');
 }
 
+const WEAK_CUE=/脱甲|凡人|短板|弱点|仍为人类|举不起|上限|消耗|失误|受限于|失去|裸装|无装备/;
+function featList(r){
+  const rawP=(r.powers&&r.powers.length)?r.powers:[r.ability];
+  const good=rawP.filter(p=>!WEAK_CUE.test(p));
+  const pick=(good.length?good:rawP).filter(Boolean).slice(0,3);
+  return pick.join('；');
+}
+function weaknessOf(r){
+  const split=s=>(s||'').split(/[；;]/).map(x=>x.trim()).filter(Boolean);
+  const inAb=split(r.ability).find(x=>WEAK_CUE.test(x));
+  if(inAb) return inAb;
+  const inNote=split(r.note).find(x=>WEAK_CUE.test(x) && !/^T\d/.test(x));
+  return inNote||'';
+}
+function scenarioOf(r){
+  const t=((r.ability||'')+' '+((r.powers||[]).join(' '))+' '+(r.note||'')).toLowerCase();
+  const s=[];
+  if(/装甲|装备|科技|天才|智谋|发明|战甲|机甲|武器|物品/.test(t)) s.push(lang==='en'?'gear/tech & preparation':'装备科技与准备');
+  if(/飞行|远程|能量|射线|导弹|光束|空战|炮击|射程/.test(t)) s.push(lang==='en'?'range/air control':'远程与空中压制');
+  if(/时间|空间|因果|现实|规则|权能|抹除|归零|改写|瞬移|潜行|速度|预知|重生|不死/.test(t)) s.push(lang==='en'?'reality/hax or special mechanic':'规则权能与特殊机制');
+  if(/再生|自愈|不朽|耐久|防御|护盾/.test(t)) s.push(lang==='en'?'defense/regeneration':'防御与再生');
+  const sep=lang==='en'?', ':'、';
+  return s.length?s.join(sep):(lang==='en'?'favorable terrain and timing':'有利场地与时机');
+}
+function aiPrompt(a,b){
+  const line=r=>`${enName(r)}（${r.version||''}，${r.tier}）：能力 ${r.ability||''}${(r.powers&&r.powers.length)?'；手段 '+r.powers.join('；'):''}${r.note?'；备注 '+r.note:''}${r.peer?'；对位 '+r.peer:''}`;
+  return `${line(a)}\n${line(b)}\n请按漫画/正史设定对比双方：背景、核心能力、版本形态、力量/速度/耐久/能量/技巧/规则现实、克制关系、各自取胜与落败条件、估算胜率，并说明在什么剧情/临场条件下哪一方可能翻盘。`;
+}
+
 function renderCompare(){
   const a=findByName(cmpA.value), b=findByName(cmpB.value);
   if(!a||!b){cmpResult.innerHTML='';return;}
@@ -405,18 +440,14 @@ function renderCompare(){
     let pa=Math.max(5,Math.min(95,Math.round(50+50*adv)));
     prob={pa,pb:100-pa};
   }
-  const favAxes=(winner===a?axesA:axesB);
-  const undAxes=(winner===a?axesB:axesA);
-  const loadout=lang==='en'?'tier and overall loadout':'梯队层级与综合配置';
-  const haxword=lang==='en'?'specific authority / hax':'特定权能 / hax';
-  const favCond=cls==='tie'?t('tieCond'):t('favCond',{ax:favAxes.length?favAxes.join(sep):loadout});
-  const undCond=cls==='tie'?t('tieCond'):t('undCond',{ax:undAxes.length?undAxes.join(sep):haxword});
+  const favCond=cls==='tie'?t('tieCond'):t('favSetting',{n:dispName(winner),ver:winner.version||'',feats:esc(featList(winner)),sc:scenarioOf(winner)});
+  const undCond=cls==='tie'?t('tieCond'):t('undSetting',{n:dispName(loser),ver:loser.version||'',feats:esc(featList(loser)),sc:scenarioOf(loser),wk:weaknessOf(loser)||t('weakDefault')});
 
-  const abilityBrief=r=>{const p=(r.powers&&r.powers.length)?r.powers.slice(0,2).join('；'):(r.ability||'');return p.length>46?p.slice(0,46)+'…':p;};
+  const abilityBrief=r=>{const p=featList(r);return p.length>46?p.slice(0,46)+'…':p;};
   const settingLine=t('settingCompare',{a:dispName(a),aAb:esc(abilityBrief(a)),b:dispName(b),bAb:esc(abilityBrief(b)),assump:t('assumption')});
 
   const gq=encodeURIComponent(`${enName(a)} vs ${enName(b)} powerscaling feats who wins`);
-  const aiq=encodeURIComponent(`${lang==='en'?'Compare':'对比'} ${enName(a)} and ${enName(b)}: powers, abilities and feats, who wins? Explain by axis.`);
+  const dp=encodeURIComponent(aiPrompt(a,b));
   cmpResult.innerHTML=`
     <div class="cmp-grid ${cls}">
       ${cmpCard(a,'a')}
@@ -452,10 +483,12 @@ function renderCompare(){
       </ul>
     </div>
 
+    <p class="cmp-ai-hint">${t('aiDeepHint')}</p>
     <div class="cmp-search">
       <span class="cmp-search-label">${t('external')}</span>
       <a class="btn" href="https://www.google.com/search?q=${gq}" target="_blank" rel="noopener">${t('google')}</a>
-      <a class="btn btn-primary" href="https://gemini.google.com/?q=${aiq}" target="_blank" rel="noopener">${t('gemini')}</a>
+      <a class="btn btn-primary" href="https://www.doubao.com/chat/?q=${dp}" target="_blank" rel="noopener">${t('aiDeep')} · ${lang==='en'?'Doubao':'豆包'}</a>
+      <a class="btn btn-primary" href="https://gemini.google.com/?q=${dp}" target="_blank" rel="noopener">${t('aiDeep')} · Gemini</a>
     </div>
     <p class="cmp-note">${t('cmpNote')}`;
 }

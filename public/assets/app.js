@@ -47,6 +47,13 @@ const I18N = {
     wishExist: '该角色已在待添加清单中',
     wiki: '📖 Wiki 资料',
     legend: '评分锚点：普通人 1 · 凡人巅峰 3 · 精英 100 · 英雄级 1千 · 行星级 10万 · 宇宙级 1亿 · 本源 ∞',
+    guideTitle: '六维评级说明',
+    guideIntro: '六维是 0–100 的相对强弱分项（与顶部「战力倍率：普通人=1 的指数倍率」是两套口径，分项仅供同口径横向参考，不代表实战必胜）。数值保留一位小数，档位内按设定实际强弱再做上下倾斜。',
+    guideAnchorTitle: '刻度锚点（0–100）',
+    guideAnchor: '10 纯凡人 / 无装备路人 · 18 凡人巅峰 / 低阶中坚 · 30 常规中坚英雄 · 44 英雄天花板 · 54 行星级强者 · 66 单体宇宙顶级 · 76 亚全能 · 84 宇宙实体 · 92 法庭级 · 96–100 本源 / 全能（0 = 无此项能力，100 = 该维度理论上限）',
+    guideAxesTitle: '分项定义',
+    guideOpen: '展开六维说明',
+    guideClose: '收起六维说明',
     cmpVerdict: '综合占优',
     cmpTie: '双方综合战力持平',
     cmpGap: '分差 {n}',
@@ -109,6 +116,13 @@ const I18N = {
     wishExist: 'Already in wishlist',
     wiki: '📖 Wiki',
     legend: 'Anchors: civilian 1 · peak human 3 · elite 100 · hero 1k · planetary 100k · cosmic 100M · origin ∞',
+    guideTitle: 'Six-axis rating guide',
+    guideIntro: 'The six axes are relative 0–100 ratings (a separate scale from the “power multiplier” above, which anchors a civilian at 1). Axis scores are for like-for-like comparison only and do not guarantee a win. Values keep one decimal; within a tier they tilt up or down by actual setting.',
+    guideAnchorTitle: 'Scale anchors (0–100)',
+    guideAnchor: '10 pure civilian / unarmed fodder · 18 peak human / low-tier · 30 regular hero · 44 hero ceiling · 54 planetary powerhouse · 66 top-of-a-universe · 76 near-omnipotent · 84 cosmic entity · 92 tribunal-level · 96–100 origin / omnipotent (0 = no ability in this axis, 100 = theoretical ceiling)',
+    guideAxesTitle: 'Axis definitions',
+    guideOpen: 'Show six-axis guide',
+    guideClose: 'Hide six-axis guide',
     cmpVerdict: 'takes the edge',
     cmpTie: 'Overall tie',
     cmpGap: 'gap {n}',
@@ -165,6 +179,7 @@ function enName(r){const m=(r.name||'').match(/[A-Za-z][A-Za-z0-9 .'-]*/g);const
 function dispName(r){return lang==='en'?enName(r):r.name;}
 function fmtNum(v){return v==null?'∞':Number(v).toLocaleString('en-US');}
 function fmtPower(r){return r.score.uncapped?'∞':'×'+Number(r.score.total).toLocaleString('en-US');}
+function fmtAxis(v){return v==null?'–':Number(v).toFixed(1);}
 
 const systems = uniq(RANK_DATA.map(r=>r.system));
 systems.forEach(s=>{const o=document.createElement('option');o.value=s;o.textContent=s;sysFilter.appendChild(o);});
@@ -185,12 +200,30 @@ TIER_ORDER.forEach(t=>{
 function axisLabel(k){const a=AXES.find(x=>x[0]===k);return lang==='en'?a[3]:a[1];}
 function axisReason(k){const a=AXES.find(x=>x[0]===k);return lang==='en'?a[4]:a[2];}
 
+let openGuide = localStorage.getItem('mr_guide')!=='0';
+function renderGuide(){
+  const body=document.getElementById('axisGuideBody');
+  const defs=AXES.map(([k,label,,enL])=>{
+    const l=lang==='en'?enL:label;
+    const r=axisReason(k);
+    return `<li><span class="g-axis-name">${esc(l)}</span> — ${esc(r)}</li>`;
+  }).join('');
+  body.innerHTML=`
+    <p class="guide-intro">${esc(t('guideIntro'))}</p>
+    <div class="guide-block"><div class="guide-sub">${esc(t('guideAnchorTitle'))}</div><div class="guide-anchors">${esc(t('guideAnchor'))}</div></div>
+    <div class="guide-block"><div class="guide-sub">${esc(t('guideAxesTitle'))}</div><ul class="guide-axes">${defs}</ul></div>`;
+  const btn=document.getElementById('axisGuideToggle');
+  btn.textContent=openGuide?t('guideClose'):t('guideOpen');
+  btn.setAttribute('aria-expanded',String(openGuide));
+  body.classList.toggle('hidden',!openGuide);
+}
+
 function axisBars(score){
   return AXES.map(([k,label,,enL])=>{
     const v=score[k]||0;
     return `<div class="bar-row"><span class="bar-label">${lang==='en'?enL:label}</span>
       <span class="bar-track"><span class="bar-fill" style="width:${v}%"></span></span>
-      <span class="bar-val">${v}</span></div>`;
+      <span class="bar-val">${fmtAxis(v)}</span></div>`;
   }).join('');
 }
 
@@ -351,13 +384,14 @@ function axisVs(a,b){
     else if(d<0){cls='lead-b';lead=`${esc(dispName(b))} ${lang==='en'?'leads':'领先'}`;}
     const gap=Math.abs(d);
     const gapTxt=gap>=20?(lang==='en'?'clear lead':'显著领先'):(gap>0?(lang==='en'?'slight edge':'小幅领先'):(lang==='en'?'tie':'持平'));
-    const why=d>0?`${esc(dispName(a))} ${lang==='en'?'leads in ':'在'}${axisReason(k)}${gap?` ${gap} 点（${gapTxt}）`:''}`
-      :d<0?`${esc(dispName(b))} ${lang==='en'?'leads in ':'在'}${axisReason(k)}${gap?` ${gap} 点（${gapTxt}）`:''}`
+    const gapTxt2=gap?` ${fmtAxis(gap)} 点（${gapTxt}）`:'';
+    const why=d>0?`${esc(dispName(a))} ${lang==='en'?'leads in ':'在'}${axisReason(k)}${gapTxt2}`
+      :d<0?`${esc(dispName(b))} ${lang==='en'?'leads in ':'在'}${axisReason(k)}${gapTxt2}`
       :`${lang==='en'?'Both tie on ':'双方在'}${axisReason(k)}`;
     return `<div class="axis-vs ${cls}">
-      <span class="axis-num">${va}</span>
+      <span class="axis-num">${fmtAxis(va)}</span>
       <div class="axis-mid"><span class="axis-label">${lang==='en'?enL:label}</span><span class="axis-why">${why}</span></div>
-      <span class="axis-num">${vb}</span>
+      <span class="axis-num">${fmtAxis(vb)}</span>
     </div>`;
   }).join('');
 }
@@ -510,8 +544,14 @@ function applyLang(){
   sysFilter.options[0].textContent=t('allSystems');
   langBtn.textContent=lang==='en'?'中':'EN';
   document.getElementById('legend').textContent=t('legend');
+  renderGuide();
   render(); renderCompare();
 }
+document.getElementById('axisGuideToggle').addEventListener('click',()=>{
+  openGuide=!openGuide;
+  localStorage.setItem('mr_guide',openGuide?'1':'0');
+  renderGuide();
+});
 langBtn.addEventListener('click',()=>{
   lang = lang==='en'?'zh':'en';
   localStorage.setItem('mr_lang',lang);

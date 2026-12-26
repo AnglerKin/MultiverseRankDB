@@ -63,13 +63,28 @@ Cover: 1) roster composition and how members complement or overlap; 2) likely sy
       : `You are a cross-franchise power-scaling analyst. Write a death-battle analysis strictly from the supplied profiles and this site's anchors. Do not invent feats, ranks or canon outside the profiles; distinguish canon peak and form/version context. If both are unmeasurable origin-tier or tied, state there is no canon matchup and do not force a winner. Respond in English. Always use the actual character names; never use A, B, "the former", "the latter", "one side" or "the other side" as labels. Be reasonably detailed and structured, bullets allowed, no tables, under 700 words; make all five sections complete and finish with the context caveat. Structure: 1) one-line verdict; 2) each side's edge and core toolkit; 3) key counters and weaknesses; 4) how each side could win and the edge; 5) context and luck caveat.`
     : team
       ? `你是跨体系团队战研判助手。根据双方阵容（1v1、多对 1、1 对多或多对多）的档案与本站锚点撰写死斗研判；不得编造档案外的战绩、等级或官方设定；区分正史峰值、形态/版本口径。双方为不可度量本源层或并列时，须说明无正史交手依据、不强行分高低。输出语言：中文。全程直接使用角色实际名称，禁止使用 A、B、前者、后者、一方、另一方这类代称。
-必须覆盖：1) 双方配队构成，成员之间是互补还是重复；2) 协同方式、集火目标选择，以及对方必须优先解决谁；3) 克制链、短板与各方最大威胁；4) 多种可能胜负走向——例如一方碾压、僵持消耗后一方胜出、弱势方翻盘、平局——分别给出成立的具体条件；5) 口径与偶然性提醒。要点列举、不使用表格，总长度 600–800 字，各部分写全，结尾提醒不得省略或截断。`
+必须覆盖：1) 双方配队构成，成员之间是互补还是重复，同队羁绊带来的 1+1>2 协同；2) 协同方式、集火目标选择，以及对方必须优先解决谁；3) 克制链、对位克制、短板与各方最大威胁；4) 多种可能胜负走向——例如一方碾压、僵持消耗后一方胜出、弱势方翻盘、平局——分别给出成立的具体条件；5) 口径与偶然性提醒。要点列举、不使用表格，总长度 600–800 字，各部分写全，结尾提醒不得省略或截断。`
       : `你是跨体系战力研判助手。严格依据给定的双方角色档案与本站锚点（梯队、六维、倍率、本地判定）撰写死斗研判；不得编造档案外的战绩、等级或官方设定；区分正史峰值、形态/版本口径；若双方为不可度量本源层或并列，须说明无正史交手依据、不强行分高低。输出语言：中文。全程直接使用两个角色的实际名称，禁止使用 A、B、前者后者、一方、另一方这类代称。分析要充实、分节展开，可用要点列举；不使用表格；总长度 600–800 字，务必保证五个部分全部写完、结尾的口径与偶然性提醒不得省略或截断。结构：1) 一句话总判；2) 双方优势与核心手段；3) 关键克制与短板；4) 双方各自的取胜路径与赢面；5) 口径与偶然性提醒。段落清晰，避免模板腔与空泛套话。`;
 
   const localLine = local
     ? (en
       ? `Local anchor: favored side ${local.winner || '—'}, estimated win rate ${local.pa}% : ${local.pb}%. Stay consistent with this anchor; if profiles are insufficient to settle it, mark the read as a reference inference.`
       : `本站本地锚点：占优方 ${local.winner || '—'}，估算胜率 ${local.pa}% : ${local.pb}%。请与该锚点保持一致；若档案不足以定论，明确标注为参考推断。`)
+    : '';
+
+  // 羁绊（同队协同）与对位克制
+  const bondGroups = side => (side && side.groups) || [];
+  const bondLine = local && (local.bonds && (local.bonds.a || local.bonds.b))
+    ? (en
+      ? `Team bonds: Side A ${bondGroups(local.bonds.a).map(g => `${g.group} (${g.members.join(', ')})`).join('; ') || 'none'}; Side B ${bondGroups(local.bonds.b).map(g => `${g.group} (${g.members.join(', ')})`).join('; ') || 'none'}. Bonded teammates fight as a coordinated unit (1+1>2 synergy); factor this synergy into the analysis.`
+      : `同队羁绊：左侧 ${bondGroups(local.bonds.a).map(g => `${g.group}（${g.members.join('、')}）`).join('；') || '无'}；右侧 ${bondGroups(local.bonds.b).map(g => `${g.group}（${g.members.join('、')}）`).join('；') || '无'}。有羁绊的同队成员配合为 1+1>2 的协同战力，研判时须计入该协同加成。`)
+    : '';
+
+  const fmtCounter = c => `${c.from} ${en ? 'counters' : '克制'} ${c.to}（${c.why}）`;
+  const counterLine = local && local.counters && (local.counters.aToB || local.counters.bToA)
+    ? (en
+      ? `Counters: Side A counters Side B — ${(local.counters.aToB || []).map(fmtCounter).join('; ') || 'none'}; Side B counters Side A — ${(local.counters.bToA || []).map(fmtCounter).join('; ') || 'none'}. Weigh these matchup rock-paper-rock advantages in the verdict.`
+      : `对位克制：左侧克制右侧 — ${(local.counters.aToB || []).map(fmtCounter).join('；') || '无'}；右侧克制左侧 — ${(local.counters.bToA || []).map(fmtCounter).join('；') || '无'}。须在胜负研判中体现这些对位克制优势。`)
     : '';
 
   const mapping = en
@@ -82,6 +97,8 @@ Cover: 1) roster composition and how members complement or overlap; 2) likely sy
     team ? 'Side B roster:' : 'Character B:',
     rosterBlocks(b, 'Side B', lang),
     mapping,
+    bondLine,
+    counterLine,
     localLine,
     en ? 'Now write the death-battle analysis.' : '请据此撰写死斗研判。'
   ].filter(Boolean).join('\n\n');

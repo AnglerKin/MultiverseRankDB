@@ -79,6 +79,10 @@ const I18N = {
     mode1v1: '1v1 单人对战',
     modeTeam: '团队战（{nA} 对 {nB}）',
     aggLabel: '阵容合计（六维均值 · 倍率合计）',
+    compScore: '综合估分',
+    bondTag: '同队羁绊',
+    counterTag: '对位克制',
+    synergyPct: '羁绊协同 +{p}%',
     teamSynergy: '配队与协同',
     teamPossibilities: '多种胜负可能性',
     teamHint: '可在同一侧继续添加多名角色，组成 1v1、多对 1、1 对多或多对多对战。',
@@ -209,6 +213,10 @@ const I18N = {
     mode1v1: '1v1 Duel',
     modeTeam: 'Team battle ({nA} vs {nB})',
     aggLabel: 'Roster aggregate (avg axes · total multiplier)',
+    compScore: 'Composite estimate',
+    bondTag: 'Team bond',
+    counterTag: 'Counter',
+    synergyPct: 'Bond synergy +{p}%',
     teamSynergy: 'Composition & synergy',
     teamPossibilities: 'Multiple possible outcomes',
     teamHint: 'Add more characters to either side for 1v1, Nv1, 1vN or NvN battles.',
@@ -825,6 +833,64 @@ const cmpResult=document.getElementById('cmpResult');
 const rosterA=[], rosterB=[];
 const MAX_ROSTER=5;
 
+// ---------- 羁绊（同队协同）与克制（对位克制）注册表 ----------
+const BOND_GROUPS=[
+  {name:'Avengers 复仇者',members:[
+    '钢铁侠 Tony Stark 峰值','常态雷神 Thor','符文王雷神','War Hulk 战争浩克',
+    '战争机器 War Machine（Rhodey）','反浩克装甲 Hulkbuster','Ant-Man Scott','Wasp',
+    '常态 Carol Danvers','Binary Carol','Shang-Chi 上气','Namor 纳摩',
+    'Kamala Khan  Ms. Marvel','救援装甲 Rescue（Pepper Potts）','铁心 Ironheart（Riri Williams）','常态蜘蛛侠 Peter Parker']},
+  {name:'X-Men X战警',members:[
+    'Professor X','Magneto','Wolverine 金刚狼','Cyclops','Iceman 全开','Sunspot','Polaris',
+    'Bloodstorm','Mystique 漫画','Moira MacTaggert','Cassandra Nova','Marrow','Husk',
+    'Zero','Random','Vertigo','Pretty Boy','Stryfe']},
+  {name:'Fantastic Four 神奇四侠',members:[
+    'Reed Richards 神奇先生','Sue Storm 峰值','Ben Grimm 石头人','Human Torch Johnny','Namorita']},
+  {name:'Justice League 正义联盟',members:[
+    '峰值超人 Superman','常态超人','蝙蝠侠(凡人峰值)','Flash 常态','Wally West（沃利·韦斯特）',
+    'Jay Garrick（杰伊·加里克）','Kid Flash（Wallace West）','Aquaman 海王','Martian Manhunter',
+    '绿灯侠','Supergirl','Shazam']},
+  {name:'Spider-Family 蜘蛛侠家族',members:[
+    '常态蜘蛛侠 Peter Parker','Spider-Gwen','Kaine Parker','Spider-Punk','Prowler','The Spot']},
+  {name:'Autobots 汽车人',members:[
+    '擎天柱 Optimus Prime','补天士 Rodimus Prime','钢锁 Grimlock','计算王 Computron',
+    '守护神 Defensor','大无畏 Superion','擎天圣 Optimal Optimus']},
+  {name:'Decepticons 霸天虎',members:[
+    '威震天 Megatron','惊破天 Galvatron','飞天虎 Menasor','混天豹 Bruticus','求雨鬼 Abominus',
+    '大力神 Devastator','海底狂魔 King Poseidon','红蜘蛛 Starscream','声波 Soundwave']},
+  {name:'龙珠战士',members:['MUI Goku','Vegeta ego','常态 Goku/Vegeta']},
+  {name:'西游师徒',members:['孙悟空(大闹天宫态)','猪八戒','沙僧','白龙马']},
+  {name:'JoJo 替身使者',members:[
+    'Star Platinum: The World 承太郎','The World DIO','Tusk Act 4 Johnny','D4C Love Train Valentine',
+    'King Crimson Diavolo','Made in Heaven Pucci','究极 Kars','Wonder of U 透龙','Weather Report',
+    'Killer Queen / BtD','GER 黄金体验镇魂曲']},
+  {name:'Bleach 死神',members:['Ichigo 终解','Ichigo 常态']},
+  {name:'Naruto 师徒/同伴',members:['Naruto/Sasuke 峰值','青年 Naruto/Sasuke']},
+  {name:'小圆 圆焰羁绊',members:['Ultimate Madoka 终极圆神','晓美焰(常态) Homura','恶魔焰 Akuma Homura']},
+  {name:'Eternals 永恒族',members:['Ikaris','Gilgamesh']},
+  {name:'Spawn 反英雄线',members:['Spawn 常态 (Al Simmons)','Divine / God Spawn 峰值']}
+];
+
+// from 对 to 存在克制关系（from 占优）；why 为克制依据
+const COUNTERS=[
+  {from:'Morlun',to:'常态蜘蛛侠 Peter Parker',why:'蜘蛛图腾猎手，专克蜘蛛系存在'},
+  {from:'反浩克装甲 Hulkbuster',to:'War Hulk 战争浩克',why:'反浩克设计专门压制浩克级蛮力'},
+  {from:'Ultron',to:'钢铁侠 Tony Stark 峰值',why:'奥创源自斯塔克科技，反制其装备体系'},
+  {from:'Ultron',to:'常态雷神 Thor',why:'机器人军团战术克制神级近战'},
+  {from:'Doomsday',to:'峰值超人 Superman',why:'毁灭日曾实战击杀超人，逐级适应其能力'},
+  {from:'Doomsday',to:'常态超人',why:'毁灭日的进化适应克制超人'},
+  {from:'Naruto/Sasuke 峰值',to:'大筒木辉夜',why:'六道之力封印辉夜，对位克制'},
+  {from:'Gojo Satoru',to:'Ryomen Sukuna 宿傩',why:'五条悟的无下限与术式压制宿傩'},
+  {from:'Ryomen Sukuna 宿傩',to:'Gojo Satoru',why:'宿傩的解/捌之刃可突破无下限，互为宿敌'},
+  {from:'Anti-Spiral',to:'SI Simon 西蒙',why:'反螺旋对立螺旋因果，概念级压制'},
+  {from:'威震天 Megatron',to:'擎天柱 Optimus Prime',why:'两派领袖宿敌，战术与火力对位压制'},
+  {from:'Magneto',to:'Wolverine 金刚狼',why:'掌控金属，可压制艾德曼合金骨架的金刚狼'},
+  {from:'Magneto',to:'Cyclops',why:'磁场可偏转光学射线，克制镭射眼'},
+  {from:'红蜘蛛 Starscream',to:'威震天 Megatron',why:'长期篡位，伺机背刺领袖'},
+  {from:'飞天虎 Menasor',to:'大无畏 Superion',why:'飞虎队合体与飞行太保合体为宿敌对位'},
+  {from:'守护神 Defensor',to:'混天豹 Bruticus',why:'机器卫兵合体对战战车队合体'}
+];
+
 function fillOptions(sel){
   sel.innerHTML='';
   const ph=document.createElement('option');ph.value='';ph.textContent=t('pickChar');sel.appendChild(ph);
@@ -878,6 +944,28 @@ function aggregate(list){
   if(!uncapped) total=list.reduce((s,r)=>s+(r.score.total||0),0);
   const axes={}; AXES.forEach(([k])=>{ axes[k]=list.reduce((s,r)=>s+(r.score[k]||0),0)/list.length; });
   return {uncapped,total,axes,count:list.length};
+}
+function bondReport(recs){
+  const byGroup={};
+  recs.forEach(r=>BOND_GROUPS.forEach(g=>{ if(g.members.includes(r.name)){(byGroup[g.name]=byGroup[g.name]||[]).push(r.name);} }));
+  const groups=Object.entries(byGroup).filter(([,v])=>v.length>=2).map(([group,members])=>({group,members}));
+  let pairs=0; groups.forEach(g=>pairs+=g.members.length*(g.members.length-1)/2);
+  const pct=Math.min(0.25,0.10*pairs);
+  return {groups,pairs,pct};
+}
+function counterReport(recsA,recsB){
+  const a=new Set(recsA.map(r=>r.name)), b=new Set(recsB.map(r=>r.name));
+  const aToB=[], bToA=[];
+  COUNTERS.forEach(c=>{
+    if(a.has(c.from)&&b.has(c.to)) aToB.push(c);
+    if(b.has(c.from)&&a.has(c.to)) bToA.push(c);
+  });
+  return {aToB,bToA};
+}
+function compositeScore(agg,bondPct,counterNet){
+  const mult=Math.max(0.5,1+bondPct+counterNet);
+  if(agg.uncapped) return {uncapped:true,total:null,mult};
+  return {uncapped:false,total:Math.round((agg.total||0)*mult),mult};
 }
 function modeLabel(){
   const nA=rosterA.length, nB=rosterB.length;
@@ -1034,19 +1122,25 @@ function renderCompare(){
   const A=rosterRecs('A'), B=rosterRecs('B');
   if(!A.length||!B.length){cmpResult.innerHTML='';return;}
   const aggA=aggregate(A), aggB=aggregate(B);
-  const aUnc=aggA.uncapped, bUnc=aggB.uncapped;
+  const bondA=bondReport(A), bondB=bondReport(B);
+  const cnt=counterReport(A,B);
+  const netA=cnt.aToB.length*0.10-cnt.bToA.length*0.10;
+  const netB=-netA;
+  const compA=compositeScore(aggA,bondA.pct,netA);
+  const compB=compositeScore(aggB,bondB.pct,netB);
+  const aUnc=compA.uncapped, bUnc=compB.uncapped;
   let verdict, cls='', sideAWin;
   if(aUnc && !bUnc){sideAWin=true;verdict=`${t('rosterA')} ${t('cmpVerdict')}`;cls='win-a';}
   else if(bUnc && !aUnc){sideAWin=false;verdict=`${t('rosterB')} ${t('cmpVerdict')}`;cls='win-b';}
   else if(aUnc && bUnc){sideAWin=true;verdict=t('cmpTie');cls='tie';}
-  else if(aggA.total>aggB.total){sideAWin=true;verdict=`${t('rosterA')} ${t('cmpVerdict')}`;cls='win-a';}
-  else if(aggB.total>aggA.total){sideAWin=false;verdict=`${t('rosterB')} ${t('cmpVerdict')}`;cls='win-b';}
+  else if((compA.total||0)>(compB.total||0)){sideAWin=true;verdict=`${t('rosterA')} ${t('cmpVerdict')}`;cls='win-a';}
+  else if((compB.total||0)>(compA.total||0)){sideAWin=false;verdict=`${t('rosterB')} ${t('cmpVerdict')}`;cls='win-b';}
   else{sideAWin=true;verdict=t('cmpTie');cls='tie';}
 
   let ratioTxt='';
   if(aUnc||bUnc){ratioTxt=t('uncapped');}
-  else if(aggB.total>0&&aggA.total>0){
-    const r=Math.round((Math.max(aggA.total,aggB.total)/Math.min(aggA.total,aggB.total))*10)/10;
+  else if((compB.total||0)>0&&(compA.total||0)>0){
+    const r=Math.round((Math.max(compA.total,compB.total)/Math.min(compA.total,compB.total))*10)/10;
     ratioTxt=r>1?t('cmpRatio',{n:r.toLocaleString('en-US')}):t('cmpTie2');
   }
 
@@ -1070,7 +1164,7 @@ function renderCompare(){
   else if(bUnc){prob={pa:5,pb:95};}
   else{
     const tierAdv=(tb-ta)/(TIER_ORDER.length-1);
-    const ratioAdv=Math.log10((aggA.total||1)/(aggB.total||1))/6;
+    const ratioAdv=Math.log10((compA.total||1)/(compB.total||1))/6;
     const axisAdv=(leadA-leadB)/6;
     const realAdv=(aggA.axes.real-aggB.axes.real)/100;
     let adv=0.45*tierAdv+0.25*ratioAdv+0.18*axisAdv+0.12*realAdv;
@@ -1089,24 +1183,35 @@ function renderCompare(){
     ? encodeURIComponent(`Battle simulation: ${A.map(enName).join(' and ')} versus ${B.map(enName).join(' and ')}. Analyze the team fight, who wins, and multiple possible outcomes.`)
     : encodeURIComponent(`战力对比：${A.map(dispName).join('、')} 对阵 ${B.map(dispName).join('、')}，分析团队战胜负与多种可能性。`);
 
-  const rosterHtml=(list,side,clsSide)=>`
+  const rosterHtml=(list,side,clsSide,comp,bond)=>{
+    const compTxt=comp.uncapped?'∞':'×'+Number(comp.total).toLocaleString('en-US');
+    const bondTxt=bond.pct>0?t('synergyPct',{p:Math.round(bond.pct*100)}):'';
+    return `
     <div class="cmp-roster ${clsSide}">
       <div class="cmp-roster-head">${t(side==='A'?'rosterA':'rosterB')} · ${list.length}</div>
       <div class="cmp-roster-cards">${list.map(r=>cmpCard(r,clsSide)).join('')}</div>
       <div class="cmp-roster-agg">
-        <div class="cmp-total">${fmtPower(aggScore(side==='A'?aggA:aggB))}</div>
+        <div class="cmp-comp"><span class="comp-label">${t('compScore')}</span><span class="comp-total">${compTxt}</span></div>
         <div class="cmp-bars">${axisBars(aggScore(side==='A'?aggA:aggB))}</div>
         <div class="cmp-agg-label">${t('aggLabel')}</div>
+        ${bondTxt?`<div class="cmp-bond">🔗 ${esc(bondTxt)}</div>`:''}
       </div>
     </div>`;
+  };
+
+  const nameOf=n=>{const r=findByName(n);return r?dispName(r):n;};
+  const bondTxtA=bondA.groups.map(g=>`${g.group}（${g.members.map(nameOf).join('、')}）`).join('；');
+  const bondTxtB=bondB.groups.map(g=>`${g.group}（${g.members.map(nameOf).join('、')}）`).join('；');
+  const counterTxtA=cnt.aToB.map(c=>`${nameOf(c.from)} ${lang==='en'?'counters':'克制'} ${nameOf(c.to)}（${c.why}）`).join('；');
+  const counterTxtB=cnt.bToA.map(c=>`${nameOf(c.from)} ${lang==='en'?'counters':'克制'} ${nameOf(c.to)}（${c.why}）`).join('；');
 
   const possBlock=isTeam?`<li>${t('teamSynergy')} · ${t('teamPossibilities')}：分别评估先手集火、远程空中压制、防御与再生续航、规则权能先手等不同路线下的胜负走向。</li>`:'';
 
   cmpResult.innerHTML=`
     <div class="cmp-grid ${cls}">
-      ${rosterHtml(A,'A','a')}
+      ${rosterHtml(A,'A','a',compA,bondA)}
       <div class="cmp-mid"><div class="cmp-verdict">${verdict}</div><div class="cmp-gap">${ratioTxt}</div></div>
-      ${rosterHtml(B,'B','b')}
+      ${rosterHtml(B,'B','b',compB,bondB)}
     </div>
 
     <div class="cmp-section">
@@ -1118,8 +1223,10 @@ function renderCompare(){
     <div class="cmp-section">
       <h3>${t('process')}</h3>
       <ul class="analysis-list">
-        <li>${tierNote}；${lang==='en'?'multiplier':'倍率合计'} ${fmtNum(aggA.total)} : ${fmtNum(aggB.total)}${ratioTxt?`，${ratioTxt}`:''}。</li>
+        <li>${tierNote}；${lang==='en'?'raw multiplier':'原始倍率合计'} ${fmtNum(aggA.total)} : ${fmtNum(aggB.total)}；${t('compScore')} ${fmtNum(compA.total)} : ${fmtNum(compB.total)}${ratioTxt?`，${ratioTxt}`:''}。</li>
         <li>${settingLine}</li>
+        ${(bondTxtA||bondTxtB)?`<li>🔗 <b>${t('bondTag')}</b>：${t('rosterA')} ${bondTxtA||(lang==='en'?'no bonded member':'无同队羁绊')}；${t('rosterB')} ${bondTxtB||(lang==='en'?'no bonded member':'无同队羁绊')}。</li>`:''}
+        ${(counterTxtA||counterTxtB)?`<li>⚔ <b>${t('counterTag')}</b>：${counterTxtA||(lang==='en'?'no counter to opponent':'无对位克制')}${counterTxtB?`；${counterTxtB}`:''}。</li>`:''}
         <li>${t('axesLead',{a:t('rosterA'),ax:axesA.length?axesA.join(sep):(lang==='en'?'none':'无'),b:t('rosterB'),bx:axesB.length?axesB.join(sep):(lang==='en'?'none':'无')})}</li>
         <li>${cls==='tie'?t('judgeTie'):t('judge',{w:t(sideAWin?'rosterA':'rosterB'),ax:dominant.length?dominant.join(sep):(lang==='en'?'balanced loadout':'更均衡的配置'),l:t(sideAWin?'rosterB':'rosterA')})}</li>
         ${possBlock}
@@ -1150,7 +1257,10 @@ function renderCompare(){
       <a class="btn" href="https://www.baidu.com/s?wd=${gq}" target="_blank" rel="noopener">${t('baidu')}</a>
     </div>
     <p class="cmp-note">${t('cmpNote')}`;
-  hydrateAI(A,B,{winner:t(sideAWin?'rosterA':'rosterB'),loser:t(sideAWin?'rosterB':'rosterA'),pa:prob.pa,pb:prob.pb,cls,team:isTeam});
+  hydrateAI(A,B,{winner:t(sideAWin?'rosterA':'rosterB'),loser:t(sideAWin?'rosterB':'rosterA'),pa:prob.pa,pb:prob.pb,cls,team:isTeam,
+    bonds:{a:bondA.groups,b:bondB.groups},
+    counters:{aToB:cnt.aToB,bToA:cnt.bToA},
+    comp:{a:compA.total,b:compB.total}});
 }
 
 function ensureOption(sel,name){

@@ -44,6 +44,10 @@ h1{font-size:26px}
 .cmp-roster-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
 .cmp-roster-agg{background:var(--bg,#0d1117);border:1px dashed var(--line);border-radius:var(--radius);padding:10px;text-align:center}
 .cmp-agg-label{font-size:11px;color:var(--muted);margin-top:4px}
+.cmp-comp{display:flex;align-items:baseline;justify-content:center;gap:8px;margin:2px 0 6px}
+.comp-label{font-size:12px;color:var(--muted)}
+.comp-total{font-size:20px;font-weight:800;color:var(--accent)}
+.cmp-bond{font-size:12px;color:var(--good,#3fb950);margin-top:6px}
 .cmp-roster-agg .cmp-total{font-size:22px;margin:4px 0}
 .cmp-grid{display:grid;grid-template-columns:1fr 160px 1fr;gap:16px;align-items:stretch}
 .cmp-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;text-align:center}

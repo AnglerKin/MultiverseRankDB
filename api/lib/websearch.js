@@ -44,7 +44,7 @@ async function searchTavily(q, num) {
   const j = await g.json();
   if (!g.ok) throw { status: 502, detail: (j && (j.error || j.message)) || g.status };
   return ((j.results) || []).slice(0, num).map(it => ({
-    title: unescapeHtml(it.title || ''),
+    title: unescapeHtml(it.title || it.url || ''),
     url: it.url || '',
     snippet: unescapeHtml(String(it.content || '').slice(0, 300))
   }));

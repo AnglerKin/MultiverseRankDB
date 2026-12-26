@@ -1,8 +1,10 @@
-// Vercel serverless: server-side death-battle analysis for the compare panel.
+// Vercel serverless: death-battle analysis for 1v1 or team (Nv1 / 1vN / NvN) matches.
 // Providers (server-side keys only, never exposed to the browser):
 //   - Groq (OpenAI-compatible chat completions), used when GROQ_API_KEY is set
 //   - Gemini Developer API, used as fallback when only GEMINI_API_KEY is set
-// Frontend calls POST /api/compare and expects { analysis: string }.
+// Frontend POST /api/compare expects { analysis: string }.
+// Payload: { lang, teams:{ a:[profile...], b:[profile...] }, local, mode }
+// Backward compatible with legacy single-profile { a, b } object payload.
 
 const GROQ_URL = 'https://api.groq.com/openai/v1/chat/completions';
 const GROQ_MODEL = process.env.GROQ_MODEL || 'openai/gpt-oss-120b';
@@ -11,8 +13,13 @@ const TIMEOUT_MS = 12000;
 
 function clean(s) { return String(s || '').replace(/\s+/g, ' ').trim(); }
 
-function profileBlock(p, side, lang) {
-  if (!p) return side + ': （缺失）';
+function asList(x) {
+  if (!x) return [];
+  return Array.isArray(x) ? x : [x];
+}
+
+function profileBlock(p, sideLabel, index, lang) {
+  if (!p) return sideLabel + '：（缺失）';
   const en = lang === 'en';
   const axisNames = en
     ? ['Strength', 'Speed', 'Durability', 'Energy', 'Skill', 'Reality']
@@ -24,9 +31,10 @@ function profileBlock(p, side, lang) {
     return n + ' ' + v;
   }).join('；');
   const mult = sc.uncapped ? '∞（不可计量）' : (sc.total == null ? '–' : '×' + Number(sc.total).toLocaleString('en-US'));
+  const idx = index != null ? (en ? `#${index + 1} ` : `成员 ${index + 1}：`) : '';
 
   const lines = [
-    (p.name || '') + (p.en ? (en ? ' (' + p.en + ')' : '（' + p.en + '）') : ''),
+    idx + (p.name || '') + (p.en ? (en ? ' (' + p.en + ')' : '（' + p.en + '）') : ''),
     '体系/版本：' + (p.system || '') + (p.version ? ' · ' + p.version : '') + '｜梯队：' + (p.tier || '') + '｜倍率：' + mult,
     '六维：' + axis,
     '定位：' + clean(p.ability || ''),
@@ -39,11 +47,24 @@ function profileBlock(p, side, lang) {
   return lines.join('\n');
 }
 
-function buildPrompt(a, b, local, lang) {
+function rosterBlocks(list, sideLabel, lang) {
+  return list.map((p, i) => profileBlock(p, sideLabel, i, lang)).join('\n\n');
+}
+
+function buildPrompt(a, b, local, lang, team) {
   const en = lang === 'en';
+  const nameList = arr => arr.map(p => p.name).join(en ? ', ' : '、');
+  const aNames = nameList(a), bNames = nameList(b);
+
   const sys = en
-    ? `You are a cross-franchise power-scaling analyst. Write a death-battle analysis strictly from the supplied profiles and this site's anchors (tier, six axes, multiplier, local verdict). Do not invent feats, ranks or official canon outside the profiles; distinguish canon peak, form/version context. If both are unmeasurable origin-tier or tied, state there is no canon matchup and do not force a winner. Respond in English. Always use the actual character names; never use A, B, "the former", "the latter", "one side" or "the other side" as labels. Be reasonably detailed and structured, bullets allowed, no tables, under 700 words; make all five sections complete and finish with the context caveat. Structure: 1) one-line verdict; 2) each side's edge and core toolkit; 3) key counters and weaknesses; 4) how each side could win and the edge; 5) context and luck caveat. Clear paragraphs, avoid filler boilerplate.`
-    : `你是跨体系战力研判助手。严格依据给定的双方角色档案与本站锚点（梯队、六维、倍率、本地判定）撰写死斗研判；不得编造档案外的战绩、等级或官方设定；区分正史峰值、形态/版本口径；若双方为不可度量本源层或并列，须说明无正史交手依据、不强行分高低。输出语言：中文。全程直接使用两个角色的实际名称，禁止使用 A、B、前者、后者、一方、另一方这类代称。分析要充实、分节展开，可用要点列举；不使用表格；总长度 600–800 字，务必保证五个部分全部写完、结尾的口径与偶然性提醒不得省略或截断。结构：1) 一句话总判；2) 双方优势与核心手段；3) 关键克制与短板；4) 双方各自的取胜路径与赢面；5) 口径与偶然性提醒。段落清晰，避免模板腔与空泛套话。`;
+    ? team
+      ? `You are a cross-franchise team battle analyst. Given two rosters (1v1, Nv1, 1vN or NvN) and this site's anchors, analyze the death-battle strictly from the supplied profiles and anchors. Do not invent feats, ranks or canon outside the profiles; distinguish canon peak, form/version context. If both sides are unmeasurable origin-tier or tied, state there is no canon matchup and do not force a winner. Respond in English. Always use actual character names; never use A, B, "the former", "the latter", "one side" or "the other side" as labels.
+Cover: 1) roster composition and how members complement or overlap; 2) likely synergy, focus-fire target selection and who the opposing side must take down first; 3) counters, weaknesses and the biggest threat on each side; 4) MULTIPLE plausible outcomes — e.g. one side sweeps, a stalemate broken after attrition, the underdog flips it, or a draw — and the concrete conditions for each; 5) context and luck caveat. Be specific, use bullets, no tables, under 800 words; finish every section and the closing caveat.`
+      : `You are a cross-franchise power-scaling analyst. Write a death-battle analysis strictly from the supplied profiles and this site's anchors. Do not invent feats, ranks or canon outside the profiles; distinguish canon peak and form/version context. If both are unmeasurable origin-tier or tied, state there is no canon matchup and do not force a winner. Respond in English. Always use the actual character names; never use A, B, "the former", "the latter", "one side" or "the other side" as labels. Be reasonably detailed and structured, bullets allowed, no tables, under 700 words; make all five sections complete and finish with the context caveat. Structure: 1) one-line verdict; 2) each side's edge and core toolkit; 3) key counters and weaknesses; 4) how each side could win and the edge; 5) context and luck caveat.`
+    : team
+      ? `你是跨体系团队战研判助手。根据双方阵容（1v1、多对 1、1 对多或多对多）的档案与本站锚点撰写死斗研判；不得编造档案外的战绩、等级或官方设定；区分正史峰值、形态/版本口径。双方为不可度量本源层或并列时，须说明无正史交手依据、不强行分高低。输出语言：中文。全程直接使用角色实际名称，禁止使用 A、B、前者、后者、一方、另一方这类代称。
+必须覆盖：1) 双方配队构成，成员之间是互补还是重复；2) 协同方式、集火目标选择，以及对方必须优先解决谁；3) 克制链、短板与各方最大威胁；4) 多种可能胜负走向——例如一方碾压、僵持消耗后一方胜出、弱势方翻盘、平局——分别给出成立的具体条件；5) 口径与偶然性提醒。要点列举、不使用表格，总长度 600–800 字，各部分写全，结尾提醒不得省略或截断。`
+      : `你是跨体系战力研判助手。严格依据给定的双方角色档案与本站锚点（梯队、六维、倍率、本地判定）撰写死斗研判；不得编造档案外的战绩、等级或官方设定；区分正史峰值、形态/版本口径；若双方为不可度量本源层或并列，须说明无正史交手依据、不强行分高低。输出语言：中文。全程直接使用两个角色的实际名称，禁止使用 A、B、前者后者、一方、另一方这类代称。分析要充实、分节展开，可用要点列举；不使用表格；总长度 600–800 字，务必保证五个部分全部写完、结尾的口径与偶然性提醒不得省略或截断。结构：1) 一句话总判；2) 双方优势与核心手段；3) 关键克制与短板；4) 双方各自的取胜路径与赢面；5) 口径与偶然性提醒。段落清晰，避免模板腔与空泛套话。`;
 
   const localLine = local
     ? (en
@@ -52,11 +73,14 @@ function buildPrompt(a, b, local, lang) {
     : '';
 
   const mapping = en
-    ? `The two characters are ${a.name} and ${b.name}. Use these names throughout; do not use A or B or any side label.`
-    : `两个角色是 ${a.name} 与 ${b.name}。正文一律用这两个名字称呼，不要出现 A、B 或任何一方/另一方的代称。`;
+    ? `The characters on Side A are ${aNames}; on Side B are ${bNames}. Use these names throughout; do not use A or B or any side label.`
+    : `左侧阵容成员：${aNames}；右侧阵容成员：${bNames}。正文一律用这些名字称呼，不要出现 A、B 或任何一方/另一方的代称。`;
+
   const user = [
-    profileBlock(a, 'A', lang),
-    profileBlock(b, 'B', lang),
+    team ? 'Side A roster:' : 'Character A:',
+    rosterBlocks(a, 'Side A', lang),
+    team ? 'Side B roster:' : 'Character B:',
+    rosterBlocks(b, 'Side B', lang),
     mapping,
     localLine,
     en ? 'Now write the death-battle analysis.' : '请据此撰写死斗研判。'
@@ -89,6 +113,13 @@ async function callGroq(prompt, key) {
   const text = (((j.choices && j.choices[0]) || {}).message || {}).content || '';
   const out = String(text).trim();
   if (!out) throw { status: 502, detail: 'empty_completion' };
+  // gpt-oss json_object may wrap prose in a JSON object; unwrap if so.
+  if (/^\s*\{/.test(out)) {
+    try {
+      const obj = JSON.parse(out);
+      return obj.analysis || obj.text || JSON.stringify(obj);
+    } catch { return out; }
+  }
   return out;
 }
 
@@ -127,8 +158,14 @@ export default async function handler(req, res) {
   }
 
   const lang = data.lang === 'en' ? 'en' : 'zh';
-  const a = data.a, b = data.b;
-  if (!a || !b || !a.name || !b.name) {
+
+  // Accept teams.a/teams.b arrays; fall back to legacy a/b single or array.
+  const teams = data.teams || {};
+  let a = asList(teams.a || data.a);
+  let b = asList(teams.b || data.b);
+  a = a.filter(x => x && x.name);
+  b = b.filter(x => x && x.name);
+  if (!a.length || !b.length) {
     res.statusCode = 400;
     return res.end(JSON.stringify({ error: 'missing_profile' }));
   }
@@ -140,8 +177,10 @@ export default async function handler(req, res) {
     return res.end(JSON.stringify({ error: 'unconfigured' }));
   }
 
+  const team = a.length > 1 || b.length > 1;
+
   try {
-    const prompt = buildPrompt(a, b, data.local, lang);
+    const prompt = buildPrompt(a, b, data.local, lang, team);
     const analysis = groqKey ? await callGroq(prompt, groqKey) : await callGemini(prompt, gemKey);
     res.statusCode = 200;
     return res.end(JSON.stringify({ analysis }));

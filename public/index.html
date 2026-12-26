@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>跨体系战力排行榜</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/style.css?v=20261226i">
+  <link rel="stylesheet" href="assets/style.css?v=20261226m">
 </head>
 <body>
   <header class="top">
@@ -19,6 +19,7 @@
         <button id="langToggle" class="btn btn-ghost" type="button">EN</button>
         <button id="newCharBtn" class="btn btn-ghost" type="button">➕ 新建角色</button>
         <button id="cmpToggle" class="btn btn-primary" type="button">⚔ 战力对比</button>
+        <button id="randomCmp" class="btn btn-ghost" type="button">🎲 随机对战</button>
       </div>
     </div>
     <div class="filters">
@@ -35,13 +36,26 @@
 
   <section id="cmpPanel" class="cmp-panel hidden">
     <div class="cmp-head">
-      <h2>双角色战力模拟对比</h2>
+      <h2 id="cmpTitle">战力模拟对比</h2>
       <button id="cmpClose" class="btn btn-ghost" type="button">收起</button>
     </div>
+    <div class="cmp-mode" id="cmpMode"></div>
     <div class="cmp-pickers">
-      <select id="cmpA"></select>
+      <div class="cmp-side">
+        <div class="cmp-chips" id="chipsA"></div>
+        <div class="cmp-picker-row">
+          <select id="cmpA"></select>
+          <button id="addA" class="btn" type="button">＋</button>
+        </div>
+      </div>
       <span class="cmp-vs">VS</span>
-      <select id="cmpB"></select>
+      <div class="cmp-side">
+        <div class="cmp-chips" id="chipsB"></div>
+        <div class="cmp-picker-row">
+          <select id="cmpB"></select>
+          <button id="addB" class="btn" type="button">＋</button>
+        </div>
+      </div>
     </div>
     <div id="cmpResult" class="cmp-result"></div>
   </section>
@@ -63,8 +77,8 @@
 
   <button id="backTop" class="back-top hidden" type="button" aria-label="back to top">⬆</button>
 
-  <script src="assets/data.js?v=20261226i"></script>
-  <script src="assets/app.js?v=20261226i"></script>
+  <script src="assets/data.js?v=20261226m"></script>
+  <script src="assets/app.js?v=20261226m"></script>
 </body>
 </html>
 

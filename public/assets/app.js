@@ -7,7 +7,7 @@ const count = document.getElementById('count');
 const modal = document.getElementById('modal');
 const modalBody = document.getElementById('modalBody');
 const toast = document.getElementById('toast');
-const VERSION = 'v1.4.0';
+const VERSION = 'v1.5.0';
 const homeBtn = document.getElementById('homeBtn');
 const backTop = document.getElementById('backTop');
 
@@ -69,6 +69,19 @@ const I18N = {
     toCompareA: '⚔ 加入左侧对比',
     toCompareB: '⚔ 加入右侧对比',
     pickChar: '— 选择角色 —',
+    cmpTitle: '战力模拟对比',
+    randomCmp: '🎲 随机对战',
+    rosterFull: '每侧最多 5 人出战',
+    addChar: '添加到本侧',
+    removeChar: '移除',
+    rosterA: '左侧阵容',
+    rosterB: '右侧阵容',
+    mode1v1: '1v1 单人对战',
+    modeTeam: '团队战（{nA} 对 {nB}）',
+    aggLabel: '阵容合计（六维均值 · 倍率合计）',
+    teamSynergy: '配队与协同',
+    teamPossibilities: '多种胜负可能性',
+    teamHint: '可在同一侧继续添加多名角色，组成 1v1、多对 1、1 对多或多对多对战。',
     legend: '评分锚点：普通人 1 · 凡人巅峰 3 · 精英 100 · 英雄级 1千 · 行星级 10万 · 宇宙级 1亿 · 本源 ∞',
     guideTitle: '六维评级说明',
     guideIntro: '六维是 0–100 的相对强弱分项（与顶部「战力倍率：普通人=1 的指数倍率」是两套口径，分项仅供同口径横向参考，不代表实战必胜）；每项保留一位小数。',
@@ -186,6 +199,19 @@ const I18N = {
     toCompareA: '⚔ Add to side A',
     toCompareB: '⚔ Add to side B',
     pickChar: '— Pick a character —',
+    cmpTitle: 'Versus Simulation',
+    randomCmp: '🎲 Random battle',
+    rosterFull: 'Up to 5 fighters per side',
+    addChar: 'Add to this side',
+    removeChar: 'Remove',
+    rosterA: 'Side A',
+    rosterB: 'Side B',
+    mode1v1: '1v1 Duel',
+    modeTeam: 'Team battle ({nA} vs {nB})',
+    aggLabel: 'Roster aggregate (avg axes · total multiplier)',
+    teamSynergy: 'Composition & synergy',
+    teamPossibilities: 'Multiple possible outcomes',
+    teamHint: 'Add more characters to either side for 1v1, Nv1, 1vN or NvN battles.',
     legend: 'Anchors: civilian 1 · peak human 3 · elite 100 · hero 1k · planetary 100k · cosmic 100M · origin ∞',
     guideTitle: 'Six-axis rating guide',
     guideIntro: 'The six axes are relative 0–100 ratings (a separate scale from the “power multiplier” above, which anchors a civilian at 1). Axis scores are for like-for-like comparison only and do not guarantee a win; each value keeps one decimal.',
@@ -347,13 +373,14 @@ function findByName(n){return RANK_DATA.find(r=>r.name===n)||genChars.get(n)||te
 function enName(r){const m=(r.name||'').match(/[A-Za-z][A-Za-z0-9 .'-]*/g);const en=(m||[]).map(x=>x.trim()).filter(x=>x.length>=2).join(' ');return en||r.name;}
 function dispName(r){return lang==='en'?enName(r):r.name;}
 function fmtNum(v){return v==null?'∞':Number(v).toLocaleString('en-US');}
-function fmtPower(r){return r.score.uncapped?'∞':'×'+Number(r.score.total).toLocaleString('en-US');}
+function fmtPower(r){const sc=r.score||r;return sc.uncapped?'∞':'×'+Number(sc.total).toLocaleString('en-US');}
 function fmtAxis(v){return v==null?'–':Number(v).toFixed(1);}
 let HIDDEN = loadHidden();
 function isHidden(name){ return HIDDEN.includes(name); }
 function avatarHtml(r, cls){
   const src=r.av||'';
-  if(src) return `<img class="${cls}" src="${esc(src)}" alt="${esc(dispName(r))}" loading="lazy" data-tier="${esc(r.tier||'T7')}" data-name="${esc(dispName(r))}">`;
+  const eager=/cmp-av|modal-av/.test(cls);
+  if(src) return `<img class="${cls}" src="${esc(src)}" alt="${esc(dispName(r))}" loading="${eager?'eager':'lazy'}" data-tier="${esc(r.tier||'T7')}" data-name="${esc(dispName(r))}">`;
   const ch=esc((dispName(r)||'?').trim().slice(0,1).toUpperCase());
   return `<div class="${cls} empty" data-tier="${esc(r.tier||'T7')}">${ch}</div>`;
 }
@@ -795,6 +822,8 @@ function saveWishlist(w){localStorage.setItem('mr_wishlist',JSON.stringify(w));}
 const cmpPanel=document.getElementById('cmpPanel');
 const cmpA=document.getElementById('cmpA'), cmpB=document.getElementById('cmpB');
 const cmpResult=document.getElementById('cmpResult');
+const rosterA=[], rosterB=[];
+const MAX_ROSTER=5;
 
 function fillOptions(sel){
   sel.innerHTML='';
@@ -804,6 +833,57 @@ function fillOptions(sel){
   });
 }
 fillOptions(cmpA); fillOptions(cmpB);
+
+function rosterList(side){return String(side).toUpperCase()==='B'?rosterB:rosterA;}
+function rosterRecs(side){return rosterList(side).map(findByName).filter(Boolean);}
+function addToRoster(side){
+  const up=String(side).toUpperCase();
+  const sel=up==='B'?cmpB:cmpA;
+  const name=sel.value; if(!name) return;
+  const list=rosterList(up);
+  const other=rosterList(up==='B'?'A':'B');
+  const oi=other.indexOf(name);
+  if(oi>=0) other.splice(oi,1);
+  if(!list.includes(name)){
+    if(list.length>=MAX_ROSTER){showToast(t('rosterFull'));return;}
+    list.push(name);
+  }
+  renderChips();
+  document.getElementById('cmpMode').textContent=modeLabel();
+  renderCompare();
+}
+function removeFromRoster(side,name){
+  const up=String(side).toUpperCase();
+  const list=rosterList(up);
+  const i=list.indexOf(name); if(i>=0) list.splice(i,1);
+  renderChips();
+  document.getElementById('cmpMode').textContent=modeLabel();
+  renderCompare();
+}
+function renderChips(){
+  const mk=(side,el)=>{
+    el.innerHTML=rosterList(side).map(name=>{
+      const r=findByName(name);
+      const av=r?avatarHtml(r,'chip-av'):'';
+      return `<span class="cmp-chip">${av}<span class="chip-name">${esc(dispName(r||{name}))}</span><button class="chip-x" type="button" title="${t('removeChar')}" data-side="${side}" data-name="${esc(name)}">×</button></span>`;
+    }).join('');
+    [...el.querySelectorAll('.chip-x')].forEach(b=>b.addEventListener('click',()=>removeFromRoster(b.dataset.side,b.dataset.name)));
+  };
+  mk('A',document.getElementById('chipsA'));
+  mk('B',document.getElementById('chipsB'));
+}
+function aggregate(list){
+  const uncapped=list.some(r=>r.score.uncapped);
+  let total=null;
+  if(!uncapped) total=list.reduce((s,r)=>s+(r.score.total||0),0);
+  const axes={}; AXES.forEach(([k])=>{ axes[k]=list.reduce((s,r)=>s+(r.score[k]||0),0)/list.length; });
+  return {uncapped,total,axes,count:list.length};
+}
+function modeLabel(){
+  const nA=rosterA.length, nB=rosterB.length;
+  if(nA<=1&&nB<=1) return t('mode1v1');
+  return t('modeTeam',{nA,nB});
+}
 
 function cmpCard(r, side){
   if(!r) return '<div class="cmp-card empty">未选择</div>';
@@ -909,11 +989,15 @@ function renderAiText(text){
   closeList();
   return html.join('');
 }
-async function hydrateAI(a,b,local){
+async function hydrateAI(recsA, recsB, local){
   const box=document.getElementById('cmpAI'); if(!box) return;
   box.innerHTML='<p class="web-empty">'+esc(t('aiLoading'))+'</p>';
   try{
-    const g=await fetch('/api/compare',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({lang,a:profileOf(a),b:profileOf(b),local})});
+    const g=await fetch('/api/compare',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({
+      lang, mode: modeLabel(),
+      teams:{a:recsA.map(profileOf), b:recsB.map(profileOf)},
+      local
+    })});
     const j=await g.json().catch(()=>({error:'bad_json'}));
     if(g.status===503||j.error==='unconfigured'){ box.innerHTML='<p class="web-empty">'+esc(t('aiUnconfigured'))+'</p>'; return; }
     if(!g.ok){ box.innerHTML='<p class="web-empty">'+esc(t('aiFail'))+'</p>'; return; }
@@ -921,97 +1005,135 @@ async function hydrateAI(a,b,local){
   }catch(e){ box.innerHTML='<p class="web-empty">'+esc(t('aiFail'))+'</p>'; }
 }
 
-function renderCompare(){
-  const a=findByName(cmpA.value), b=findByName(cmpB.value);
-  if(!a||!b){cmpResult.innerHTML='';return;}
-  const aUnc=!!a.score.uncapped, bUnc=!!b.score.uncapped;
-  let verdict, cls='', winner, loser;
-  if(aUnc && !bUnc){winner=a;loser=b;verdict=`${dispName(a)} ${t('cmpVerdict')}`;cls='win-a';}
-  else if(bUnc && !aUnc){winner=b;loser=a;verdict=`${dispName(b)} ${t('cmpVerdict')}`;cls='win-b';}
-  else if(aUnc && bUnc){winner=a;loser=b;verdict=t('cmpTie');cls='tie';}
-  else if(a.score.total>b.score.total){winner=a;loser=b;verdict=`${dispName(a)} ${t('cmpVerdict')}`;cls='win-a';}
-  else if(b.score.total>a.score.total){winner=b;loser=a;verdict=`${dispName(b)} ${t('cmpVerdict')}`;cls='win-b';}
-  else{winner=a;loser=b;verdict=t('cmpTie');cls='tie';}
+function axisVsAgg(aggA, aggB, labelA, labelB){
+  return AXES.map(([k,label,,enL])=>{
+    const va=aggA.axes[k]||0, vb=aggB.axes[k]||0;
+    const d=va-vb;
+    let cls='tie', lead=lang==='en'?'Tied':'持平';
+    if(d>0){cls='lead-a';lead=`${esc(labelA)} ${lang==='en'?'leads':'领先'}`;}
+    else if(d<0){cls='lead-b';lead=`${esc(labelB)} ${lang==='en'?'leads':'领先'}`;}
+    const gap=Math.abs(d);
+    const gapTxt=gap>=20?(lang==='en'?'clear lead':'显著领先'):(gap>0?(lang==='en'?'slight edge':'小幅领先'):(lang==='en'?'tie':'持平'));
+    const gapTxt2=gap?` ${fmtAxis(gap)} 点（${gapTxt}）`:'';
+    const why=d>0?`${esc(labelA)} ${lang==='en'?'leads in ':'在'}${axisReason(k)}${gapTxt2}`
+      :d<0?`${esc(labelB)} ${lang==='en'?'leads in ':'在'}${axisReason(k)}${gapTxt2}`
+      :`${lang==='en'?'Both tie on ':'双方在'}${axisReason(k)}`;
+    return `<div class="axis-vs ${cls}">
+      <span class="axis-num">${fmtAxis(va)}</span>
+      <div class="axis-mid"><span class="axis-label">${lang==='en'?enL:label}</span><span class="axis-why">${why}</span></div>
+      <span class="axis-num">${fmtAxis(vb)}</span>
+    </div>`;
+  }).join('');
+}
+function aggScore(agg){return {pow:agg.axes.pow,spe:agg.axes.spe,dur:agg.axes.dur,enr:agg.axes.enr,int:agg.axes.int,real:agg.axes.real,total:agg.total,uncapped:agg.uncapped};}
+function teamBrief(list){
+  return list.map(r=>`${dispName(r)}（${featList(r)}）`).join(lang==='en'? '; ':'；');
+}
 
-  // 倍率对比（双方都可计量时给比值；不封顶层记 ∞）
+function renderCompare(){
+  const A=rosterRecs('A'), B=rosterRecs('B');
+  if(!A.length||!B.length){cmpResult.innerHTML='';return;}
+  const aggA=aggregate(A), aggB=aggregate(B);
+  const aUnc=aggA.uncapped, bUnc=aggB.uncapped;
+  let verdict, cls='', sideAWin;
+  if(aUnc && !bUnc){sideAWin=true;verdict=`${t('rosterA')} ${t('cmpVerdict')}`;cls='win-a';}
+  else if(bUnc && !aUnc){sideAWin=false;verdict=`${t('rosterB')} ${t('cmpVerdict')}`;cls='win-b';}
+  else if(aUnc && bUnc){sideAWin=true;verdict=t('cmpTie');cls='tie';}
+  else if(aggA.total>aggB.total){sideAWin=true;verdict=`${t('rosterA')} ${t('cmpVerdict')}`;cls='win-a';}
+  else if(aggB.total>aggA.total){sideAWin=false;verdict=`${t('rosterB')} ${t('cmpVerdict')}`;cls='win-b';}
+  else{sideAWin=true;verdict=t('cmpTie');cls='tie';}
+
   let ratioTxt='';
   if(aUnc||bUnc){ratioTxt=t('uncapped');}
-  else if(loser.score.total>0){
-    const r=Math.round((winner.score.total/loser.score.total)*10)/10;
+  else if(aggB.total>0&&aggA.total>0){
+    const r=Math.round((Math.max(aggA.total,aggB.total)/Math.min(aggA.total,aggB.total))*10)/10;
     ratioTxt=r>1?t('cmpRatio',{n:r.toLocaleString('en-US')}):t('cmpTie2');
   }
 
   let leadA=0, leadB=0, axesA=[], axesB=[];
   AXES.forEach(([k,label, ,enL])=>{
-    const d=(a.score[k]||0)-(b.score[k]||0);
+    const d=aggA.axes[k]-aggB.axes[k];
     const lx=lang==='en'?enL:label;
     if(d>0){leadA++;axesA.push(lx);} else if(d<0){leadB++;axesB.push(lx);}
   });
-  const ta=TIER_ORDER.indexOf(a.tier), tb=TIER_ORDER.indexOf(b.tier);
-  const unknownTier = a.tier==='—' || b.tier==='—';
-  const tierNote = unknownTier ? t('tierTemp')
-    : ta===tb ? t('tierNoteSame')
-    : ta<tb ? t('tierNoteAbove',{a:a.tier,b:b.tier}) : t('tierNoteAbove',{a:b.tier,b:a.tier});
-  const dominant = winner===a?axesA:axesB;
   const sep=lang==='en'?', ':'、';
-  const realGap=Math.abs((a.score.real||0)-(b.score.real||0));
+  const tierOf=list=>TIER_ORDER.indexOf(list.map(r=>r.tier).sort((x,y)=>TIER_ORDER.indexOf(x)-TIER_ORDER.indexOf(y))[0]||'T7');
+  const ta=tierOf(A), tb=tierOf(B);
+  const tierNote=t('tierTemp');
+  const dominant=sideAWin?axesA:axesB;
+  const realGap=Math.abs(aggA.axes.real-aggB.axes.real);
   const haxNote = realGap>=15 ? t('hax') : t('hax2');
 
-  // 估算胜率：不封顶对可计量按 95/5，双不封顶 50/50；其余由梯队差、倍率比、分项领先、规则权能加权
   let prob;
   if(aUnc&&bUnc){prob={pa:50,pb:50};}
   else if(aUnc){prob={pa:95,pb:5};}
   else if(bUnc){prob={pa:5,pb:95};}
   else{
     const tierAdv=(tb-ta)/(TIER_ORDER.length-1);
-    const ratioAdv=Math.log10((a.score.total||1)/(b.score.total||1))/6;
+    const ratioAdv=Math.log10((aggA.total||1)/(aggB.total||1))/6;
     const axisAdv=(leadA-leadB)/6;
-    const realAdv=((a.score.real||0)-(b.score.real||0))/100;
+    const realAdv=(aggA.axes.real-aggB.axes.real)/100;
     let adv=0.45*tierAdv+0.25*ratioAdv+0.18*axisAdv+0.12*realAdv;
     adv=Math.max(-1,Math.min(1,adv));
     let pa=Math.max(5,Math.min(95,Math.round(50+50*adv)));
     prob={pa,pb:100-pa};
   }
-  const favCond=cls==='tie'?t('tieCond'):t('favSetting',{n:dispName(winner),ver:winner.version||'',feats:esc(featList(winner)),sc:scenarioOf(winner)});
-  const undCond=cls==='tie'?t('tieCond'):t('undSetting',{n:dispName(loser),ver:loser.version||'',feats:esc(featList(loser)),sc:scenarioOf(loser),wk:weaknessOf(loser)||t('weakDefault')});
 
-  const abilityBrief=r=>{const p=featList(r);return p.length>46?p.slice(0,46)+'…':p;};
-  const settingLine=t('settingCompare',{a:dispName(a),aAb:esc(abilityBrief(a)),b:dispName(b),bAb:esc(abilityBrief(b)),assump:t('assumption')});
+  const isTeam=A.length>1||B.length>1;
+  const favSide=sideAWin?A:B, undSide=sideAWin?B:A;
+  const favCond=cls==='tie'?t('tieCond'):teamBrief(favSide);
+  const undCond=cls==='tie'?t('tieCond'):teamBrief(undSide);
+  const settingLine=t('settingCompare',{a:teamBrief(A),aAb:'',b:teamBrief(B),bAb:'',assump:t('assumption')});
 
   const gq=lang==='en'
-    ? encodeURIComponent(`Compare the powers of character ${enName(a)} and character ${enName(b)}; if they fight to the death, who wins? If ${enName(a)} wins, how big is the edge and how do they win? If ${enName(b)} wins, how?`)
-    : encodeURIComponent(`对比角色${dispName(a)}和角色${dispName(b)}的战力，如果死斗，胜负如何？如果${dispName(a)}获胜，赢面如何，如何获胜？如果${dispName(b)}获胜，又如何？`);
+    ? encodeURIComponent(`Battle simulation: ${A.map(enName).join(' and ')} versus ${B.map(enName).join(' and ')}. Analyze the team fight, who wins, and multiple possible outcomes.`)
+    : encodeURIComponent(`战力对比：${A.map(dispName).join('、')} 对阵 ${B.map(dispName).join('、')}，分析团队战胜负与多种可能性。`);
+
+  const rosterHtml=(list,side,clsSide)=>`
+    <div class="cmp-roster ${clsSide}">
+      <div class="cmp-roster-head">${t(side==='A'?'rosterA':'rosterB')} · ${list.length}</div>
+      <div class="cmp-roster-cards">${list.map(r=>cmpCard(r,clsSide)).join('')}</div>
+      <div class="cmp-roster-agg">
+        <div class="cmp-total">${fmtPower(aggScore(side==='A'?aggA:aggB))}</div>
+        <div class="cmp-bars">${axisBars(aggScore(side==='A'?aggA:aggB))}</div>
+        <div class="cmp-agg-label">${t('aggLabel')}</div>
+      </div>
+    </div>`;
+
+  const possBlock=isTeam?`<li>${t('teamSynergy')} · ${t('teamPossibilities')}：分别评估先手集火、远程空中压制、防御与再生续航、规则权能先手等不同路线下的胜负走向。</li>`:'';
+
   cmpResult.innerHTML=`
     <div class="cmp-grid ${cls}">
-      ${cmpCard(a,'a')}
+      ${rosterHtml(A,'A','a')}
       <div class="cmp-mid"><div class="cmp-verdict">${verdict}</div><div class="cmp-gap">${ratioTxt}</div></div>
-      ${cmpCard(b,'b')}
+      ${rosterHtml(B,'B','b')}
     </div>
 
     <div class="cmp-section">
       <h3>${t('headToHead')}</h3>
-      <div class="axis-head"><span>${esc(dispName(a))}</span><span>${lang==='en'?'Axis / basis':'维度 / 依据'}</span><span>${esc(dispName(b))}</span></div>
-      ${axisVs(a,b)}
+      <div class="axis-head"><span>${esc(t('rosterA'))}</span><span>${lang==='en'?'Axis / basis':'维度 / 依据'}</span><span>${esc(t('rosterB'))}</span></div>
+      ${axisVsAgg(aggA, aggB, t('rosterA'), t('rosterB'))}
     </div>
 
     <div class="cmp-section">
       <h3>${t('process')}</h3>
       <ul class="analysis-list">
-        <li>${tierNote}；${lang==='en'?'multiplier':'倍率'} ${fmtNum(a.score.total)} : ${fmtNum(b.score.total)}${ratioTxt?`，${ratioTxt}`:''}。</li>
+        <li>${tierNote}；${lang==='en'?'multiplier':'倍率合计'} ${fmtNum(aggA.total)} : ${fmtNum(aggB.total)}${ratioTxt?`，${ratioTxt}`:''}。</li>
         <li>${settingLine}</li>
-        <li>${t('axesLead',{a:dispName(a),ax:axesA.length?axesA.join(sep):(lang==='en'?'none':'无'),b:dispName(b),bx:axesB.length?axesB.join(sep):(lang==='en'?'none':'无')})}</li>
-        <li>${cls==='tie'?t('judgeTie'):t('judge',{w:dispName(winner),ax:dominant.length?dominant.join(sep):(lang==='en'?'balanced loadout':'更均衡的配置'),l:dispName(loser)})}</li>
+        <li>${t('axesLead',{a:t('rosterA'),ax:axesA.length?axesA.join(sep):(lang==='en'?'none':'无'),b:t('rosterB'),bx:axesB.length?axesB.join(sep):(lang==='en'?'none':'无')})}</li>
+        <li>${cls==='tie'?t('judgeTie'):t('judge',{w:t(sideAWin?'rosterA':'rosterB'),ax:dominant.length?dominant.join(sep):(lang==='en'?'balanced loadout':'更均衡的配置'),l:t(sideAWin?'rosterB':'rosterA')})}</li>
+        ${possBlock}
         <li>${haxNote}</li>
       </ul>
     </div>
 
     <div class="cmp-section">
       <h3>${t('winRateTitle')}</h3>
-      <div class="rate-line">${t('winRateLine',{a:dispName(a),pa:prob.pa,pb:prob.pb,b:dispName(b)})}</div>
+      <div class="rate-line">${t('winRateLine',{a:t('rosterA'),pa:prob.pa,pb:prob.pb,b:t('rosterB')})}</div>
       <div class="rate-bar"><span class="rate-a" style="width:${prob.pa}%"></span><span class="rate-b" style="width:${prob.pb}%"></span></div>
       <ul class="analysis-list">
-        <li>${t('condWin',{n:dispName(winner),cond:favCond})}</li>
-        <li>${t('condLose',{n:dispName(loser),cond:undCond})}</li>
+        <li>${t('condWin',{n:t(sideAWin?'rosterA':'rosterB'),cond:favCond})}</li>
+        <li>${t('condLose',{n:t(sideAWin?'rosterB':'rosterA'),cond:undCond})}</li>
         <li>${t('rateCaveat')}</li>
       </ul>
     </div>
@@ -1028,7 +1150,7 @@ function renderCompare(){
       <a class="btn" href="https://www.baidu.com/s?wd=${gq}" target="_blank" rel="noopener">${t('baidu')}</a>
     </div>
     <p class="cmp-note">${t('cmpNote')}`;
-  hydrateAI(a,b,{winner:dispName(winner),loser:dispName(loser),pa:prob.pa,pb:prob.pb,cls});
+  hydrateAI(A,B,{winner:t(sideAWin?'rosterA':'rosterB'),loser:t(sideAWin?'rosterB':'rosterA'),pa:prob.pa,pb:prob.pb,cls,team:isTeam});
 }
 
 function ensureOption(sel,name){
@@ -1042,13 +1164,16 @@ function openCompare(presetName, slot){
   cmpPanel.classList.remove('hidden');
   if(presetName){
     ensureTemp(presetName);
-    const target = slot==='b'?cmpB:cmpA;
-    const other = target===cmpA?cmpB:cmpA;
-    ensureOption(target,presetName);
-    target.value=presetName;
-    if(other.value===presetName){const o=ordered.find(r=>r.name!==presetName); if(o) other.value=o.name;}
+    const side=String(slot||'A').toUpperCase()==='B'?'B':'A';
+    const other=side==='B'?'A':'B';
+    const ol=rosterList(other);
+    if(ol.includes(presetName)) ol.splice(ol.indexOf(presetName),1);
+    const list=rosterList(side);
+    if(!list.includes(presetName)) list.push(presetName);
+    renderChips();
   }
   renderCompare();
+  document.getElementById('cmpMode').textContent=modeLabel();
   const pickers=cmpPanel.querySelector('.cmp-pickers');
   (pickers||cmpPanel).scrollIntoView({behavior:'smooth',block:'start'});
 }
@@ -1056,10 +1181,29 @@ document.getElementById('cmpToggle').addEventListener('click',()=>{
   if(cmpPanel.classList.contains('hidden')) openCompare();
   else cmpPanel.classList.add('hidden');
 });
+function randomCompare(){
+  const pool=ordered.filter(r=>!isHidden(r.name)).map(r=>r.name);
+  if(pool.length<2) return;
+  const shuffled=pool.slice();
+  for(let i=shuffled.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];}
+  rosterA.length=0; rosterB.length=0;
+  const nA=1+Math.floor(Math.random()*Math.min(2,MAX_ROSTER));
+  const nB=1+Math.floor(Math.random()*Math.min(2,MAX_ROSTER));
+  let i=0;
+  while(rosterA.length<nA && i<shuffled.length) rosterA.push(shuffled[i++]);
+  while(rosterB.length<nB && i<shuffled.length) rosterB.push(shuffled[i++]);
+  openCompare();
+  renderChips();
+  document.getElementById('cmpMode').textContent=modeLabel();
+  renderCompare();
+}
+document.getElementById('randomCmp').addEventListener('click',randomCompare);
 document.getElementById('newCharBtn').addEventListener('click',()=>openEdit(null));
 document.getElementById('cmpClose').addEventListener('click',()=>cmpPanel.classList.add('hidden'));
-cmpA.addEventListener('change',renderCompare);
-cmpB.addEventListener('change',renderCompare);
+document.getElementById('addA').addEventListener('click',()=>addToRoster('A'));
+document.getElementById('addB').addEventListener('click',()=>addToRoster('B'));
+cmpA.addEventListener('change',()=>{ if(cmpA.value) addToRoster('A'); });
+cmpB.addEventListener('change',()=>{ if(cmpB.value) addToRoster('B'); });
 
 homeBtn.addEventListener('click',()=>{
   search.value=''; tierFilter.value=''; sysFilter.value=''; render();
@@ -1075,6 +1219,7 @@ function applyLang(){
   document.getElementById('siteTitle').textContent=t('title');
   document.getElementById('siteSub').textContent=t('sub');
   document.getElementById('cmpToggle').textContent=t('compare');
+  document.getElementById('randomCmp').textContent=t('randomCmp');
   document.getElementById('newCharBtn').textContent=t('newChar');
   homeBtn.textContent=t('home');
   document.getElementById('version').textContent=t('version',{v:VERSION});
@@ -1084,6 +1229,10 @@ function applyLang(){
   sysFilter.options[0].textContent=t('allSystems');
   if(cmpA.options[0]) cmpA.options[0].textContent=t('pickChar');
   if(cmpB.options[0]) cmpB.options[0].textContent=t('pickChar');
+  const cmpTitle=document.getElementById('cmpTitle');
+  if(cmpTitle) cmpTitle.textContent=t('cmpTitle');
+  const cmpMode=document.getElementById('cmpMode');
+  if(cmpMode) cmpMode.textContent=modeLabel();
   langBtn.textContent=lang==='en'?'中':'EN';
   document.getElementById('legend').textContent=t('legend');
   renderGuide();

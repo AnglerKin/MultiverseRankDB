@@ -27,8 +27,24 @@ h1{font-size:26px}
 .cmp-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
 .cmp-head h2{font-size:18px}
 .cmp-pickers{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:center}
-.cmp-vs{color:var(--muted);font-weight:700}
+.cmp-side{display:flex;flex-direction:column;gap:8px;min-width:280px;flex:1;max-width:360px}
+.cmp-picker-row{display:flex;gap:8px}
+.cmp-picker-row select{flex:1}
+.cmp-mode{text-align:center;color:var(--muted);font-weight:600;margin:2px 0 10px}
+.cmp-chips{display:flex;flex-wrap:wrap;gap:6px;min-height:28px}
+.cmp-chip{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 6px 3px 8px;font-size:13px}
+.chip-av{width:22px;height:22px;border-radius:6px;object-fit:cover}
+.chip-name{max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip-x{border:none;background:none;color:var(--muted);cursor:pointer;font-size:15px;line-height:1;padding:0 2px}
+.chip-x:hover{color:var(--danger,#e5484d)}
+.cmp-vs{color:var(--muted);font-weight:700;align-self:center}
 .cmp-result{margin-top:18px}
+.cmp-roster{display:flex;flex-direction:column;gap:10px}
+.cmp-roster-head{font-weight:700;color:var(--muted);font-size:13px;text-align:center}
+.cmp-roster-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.cmp-roster-agg{background:var(--bg,#0d1117);border:1px dashed var(--line);border-radius:var(--radius);padding:10px;text-align:center}
+.cmp-agg-label{font-size:11px;color:var(--muted);margin-top:4px}
+.cmp-roster-agg .cmp-total{font-size:22px;margin:4px 0}
 .cmp-grid{display:grid;grid-template-columns:1fr 160px 1fr;gap:16px;align-items:stretch}
 .cmp-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;text-align:center}
 .cmp-card.a.win,.cmp-card.b.win{border-color:var(--good)}

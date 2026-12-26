@@ -7,7 +7,7 @@ const count = document.getElementById('count');
 const modal = document.getElementById('modal');
 const modalBody = document.getElementById('modalBody');
 const toast = document.getElementById('toast');
-const VERSION = 'v1.5.0';
+const VERSION = 'v1.6.0';
 const homeBtn = document.getElementById('homeBtn');
 const backTop = document.getElementById('backTop');
 

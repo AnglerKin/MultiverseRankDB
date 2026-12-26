@@ -1,8 +1,12 @@
-// Vercel serverless: server-side AI death-battle analysis for the compare panel.
-// Reads both characters' local profiles (posted by the client), calls Gemini,
-// returns a written analysis. The key lives only in the server-side env
-// (GEMINI_API_KEY), never exposed to the browser.
-const DEFAULT_MODEL = 'gemini-3.5-flash';
+// Vercel serverless: server-side death-battle analysis for the compare panel.
+// Providers (server-side keys only, never exposed to the browser):
+//   - Groq (OpenAI-compatible chat completions), used when GROQ_API_KEY is set
+//   - Gemini Developer API, used as fallback when only GEMINI_API_KEY is set
+// Frontend calls POST /api/compare and expects { analysis: string }.
+
+const GROQ_URL = 'https://api.groq.com/openai/v1/chat/completions';
+const GROQ_MODEL = process.env.GROQ_MODEL || 'openai/gpt-oss-120b';
+const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash';
 const TIMEOUT_MS = 12000;
 
 function clean(s) { return String(s || '').replace(/\s+/g, ' ').trim(); }
@@ -55,23 +59,47 @@ function buildPrompt(a, b, local, lang) {
   return { sys, user };
 }
 
-async function callGemini(prompt, key) {
-  const model = process.env.GEMINI_MODEL || DEFAULT_MODEL;
-  const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent';
-  const body = {
-    system_instruction: { parts: [{ text: prompt.sys }] },
-    contents: [{ role: 'user', parts: [{ text: prompt.user }] }],
-    generationConfig: { temperature: 0.7, maxOutputTokens: 1000, responseMimeType: 'text/plain' }
-  };
-  const g = await fetch(url, {
+async function callGroq(prompt, key) {
+  const g = await fetch(GROQ_URL, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'x-goog-api-key': key },
-    body: JSON.stringify(body),
+    headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key },
+    body: JSON.stringify({
+      model: GROQ_MODEL,
+      messages: [
+        { role: 'system', content: prompt.sys },
+        { role: 'user', content: prompt.user }
+      ],
+      temperature: 0.7,
+      max_tokens: 1000
+    }),
     signal: AbortSignal.timeout(TIMEOUT_MS)
   });
   const j = await g.json().catch(() => ({}));
   if (!g.ok) {
-    const detail = (j && j.error && (j.error.message || j.error.status)) || g.status;
+    const detail = (j.error && (j.error.message || j.error.type)) || g.status;
+    throw { status: 502, detail };
+  }
+  const text = (((j.choices && j.choices[0]) || {}).message || {}).content || '';
+  const out = String(text).trim();
+  if (!out) throw { status: 502, detail: 'empty_completion' };
+  return out;
+}
+
+async function callGemini(prompt, key) {
+  const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + GEMINI_MODEL + ':generateContent';
+  const g = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'x-goog-api-key': key },
+    body: JSON.stringify({
+      system_instruction: { parts: [{ text: prompt.sys }] },
+      contents: [{ role: 'user', parts: [{ text: prompt.user }] }],
+      generationConfig: { temperature: 0.7, maxOutputTokens: 1000, responseMimeType: 'text/plain' }
+    }),
+    signal: AbortSignal.timeout(TIMEOUT_MS)
+  });
+  const j = await g.json().catch(() => ({}));
+  if (!g.ok) {
+    const detail = (j.error && (j.error.message || j.error.status)) || g.status;
     throw { status: 502, detail };
   }
   const cand = (j.candidates && j.candidates[0]) || {};
@@ -98,15 +126,16 @@ export default async function handler(req, res) {
     return res.end(JSON.stringify({ error: 'missing_profile' }));
   }
 
-  const key = process.env.GEMINI_API_KEY;
-  if (!key) {
+  const groqKey = process.env.GROQ_API_KEY;
+  const gemKey = process.env.GEMINI_API_KEY;
+  if (!groqKey && !gemKey) {
     res.statusCode = 503;
     return res.end(JSON.stringify({ error: 'unconfigured' }));
   }
 
   try {
     const prompt = buildPrompt(a, b, data.local, lang);
-    const analysis = await callGemini(prompt, key);
+    const analysis = groqKey ? await callGroq(prompt, groqKey) : await callGemini(prompt, gemKey);
     res.statusCode = 200;
     return res.end(JSON.stringify({ analysis }));
   } catch (e) {

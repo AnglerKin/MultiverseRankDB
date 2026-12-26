@@ -73,11 +73,11 @@ Cover: 1) roster composition and how members complement or overlap; 2) likely sy
     : '';
 
   // 羁绊（同队协同）与对位克制
-  const bondGroups = side => (side && side.groups) || [];
+  const bondArr = side => Array.isArray(side) ? side : ((side && side.groups) || []);
   const bondLine = local && (local.bonds && (local.bonds.a || local.bonds.b))
     ? (en
-      ? `Team bonds: Side A ${bondGroups(local.bonds.a).map(g => `${g.group} (${g.members.join(', ')})`).join('; ') || 'none'}; Side B ${bondGroups(local.bonds.b).map(g => `${g.group} (${g.members.join(', ')})`).join('; ') || 'none'}. Bonded teammates fight as a coordinated unit (1+1>2 synergy); factor this synergy into the analysis.`
-      : `同队羁绊：左侧 ${bondGroups(local.bonds.a).map(g => `${g.group}（${g.members.join('、')}）`).join('；') || '无'}；右侧 ${bondGroups(local.bonds.b).map(g => `${g.group}（${g.members.join('、')}）`).join('；') || '无'}。有羁绊的同队成员配合为 1+1>2 的协同战力，研判时须计入该协同加成。`)
+      ? `Team bonds: Side A ${bondArr(local.bonds.a).map(g => `${g.group} (${g.members.join(', ')})`).join('; ') || 'none'}; Side B ${bondArr(local.bonds.b).map(g => `${g.group} (${g.members.join(', ')})`).join('; ') || 'none'}. Bonded teammates fight as a coordinated unit (1+1>2 synergy); factor this synergy into the analysis.`
+      : `同队羁绊：左侧 ${bondArr(local.bonds.a).map(g => `${g.group}（${g.members.join('、')}）`).join('；') || '无'}；右侧 ${bondArr(local.bonds.b).map(g => `${g.group}（${g.members.join('、')}）`).join('；') || '无'}。有羁绊的同队成员配合为 1+1>2 的协同战力，研判时须计入该协同加成。`)
     : '';
 
   const fmtCounter = c => `${c.from} ${en ? 'counters' : '克制'} ${c.to}（${c.why}）`;

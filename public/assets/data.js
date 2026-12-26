@@ -85,7 +85,7 @@ const RANK_DATA=[
   "ability": "与 Presence 对立的原初黑暗",
   "peer": "对位 OAA 反面",
   "note": "",
-  "av": "",
+  "av": "avatar/T0_3_Great-Darkness.jpeg",
   "ty": "",
   "score": {
    "pow": 96,
@@ -121,7 +121,7 @@ const RANK_DATA=[
   "ability": "万物本源，不可人格化，先于天地神明",
   "peer": "对位 OAA / Presence",
   "note": "非人格神，不参与战斗",
-  "av": "",
+  "av": "avatar/T0_4_Dao-Chaos-Source.jpeg",
   "ty": "",
   "score": {
    "pow": 96,
@@ -8021,7 +8021,7 @@ const RANK_DATA=[
   "ability": "元素/捆绑/修复/拉链/轰炸/子弹",
   "peer": "",
   "note": "",
-  "av": "",
+  "av": "avatar/T6_61_JoJo-Stand-Main.jpeg",
   "ty": "",
   "score": {
    "pow": 26,
@@ -8530,7 +8530,7 @@ const RANK_DATA=[
   "ability": "神将级战力",
   "peer": "",
   "note": "",
-  "av": "",
+  "av": "avatar/T6_74_Heavenly-General.jpeg",
   "ty": "",
   "score": {
    "pow": 28,
@@ -9175,7 +9175,7 @@ const RANK_DATA=[
   "ability": "地底类人仆从群",
   "peer": "",
   "note": "",
-  "av": "",
+  "av": "avatar/T7_17_Moloids.jpeg",
   "ty": "",
   "score": {
    "pow": 12,
@@ -9209,7 +9209,7 @@ const RANK_DATA=[
   "ability": "常规职业战力",
   "peer": "",
   "note": "",
-  "av": "",
+  "av": "avatar/T7_18_Ninja-Samurai-Hunter.jpeg",
   "ty": "",
   "score": {
    "pow": 16,
@@ -9243,7 +9243,7 @@ const RANK_DATA=[
   "ability": "条件触发/近身弱范围",
   "peer": "",
   "note": "",
-  "av": "",
+  "av": "avatar/T7_19_Weak-JoJo-Stand.jpeg",
   "ty": "",
   "score": {
    "pow": 10,
@@ -9277,7 +9277,7 @@ const RANK_DATA=[
   "ability": "精怪与凡人武将",
   "peer": "",
   "note": "",
-  "av": "",
+  "av": "avatar/T7_20_Goblin-Mortal-Warrior.jpeg",
   "ty": "",
   "score": {
    "pow": 10,

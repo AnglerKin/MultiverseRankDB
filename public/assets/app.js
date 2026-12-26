@@ -53,12 +53,19 @@ const I18N = {
     gemini: '🤖 AI 对话核对（Gemini）',
     wishlist: '待添加清单',
     notIn: '尚未收录进当前排行榜',
+    notInPrompt: '「{n}」尚未收录进当前排行榜。可按创意设定作为待定角色加入清单，或直接带入战力对比。',
+    compareNow: '⚔ 带入战力对比',
+    tempSystem: '自定义',
+    tempVersion: '创意设定',
+    tempNote: '待定角色：具体设定与档位待补充，当前以中立基准值参与对比。',
+    tierTemp: '待定角色尚未归档，对比以中立基准值为准。',
     addWish: '加入待添加清单',
     addedWish: '已在清单中',
     close: '关闭',
     wishToast: '已把「{n}」记入待添加清单',
     wishExist: '该角色已在待添加清单中',
     wiki: '📖 Wiki 资料',
+    toCompare: '⚔ 加入战力对比',
     legend: '评分锚点：普通人 1 · 凡人巅峰 3 · 精英 100 · 英雄级 1千 · 行星级 10万 · 宇宙级 1亿 · 本源 ∞',
     guideTitle: '六维评级说明',
     guideIntro: '六维是 0–100 的相对强弱分项（与顶部「战力倍率：普通人=1 的指数倍率」是两套口径，分项仅供同口径横向参考，不代表实战必胜）；每项保留一位小数。',
@@ -134,12 +141,19 @@ const I18N = {
     gemini: '🤖 Ask Gemini',
     wishlist: 'Wishlist',
     notIn: 'Not in the current ranking yet',
+    notInPrompt: '“{n}” is not in the current ranking. Add it as a provisional character to your wishlist, or bring it straight into a versus comparison.',
+    compareNow: '⚔ Compare now',
+    tempSystem: 'Custom',
+    tempVersion: 'Custom setting',
+    tempNote: 'Provisional: settings and tier are TBD; compared using neutral baseline values.',
+    tierTemp: 'The provisional character is unranked; the comparison uses a neutral baseline.',
     addWish: 'Add to wishlist',
     addedWish: 'Already in wishlist',
     close: 'Close',
     wishToast: 'Added “{n}” to your wishlist',
     wishExist: 'Already in wishlist',
     wiki: '📖 Wiki',
+    toCompare: '⚔ Compare in Versus',
     legend: 'Anchors: civilian 1 · peak human 3 · elite 100 · hero 1k · planetary 100k · cosmic 100M · origin ∞',
     guideTitle: 'Six-axis rating guide',
     guideIntro: 'The six axes are relative 0–100 ratings (a separate scale from the “power multiplier” above, which anchors a civilian at 1). Axis scores are for like-for-like comparison only and do not guarantee a win; each value keeps one decimal.',
@@ -201,7 +215,19 @@ const AXES = [
 
 function uniq(arr){return [...new Set(arr)].filter(Boolean).sort();}
 function esc(s){return (s||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
-function findByName(n){return RANK_DATA.find(r=>r.name===n);}
+const tempChars=new Map();
+function ensureTemp(name){
+  if(!RANK_DATA.find(r=>r.name===name) && !tempChars.has(name)){
+    tempChars.set(name,{
+      tier:'—',rank:'—',name,system:t('tempSystem'),version:t('tempVersion'),
+      ability:t('tempNote'),peer:'',note:'',rels:[],missingRels:[],story:'',
+      comics:[],films:[],powers:[],wiki:'',
+      score:{pow:50,spe:50,dur:50,enr:50,int:50,real:50,total:3,uncapped:false}
+    });
+  }
+  return tempChars.get(name);
+}
+function findByName(n){return RANK_DATA.find(r=>r.name===n)||tempChars.get(n);}
 function enName(r){const m=(r.name||'').match(/[A-Za-z][A-Za-z0-9 .'-]*/g);const en=(m||[]).map(x=>x.trim()).filter(x=>x.length>=2).join(' ');return en||r.name;}
 function dispName(r){return lang==='en'?enName(r):r.name;}
 function fmtNum(v){return v==null?'∞':Number(v).toLocaleString('en-US');}
@@ -299,7 +325,23 @@ function render(){
     });
     sec.appendChild(grid); board.appendChild(sec);
   });
-  if(!board.children.length){board.innerHTML=`<div class="empty">${t('noMatch')}</div>`;}
+  if(!board.children.length){
+    if(q){
+      const term=search.value.trim();
+      board.innerHTML=`<div class="empty unmatched">
+        <div class="modal-name">${esc(term)}</div>
+        <p>${esc(t('notInPrompt',{n:term}))}</p>
+        <div class="modal-actions">
+          <button id="unWish" class="btn btn-primary" type="button">${t('addWish')}</button>
+          <button id="unCmp" class="btn" type="button">${t('compareNow')}</button>
+        </div>
+      </div>`;
+      document.getElementById('unWish').addEventListener('click',()=>openAddPrompt(term));
+      document.getElementById('unCmp').addEventListener('click',()=>{ensureTemp(term);openCompare(term);});
+    } else {
+      board.innerHTML=`<div class="empty">${t('noMatch')}</div>`;
+    }
+  }
 }
 
 // ---------- Detail modal ----------
@@ -335,6 +377,7 @@ function openDetail(name){
         <div class="badges"><span class="badge sys">${esc(r.system)}</span><span class="badge">${esc(r.version)}</span><span class="badge">${r.tier} · #${seq} · ${t('rank')} ${esc(r.rank)}</span></div>
         <div class="score-line big"><span class="score-total">${t('totalPower')} <b>${fmtPower(r)}</b></span><span class="score-sub">${r.score.uncapped?t('uncapped'):t('powerCivilian',{n:Number(r.score.total).toLocaleString('en-US')})}</span></div>
         ${r.wiki?`<a class="btn wiki-btn" href="${esc(r.wiki)}" target="_blank" rel="noopener">${t('wiki')}</a>`:''}
+        <button id="cmpFromDetail" class="btn" type="button">${t('toCompare')}</button>
       </div>
     </div>
     <div class="modal-score">${axisBars(r.score)}</div>
@@ -349,6 +392,8 @@ function openDetail(name){
   `;
   modalBody.querySelectorAll('.chip-link').forEach((c,i)=>{const n=r.rels[i];c.addEventListener('click',()=>openDetail(n));});
   let mi=0; modalBody.querySelectorAll('.chip-add').forEach(c=>{const n=r.missingRels[mi++];c.addEventListener('click',()=>openAddPrompt(n));});
+  const cmpBtn=document.getElementById('cmpFromDetail');
+  if(cmpBtn) cmpBtn.addEventListener('click',()=>{modal.classList.add('hidden');openCompare(r.name);});
   modal.classList.remove('hidden');
 }
 
@@ -397,7 +442,7 @@ function cmpCard(r, side){
   return `<div class="cmp-card ${side}">
     ${av}
     <div class="cmp-name">${esc(dispName(r))}</div>
-    <div class="badges"><span class="badge sys">${esc(r.system)}</span><span class="badge">${r.tier} · #${seqMap[r.name]}</span></div>
+    <div class="badges"><span class="badge sys">${esc(r.system)}</span><span class="badge">${esc(r.tier)}${seqMap[r.name]?` · #${seqMap[r.name]}`:''}</span></div>
     <div class="cmp-total">${fmtPower(r)}</div>
     <div class="cmp-bars">${axisBars(r.score)}</div>
     <p class="cmp-ability">${esc(r.ability)}</p>
@@ -532,7 +577,9 @@ function renderCompare(){
     if(d>0){leadA++;axesA.push(lx);} else if(d<0){leadB++;axesB.push(lx);}
   });
   const ta=TIER_ORDER.indexOf(a.tier), tb=TIER_ORDER.indexOf(b.tier);
-  const tierNote = ta===tb ? t('tierNoteSame')
+  const unknownTier = a.tier==='—' || b.tier==='—';
+  const tierNote = unknownTier ? t('tierTemp')
+    : ta===tb ? t('tierNoteSame')
     : ta<tb ? t('tierNoteAbove',{a:a.tier,b:b.tier}) : t('tierNoteAbove',{a:b.tier,b:a.tier});
   const dominant = winner===a?axesA:axesB;
   const sep=lang==='en'?', ':'、';
@@ -613,12 +660,26 @@ function renderCompare(){
   hydrateAI(a,b,{winner:dispName(winner),loser:dispName(loser),pa:prob.pa,pb:prob.pb,cls});
 }
 
-document.getElementById('cmpToggle').addEventListener('click',()=>{
-  cmpPanel.classList.toggle('hidden');
-  if(!cmpPanel.classList.contains('hidden')){
-    renderCompare();
-    cmpPanel.scrollIntoView({behavior:'smooth',block:'center'});
+function ensureOption(sel,name){
+  if(![...sel.options].some(o=>o.value===name)){
+    const o=document.createElement('option');o.value=name;o.textContent=`${t('tempSystem')} · ${name}`;sel.appendChild(o);
   }
+}
+function openCompare(presetName){
+  cmpPanel.classList.remove('hidden');
+  if(presetName){
+    ensureTemp(presetName);
+    ensureOption(cmpA,presetName);
+    cmpA.value=presetName;
+    if(cmpB.value===presetName){const other=ordered.find(r=>r.name!==presetName); if(other) cmpB.value=other.name;}
+  }
+  renderCompare();
+  const pickers=cmpPanel.querySelector('.cmp-pickers');
+  (pickers||cmpPanel).scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.getElementById('cmpToggle').addEventListener('click',()=>{
+  if(cmpPanel.classList.contains('hidden')) openCompare();
+  else cmpPanel.classList.add('hidden');
 });
 document.getElementById('cmpClose').addEventListener('click',()=>cmpPanel.classList.add('hidden'));
 cmpA.addEventListener('change',renderCompare);

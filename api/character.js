@@ -251,7 +251,6 @@ async function avatarOk(url){
 }
 async function resolveAvatar(profile){
   if(profile.av && await avatarOk(profile.av)) return profile.av;
-  if(profile.kind!=="real") return "";
   return (await anilistAvatar(profile.name))||(await wikiAvatar(profile.name))||"";
 }
 

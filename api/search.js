@@ -56,6 +56,20 @@ async function searchBrave(q, num) {
   return results;
 }
 
+async function searchSerper(q, num) {
+  const key = process.env.SERPER_API_KEY;
+  const g = await fetch('https://google.serper.dev/search', {
+    method:'POST',
+    headers:{'Content-Type':'application/json','X-API-KEY':key},
+    body: JSON.stringify({q, num}),
+    signal: AbortSignal.timeout(8000)
+  });
+  const j = await g.json();
+  if (!g.ok) throw { status: 502, detail: (j && (j.error || j.message)) || g.status };
+  return ((j.organic) || []).slice(0, num).map(it => ({
+    title: unescapeHtml(it.title || ''), url: it.link || '', snippet: unescapeHtml(it.snippet || '')
+  }));
+}
 async function searchBing(q, num) {
   const url = 'https://www.bing.com/search?q=' + encodeURIComponent(q) + '&ensearch=1&count=' + num;
   const g = await fetch(url, {
@@ -92,7 +106,9 @@ export default async function handler(req, res) {
 
   try {
     const num = 5;
-    const results = process.env.BRAVE_API_KEY ? await searchBrave(q, num) : await searchBing(q, num);
+    const results = process.env.SERPER_API_KEY
+      ? await searchSerper(q, num)
+      : (process.env.BRAVE_API_KEY ? await searchBrave(q, num) : await searchBing(q, num));
     res.statusCode = 200;
     return res.end(JSON.stringify({ results }));
   } catch (e) {

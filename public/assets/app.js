@@ -7,7 +7,7 @@ const count = document.getElementById('count');
 const modal = document.getElementById('modal');
 const modalBody = document.getElementById('modalBody');
 const toast = document.getElementById('toast');
-const VERSION = 'v1.6.2';
+const VERSION = 'v1.6.3';
 const homeBtn = document.getElementById('homeBtn');
 const backTop = document.getElementById('backTop');
 
@@ -391,7 +391,7 @@ function fmtPower(r){const sc=r.score||r;return sc.uncapped?'∞':'×'+Number(sc
 function fmtAxis(v){return v==null?'–':Number(v).toFixed(1);}
 let HIDDEN = loadHidden();
 function isHidden(name){ return HIDDEN.includes(name); }
-function bust(src){return src?src+(src.includes('?')?'&':'?')+'v=20261226q':src;}
+function bust(src){return src?src+(src.includes('?')?'&':'?')+'v=20261226r':src;}
 function avatarHtml(r, cls){
   const src=bust(r.av||'');
   const eager=/cmp-av|modal-av/.test(cls);
@@ -480,7 +480,7 @@ function render(){
     if(isHidden(r.name)) return false;
     if(tf && r.tier!==tf) return false;
     if(sf && r.system!==sf) return false;
-    if(q){const hay=(r.name+' '+r.system+' '+r.version+' '+r.ability).toLowerCase();if(!hay.includes(q))return false;}
+    if(q){const hay=(r.name+' '+(r.aka||[]).join(' ')+' '+r.system+' '+r.version+' '+r.ability).toLowerCase();if(!hay.includes(q))return false;}
     return true;
   });
   count.textContent=t('total',{n:rows.length});
@@ -582,7 +582,8 @@ function scheduleGenerate(term){
   genTimer=setTimeout(()=>generateProfile(term),450);
 }
 async function generateProfile(term){
-  if(RANK_DATA.find(r=>r.name===term)) return;
+  const t=term.toLowerCase();
+  if(RANK_DATA.find(r=>r.name===term || (r.aka||[]).some(a=>String(a).toLowerCase()===t))) return;
   const reqId=++genReq;
   genPending={term,reqId}; genError=null;
   renderGenLoading(term);

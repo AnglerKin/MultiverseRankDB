@@ -83,9 +83,26 @@ async function searchBing(q, num) {
   }
   return out;
 }
+async function searchSerper(q, num) {
+  const key = process.env.SERPER_API_KEY;
+  const g = await fetch('https://google.serper.dev/search', {
+    method:'POST',
+    headers:{'Content-Type':'application/json','X-API-KEY':key},
+    body: JSON.stringify({q, num}),
+    signal: AbortSignal.timeout(8000)
+  });
+  const j = await g.json();
+  if (!g.ok) throw { status: 502, detail: (j && (j.error || j.message)) || g.status };
+  return ((j.organic) || []).slice(0, num).map(it => ({
+    title: unescapeHtml(it.title || ''), url: it.link || '', snippet: unescapeHtml(it.snippet || '')
+  }));
+}
 async function runSearch(q) {
-  try { return process.env.BRAVE_API_KEY ? await searchBrave(q, 5) : await searchBing(q, 5); }
-  catch { return []; }
+  try {
+    if (process.env.SERPER_API_KEY) return await searchSerper(q, 5);
+    if (process.env.BRAVE_API_KEY) return await searchBrave(q, 5);
+    return await searchBing(q, 5);
+  } catch { return []; }
 }
 
 const ANCHORS = `
@@ -113,13 +130,13 @@ function buildPrompt(name, lang, sources) {
 Classify: "kind" = "real" if the term corresponds to an identifiable existing character (anime, comic, film, game, mythology, real person); otherwise "abstract" (object, concept, abstract idea, or no reliable info found). For "abstract", design a fitting character concept that embodies the term and assign creative stats.
 The total multiplier MUST match the chosen tier anchor above; T0 always uncapped=true with total=null. Do not leave a T4/T5 character at total 3.
 Output ONLY the JSON object, no markdown fence, no commentary. Fields:
-kind: "real"|"abstract"; system: franchise/affiliation; version: form/positioning; ability: one-line positioning & core toolkit; bio: 2–4 sentence background; story: background summary; powers: array of 2–4 core means; moves: array of named signature techniques / ultimate moves (empty if none); comics: array of source works; films: array of adaptations; wiki: a wiki search URL or ""; avatar: a direct public character image URL or ""; peer: comparable reference; note: context & uncertainty; tier: one of T0,T1,T2,T2.5,T3,T4,T5,T6,T7; score:{pow,spe,dur,enr,int,real} each 0–100, total: civilian-equivalent multiplier number or null, uncapped: bool; confidence: "high"|"low".
+kind: "real"|"abstract"; system: franchise/affiliation; version: form/positioning; ability: one-line positioning & core toolkit; bio: 2–4 sentence background; story: background summary; powers: array of 2–4 core means; moves: array of named signature techniques / ultimate moves (empty if none); comics: array of source works; films: array of adaptations; wiki: a wiki search URL or ""; avatar: a direct public character image URL (prefer the character wiki/fandom portrait with a clear face; leave "" if none reliable); peer: comparable reference; note: context & uncertainty; tier: one of T0,T1,T2,T2.5,T3,T4,T5,T6,T7; score:{pow,spe,dur,enr,int,real} each 0–100, total: civilian-equivalent multiplier number or null, uncapped: bool; confidence: "high"|"low".
 Field values in English when lang is en, Chinese otherwise.`
     : `你是跨体系战力档案生成器。根据检索词与检索到的资料，输出严格符合本站结构的单个 JSON 对象。仅以所给资料作为正史依据，不要编造资料外的战绩；依据不足时档位取保守值并把 confidence 标为 low。${ANCHORS}
 分类：若检索词对应可识别的已有角色（动漫/漫画/影视/游戏/神话/真实人物），kind 填 "real"；否则（物品、概念、抽象意象，或未找到可靠资料）kind 填 "abstract"，此时围绕该词设计一个贴合的角色概念并给出创意档位。
 倍率 total 必须与所选梯队锚点一致；T0 恒为 uncapped=true、total=null。不要出现 T4/T5 角色 total 仍为 3 的情况。
 只输出 JSON 对象，不要代码块、不要解释文字。字段：
-kind: "real"|"abstract"；system: 体系/归属；version: 形态/定位；ability: 一句话定位与核心手段；bio: 2–4 句背景；story: 故事背景；powers: 2–4 条核心手段数组；moves: 有名字的特定招式/绝招数组（没有则空数组）；comics: 出处作品数组；films: 改编作品数组；wiki: 可检索 wiki 链接或空串；avatar: 可直接访问的角色图片 URL 或空串；peer: 对位参考；note: 口径与不确定性；tier: T0/T1/T2/T2.5/T3/T4/T5/T6/T7 之一；score:{pow,spe,dur,enr,int,real} 各 0–100，total: 普通人倍率数值或 null，uncapped: 布尔；confidence: "high"|"low"。
+kind: "real"|"abstract"；system: 体系/归属；version: 形态/定位；ability: 一句话定位与核心手段；bio: 2–4 句背景；story: 故事背景；powers: 2–4 条核心手段数组；moves: 有名字的特定招式/绝招数组（没有则空数组）；comics: 出处作品数组；films: 改编作品数组；wiki: 可检索 wiki 链接或空串；avatar: 可直接访问的角色图片直链 URL（优先角色 Wiki/Fandom 立绘，面部清晰可见；找不到可靠图则留空）；peer: 对位参考；note: 口径与不确定性；tier: T0/T1/T2/T2.5/T3/T4/T5/T6/T7 之一；score:{pow,spe,dur,enr,int,real} 各 0–100，total: 普通人倍率数值或 null，uncapped: 布尔；confidence: "high"|"low"。
 字段内容按语言：lang 为 en 用英文，否则用中文。`;
   const user = en
     ? `Search term: ${name}\nWeb sources:\n${srcText}\n\nNow output the profile JSON.`
@@ -176,6 +193,58 @@ function normalize(raw, name) {
     kind: raw.kind === 'abstract' ? 'abstract' : 'real',
     confidence: raw.confidence === 'low' ? 'low' : 'high'
   };
+}
+
+const ANILIST_QUERY = "query($s:String){Character(search:$s){id name{full native}image{large medium}}}";
+function _avTokens(s){return String(s||"").toLowerCase().match(/[a-z0-9]{2,}|[\u4e00-\u9fff]/g)||[];}
+function _avOverlap(q, names){
+  const qt=_avTokens(q); if(!qt.length) return false;
+  const qCJK=String(q).match(/[\u4e00-\u9fff]/g)||[];
+  for(const n of names){
+    const nt=_avTokens(n);
+    if(qt.some(t=>nt.includes(t)||t.includes(n))) return true;
+    if(qCJK.length>=2 && /[\u4e00-\u9fff]/.test(String(n)) && qCJK.every(c=>String(n).includes(c))) return true;
+  }
+  return false;
+}
+async function anilistAvatar(q){
+  try{
+    const g=await fetch("https://graphql.anilist.co",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({query:ANILIST_QUERY,variables:{s:q}}),
+      signal:AbortSignal.timeout(7000)
+    });
+    const j=await g.json();
+    const c=j&&j.data&&j.data.Character;
+    if(c&&c.image){
+      const full=(c.name&&c.name.full)||"", native=(c.name&&c.name.native)||"";
+      if(_avOverlap(q,full,native)) return c.image.large||c.image.medium||"";
+    }
+  }catch{}
+  return "";
+}
+async function wikiAvatar(q){
+  try{
+    const r=await fetch("https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(q),{headers:{"User-Agent":UA},signal:AbortSignal.timeout(7000)});
+    if(r.ok){const j=await r.json();if(j.thumbnail&&_avOverlap(q,j.title))return j.thumbnail.source;}
+  }catch{}
+  try{
+    const g=await fetch("https://en.wikipedia.org/w/api.php?action=query&format=json&list=search&srsearch="+encodeURIComponent(q)+"&srlimit=5",{headers:{"User-Agent":UA},signal:AbortSignal.timeout(7000)});
+    const j=await g.json();
+    const hits=(j&&j.query&&j.query.search)||[];
+    for(const h of hits){
+      if(!_avOverlap(q,h.title)) continue;
+      const r=await fetch("https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(h.title),{headers:{"User-Agent":UA},signal:AbortSignal.timeout(7000)});
+      if(r.ok){const x=await r.json();if(x.thumbnail)return x.thumbnail.source;}
+    }
+  }catch{}
+  return "";
+}
+async function resolveAvatar(profile){
+  if(profile.av) return profile.av;
+  if(profile.kind!=="real") return "";
+  return (await anilistAvatar(profile.name))||(await wikiAvatar(profile.name))||"";
 }
 
 let lang = 'zh';
@@ -270,6 +339,7 @@ export default async function handler(req, res) {
     const prompt = buildPrompt(name, lang, sources);
     const out = groqKey ? await groqChain(prompt, groqKey) : await callGemini(prompt, gemKey);
     const profile = normalize(out.json, name);
+    profile.av = await resolveAvatar(profile);
     res.statusCode = 200;
     return res.end(JSON.stringify({ profile, sources: sources.slice(0, 5), quota: out.quota }));
   } catch (e) {

@@ -7,7 +7,7 @@ const count = document.getElementById('count');
 const modal = document.getElementById('modal');
 const modalBody = document.getElementById('modalBody');
 const toast = document.getElementById('toast');
-const VERSION = 'v1.3.1';
+const VERSION = 'v1.3.2';
 const homeBtn = document.getElementById('homeBtn');
 const backTop = document.getElementById('backTop');
 
@@ -99,7 +99,19 @@ const I18N = {
     aiDeepHint: '以上为本站按角色设定做的推演；点下方按钮可把双方完整设定带入 AI 对话，得到更细的取胜条件与胜率研判。',
     rateCaveat: '胜率是按设定层级、六维分项与倍率估算的参考值，会随版本形态、剧情口径与临场条件变化，不代表剧情必然结果。',
     cmpNote: '注：本站为纯静态页面，本地判定由角色设定推演，AI 研判为可选服务端生成。倍率以「普通人=1」为锚点，按梯队指数级放大；T0 本源层不封顶记为 ∞。分项为 0–100 相对评级，仅供同口径参考，不代表实战必胜。影视 / 漫画战绩请以上述外部检索为准。',
-    noMatch: '没有匹配的角色'
+    noMatch: '没有匹配的角色',
+    genLoading: 'AI 正在检索网上资料并生成实力信息卡…',
+    genFail: 'AI 暂时未能生成档案，可先以中立基准带入对比。',
+    genReal: '已识别为已有角色',
+    genAbstract: '创意生成角色',
+    addBoard: '➕ 加入排行榜',
+    addedBoard: '已加入排行榜',
+    genSources: '检索到的资料',
+    genRetry: '🔄 重新生成',
+    confLow: '设定依据不足，档位为参考推断',
+    genBio: 'AI 生成档案',
+    addedToast: '已把「{n}」加入排行榜，按梯队归入对应档位',
+    genAbstractAdd: '作为创意角色加入'
   },
   en: {
     title: 'Multiverse Power Rankings',
@@ -187,7 +199,19 @@ const I18N = {
     aiDeepHint: 'The local verdict is a setting-based inference; open the buttons below to paste both full profiles into an AI chat for a finer read on conditions and win rate.',
     rateCaveat: 'The rate is an estimate from setting tier, axes and multiplier; it shifts with version/form, storyline context and in-fight conditions, and is not a guaranteed canon outcome.',
     cmpNote: 'Note: this is a static site; the local verdict is a setting-based inference and the AI read is an optional server-side generation. The multiplier is anchored to “civilian = 1” and grows exponentially by tier; T0 origin-tier is uncapped (∞). Axes are 0–100 relative ratings. Reference only, not a guaranteed win. Check external sources for feats.',
-    noMatch: 'No matching character'
+    noMatch: 'No matching character',
+    genLoading: 'AI is searching the web and generating a profile…',
+    genFail: 'The AI could not build a profile right now; you can still compare with a neutral baseline.',
+    genReal: 'Existing character',
+    genAbstract: 'Original concept',
+    addBoard: '➕ Add to ranking',
+    addedBoard: 'Added to ranking',
+    genSources: 'Sources',
+    genRetry: '🔄 Regenerate',
+    confLow: 'Thin evidence; tier is a reference estimate',
+    genBio: 'AI-generated profile',
+    addedToast: 'Added “{n}” to the ranking in its tier band',
+    genAbstractAdd: 'Add as original concept'
   }
 };
 
@@ -215,9 +239,20 @@ const AXES = [
 
 function uniq(arr){return [...new Set(arr)].filter(Boolean).sort();}
 function esc(s){return (s||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
-const tempChars=new Map();
+const tempChars=new Map();   // 未生成档案时的中立基准临时角色
+const genChars=new Map();    // AI 已生成、尚未加入排行榜的档案
+let genPending=null;         // { term, reqId } 当前正在生成的检索词
+let genError=null;           // 上次生成失败的检索词
+
+// 本地持久化：用户主动加入排行榜的自定义角色（静态站无法回写 data.js，存 localStorage）
+function loadCustom(){
+  try{ return JSON.parse(localStorage.getItem('mr_custom')||'[]'); }catch(e){ return []; }
+}
+function saveCustom(list){ localStorage.setItem('mr_custom', JSON.stringify(list)); }
+loadCustom().forEach(r=>{ if(r && r.name) RANK_DATA.push(r); });
+
 function ensureTemp(name){
-  if(!RANK_DATA.find(r=>r.name===name) && !tempChars.has(name)){
+  if(!RANK_DATA.find(r=>r.name===name) && !genChars.has(name) && !tempChars.has(name)){
     tempChars.set(name,{
       tier:'—',rank:'—',name,system:t('tempSystem'),version:t('tempVersion'),
       ability:t('tempNote'),peer:'',note:'',rels:[],missingRels:[],story:'',
@@ -225,30 +260,35 @@ function ensureTemp(name){
       score:{pow:50,spe:50,dur:50,enr:50,int:50,real:50,total:3,uncapped:false}
     });
   }
-  return tempChars.get(name);
+  return genChars.get(name)||tempChars.get(name);
 }
-function findByName(n){return RANK_DATA.find(r=>r.name===n)||tempChars.get(n);}
+function findByName(n){return RANK_DATA.find(r=>r.name===n)||genChars.get(n)||tempChars.get(n);}
 function enName(r){const m=(r.name||'').match(/[A-Za-z][A-Za-z0-9 .'-]*/g);const en=(m||[]).map(x=>x.trim()).filter(x=>x.length>=2).join(' ');return en||r.name;}
 function dispName(r){return lang==='en'?enName(r):r.name;}
 function fmtNum(v){return v==null?'∞':Number(v).toLocaleString('en-US');}
 function fmtPower(r){return r.score.uncapped?'∞':'×'+Number(r.score.total).toLocaleString('en-US');}
 function fmtAxis(v){return v==null?'–':Number(v).toFixed(1);}
 
-const systems = uniq(RANK_DATA.map(r=>r.system));
-systems.forEach(s=>{const o=document.createElement('option');o.value=s;o.textContent=s;sysFilter.appendChild(o);});
 TIER_ORDER.forEach(t=>{const o=document.createElement('option');o.value=t;o.textContent=t;tierFilter.appendChild(o);});
 
 // ordered list for comparison dropdowns / 梯队内序号
-const ordered = RANK_DATA.slice().sort((a,b)=>{
-  const ta=TIER_ORDER.indexOf(a.tier), tb=TIER_ORDER.indexOf(b.tier);
-  if(ta!==tb) return ta-tb;
-  return (parseInt(a.rank)||0)-(parseInt(b.rank)||0);
-});
-
+let ordered = [];
 const seqMap = {};
-TIER_ORDER.forEach(t=>{
-  ordered.filter(r=>r.tier===t).forEach((r,i)=>{seqMap[r.name]=i+1;});
-});
+function rebuildIndex(){
+  // 体系下拉：保留首项「全部体系」
+  while(sysFilter.options.length>1) sysFilter.remove(1);
+  uniq(RANK_DATA.map(r=>r.system)).forEach(s=>{const o=document.createElement('option');o.value=s;o.textContent=s;sysFilter.appendChild(o);});
+  ordered = RANK_DATA.slice().sort((a,b)=>{
+    const ta=TIER_ORDER.indexOf(a.tier), tb=TIER_ORDER.indexOf(b.tier);
+    if(ta!==tb) return ta-tb;
+    return (parseInt(a.rank)||0)-(parseInt(b.rank)||0);
+  });
+  Object.keys(seqMap).forEach(k=>delete seqMap[k]);
+  TIER_ORDER.forEach(t=>{
+    ordered.filter(r=>r.tier===t).forEach((r,i)=>{seqMap[r.name]=i+1;});
+  });
+}
+rebuildIndex();
 
 function axisLabel(k){const a=AXES.find(x=>x[0]===k);return lang==='en'?a[3]:a[1];}
 function axisReason(k){const a=AXES.find(x=>x[0]===k);return lang==='en'?a[4]:a[2];}
@@ -328,20 +368,102 @@ function render(){
   if(!board.children.length){
     if(q){
       const term=search.value.trim();
-      board.innerHTML=`<div class="empty unmatched">
-        <div class="modal-name">${esc(term)}</div>
-        <p>${esc(t('notInPrompt',{n:term}))}</p>
-        <div class="modal-actions">
-          <button id="unWish" class="btn btn-primary" type="button">${t('addWish')}</button>
-          <button id="unCmp" class="btn" type="button">${t('compareNow')}</button>
-        </div>
-      </div>`;
-      document.getElementById('unWish').addEventListener('click',()=>openAddPrompt(term));
-      document.getElementById('unCmp').addEventListener('click',()=>{ensureTemp(term);openCompare(term);});
+      if(genChars.has(term)){ renderGenCard(term, genChars.get(term)); }
+      else if(genPending && genPending.term===term){ renderGenLoading(term); }
+      else if(genError===term){ renderGenFail(term); }
+      else { scheduleGenerate(term); renderGenLoading(term); }
     } else {
       board.innerHTML=`<div class="empty">${t('noMatch')}</div>`;
     }
   }
+}
+
+// ---------- AI 生成档案（未命中检索词） ----------
+let genTimer=null, genReq=0;
+function renderGenLoading(term){
+  board.innerHTML=`<div class="empty unmatched"><div class="modal-name">${esc(term)}</div><p class="web-empty">${esc(t('genLoading'))}</p></div>`;
+}
+function renderGenFail(term){
+  board.innerHTML=`<div class="empty unmatched">
+    <div class="modal-name">${esc(term)}</div>
+    <p>${esc(t('genFail'))}</p>
+    <div class="modal-actions">
+      <button id="genRetry" class="btn" type="button">${t('genRetry')}</button>
+      <button id="unCmp" class="btn" type="button">${t('compareNow')}</button>
+    </div></div>`;
+  document.getElementById('genRetry').addEventListener('click',()=>generateProfile(term));
+  document.getElementById('unCmp').addEventListener('click',()=>{ensureTemp(term);openCompare(term);});
+}
+function renderGenCard(term, r){
+  const kindBadge = r.kind==='abstract' ? t('genAbstract') : t('genReal');
+  const confNote = r.confidence==='low' ? `<div class="gen-conf">${esc(t('confLow'))}</div>` : '';
+  const sources=(r._sources||[]).map(s=>`<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a></li>`).join('');
+  const srcBlock=sources?`<div class="modal-section"><b>${t('genSources')}</b><ul class="media-list">${sources}</ul></div>`:'';
+  const powers=(r.powers&&r.powers.length)?`<ul class="media-list">${r.powers.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
+  const addLabel = r.kind==='abstract' ? t('genAbstractAdd') : t('addBoard');
+  board.innerHTML=`<div class="unmatched gen-card">
+    <div class="gen-head">
+      <div class="modal-av empty">${esc(term.slice(0,1))}</div>
+      <div>
+        <div class="modal-name">${esc(dispName(r))}</div>
+        <div class="badges">
+          <span class="badge sys">${esc(r.system)}</span>
+          <span class="badge">${esc(r.version)}</span>
+          <span class="badge seq">${esc(r.tier)}</span>
+          <span class="badge">${esc(kindBadge)}</span>
+        </div>
+        ${confNote}
+      </div>
+    </div>
+    ${scoreLine(r)}
+    <div class="modal-score gen-bars">${axisBars(r.score)}</div>
+    <div class="modal-section"><b>${t('genBio')}</b><p>${esc(r.ability)}</p>${powers}</div>
+    ${r.bio?`<div class="modal-section"><b>${t('background')}</b><div class="bio">${bioParagraphs(r)}</div></div>`:''}
+    ${srcBlock}
+    <div class="modal-actions">
+      <button id="genAdd" class="btn btn-primary" type="button">${addLabel}</button>
+      <button id="genCmp" class="btn" type="button">${t('compareNow')}</button>
+    </div>
+  </div>`;
+  document.getElementById('genAdd').addEventListener('click',()=>addToBoard(term));
+  document.getElementById('genCmp').addEventListener('click',()=>{ensureTemp(term);openCompare(term);});
+}
+
+function scheduleGenerate(term){
+  clearTimeout(genTimer);
+  genTimer=setTimeout(()=>generateProfile(term),450);
+}
+async function generateProfile(term){
+  if(RANK_DATA.find(r=>r.name===term)) return;
+  const reqId=++genReq;
+  genPending={term,reqId}; genError=null;
+  renderGenLoading(term);
+  try{
+    const g=await fetch('/api/character',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({name:term,lang})});
+    const j=await g.json().catch(()=>({error:'bad_json'}));
+    if(reqId!==genReq) return;
+    if(!g.ok){ genPending=null; genError=term; render(); return; }
+    const rec=j.profile||{}; rec._sources=j.sources||[];
+    genChars.set(term,rec);
+    genPending=null; genError=null;
+    render();
+  }catch(e){
+    if(reqId!==genReq) return;
+    genPending=null; genError=term; render();
+  }
+}
+function addToBoard(term){
+  const rec=genChars.get(term); if(!rec) return;
+  const cleanRec=Object.assign({},rec);
+  delete cleanRec._sources;
+  cleanRec.rank='';
+  if(!TIER_ORDER.includes(cleanRec.tier)) cleanRec.tier='T7';
+  RANK_DATA.push(cleanRec);
+  const custom=loadCustom(); custom.push(cleanRec); saveCustom(custom);
+  genChars.delete(term);
+  rebuildIndex(); fillOptions(cmpA); fillOptions(cmpB);
+  showToast(t('addedToast',{n:term}));
+  render();
 }
 
 // ---------- Detail modal ----------
@@ -662,7 +784,9 @@ function renderCompare(){
 
 function ensureOption(sel,name){
   if(![...sel.options].some(o=>o.value===name)){
-    const o=document.createElement('option');o.value=name;o.textContent=`${t('tempSystem')} · ${name}`;sel.appendChild(o);
+    const rec=findByName(name);
+    const sys=rec?rec.system:t('tempSystem');
+    const o=document.createElement('option');o.value=name;o.textContent=`${sys} · ${name}`;sel.appendChild(o);
   }
 }
 function openCompare(presetName){

@@ -1,0 +1,225 @@
+// Vercel serverless: identify a searched term and generate a power-scaling profile.
+// Flow: optional keyless web search (Brave if key set, otherwise Bing scrape) -> Groq
+// produces a strict-JSON profile matching this site's schema and anchors.
+// Keys live server-side only; never exposed to the browser.
+// Frontend calls POST /api/character with { name, lang, sources? } and expects
+// { profile, sources:[{title,url,snippet}] }.
+
+const GROQ_URL = 'https://api.groq.com/openai/v1/chat/completions';
+const GROQ_MODEL = process.env.GROQ_MODEL || 'openai/gpt-oss-120b';
+const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash';
+const TIMEOUT_MS = 14000;
+const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36';
+
+const TIERS = ['T0','T1','T2','T2.5','T3','T4','T5','T6','T7'];
+
+function clean(s) { return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); }
+function unescapeHtml(s) {
+  return String(s || '')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&middot;|&#0?183;|&#xB7;|&#xb7;/g, '·')
+    .replace(/&#x([0-9a-fA-F]+);/g, (_, h) => String.fromCodePoint(parseInt(h, 16)))
+    .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(parseInt(d, 10)))
+    .replace(/&quot;/g, '"').replace(/&#x27;/g, "'").replace(/&apos;/g, "'")
+    .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')
+    .replace(/\s+/g, ' ').trim();
+}
+function decodeBingRedirect(href) {
+  if (!href) return '';
+  const m = href.match(/u=a1([^&]+)/);
+  if (!m) return href;
+  let b = m[1].replace(/-/g, '+').replace(/_/g, '/');
+  while (b.length % 4) b += '=';
+  try { return Buffer.from(b, 'base64').toString('utf8') || href; } catch { return href; }
+}
+
+async function searchBrave(q, num) {
+  const key = process.env.BRAVE_API_KEY;
+  const url = 'https://api.search.brave.com/res/v1/web/search?count=' + num + '&q=' + encodeURIComponent(q);
+  const g = await fetch(url, { headers: { Accept: 'application/json', 'X-Subscription-Token': key }, signal: AbortSignal.timeout(8000) });
+  const j = await g.json();
+  if (!g.ok) throw { status: 502, detail: (j && j.error && (j.error.message || j.error)) || g.status };
+  return ((j.web && j.web.results) || []).slice(0, num).map(it => ({ title: unescapeHtml(it.title), url: it.url || '', snippet: unescapeHtml(it.description) }));
+}
+async function searchBing(q, num) {
+  const url = 'https://www.bing.com/search?q=' + encodeURIComponent(q) + '&ensearch=1&count=' + num;
+  const g = await fetch(url, { headers: { 'User-Agent': UA, Accept: 'text/html,application/xhtml+xml', 'Accept-Language': 'en-US,en;q=0.9', Referer: 'https://www.bing.com/' }, signal: AbortSignal.timeout(8000) });
+  const html = await g.text();
+  if (!g.ok) throw { status: 502, detail: g.status };
+  const out = [];
+  const blockRe = /<li class="b_algo"[\s\S]*?<\/li>/g;
+  let bm;
+  while ((bm = blockRe.exec(html)) !== null && out.length < num) {
+    const block = bm[0];
+    const hm = block.match(/<h2><a[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/);
+    if (!hm) continue;
+    const link = decodeBingRedirect(unescapeHtml(hm[1]));
+    const title = unescapeHtml(hm[2]);
+    const pm = block.match(/<p[^>]*>([\s\S]*?)<\/p>/);
+    let snippet = pm ? unescapeHtml(pm[1]) : '';
+    snippet = snippet.replace(/\s*Read more\s*$/i, '').trim();
+    if (link && title) out.push({ title, url: link, snippet });
+  }
+  return out;
+}
+async function runSearch(q) {
+  try { return process.env.BRAVE_API_KEY ? await searchBrave(q, 5) : await searchBing(q, 5); }
+  catch { return []; }
+}
+
+const ANCHORS = `
+梯队与典型倍率（普通人=1，按指数级放大；T0 本源/叙事/全能记 ∞ 不封顶）：
+- T0 叙事/本源层：全能/本源/叙事位格，uncapped=true，total=null
+- T1 宇宙级/法庭级：total ≈ 1e12（10,000,000,000,000 量级）
+- T2 宇宙实体/顶级概念：total ≈ 1e10（10,000,000,000 量级）
+- T2.5 亚全能/改写现实：total ≈ 1e7（10,000,000 量级）
+- T3 单体宇宙顶级：total ≈ 1e5（100,000 量级）
+- T4 行星·强者级：total ≈ 1e3（1,000 量级）
+- T5 英雄天花板：total 200–600
+- T6 常规英雄/中坚：total 10–80
+- T7 杂兵/低层：total 1–9
+
+六维 0–100 相对刻度：10 纯凡人/无装备路人 · 18 凡人巅峰/低阶中坚 · 30 常规中坚英雄 · 44 英雄天花板 · 54 行星级强者 · 66 单体宇宙顶级 · 76 亚全能 · 84 宇宙实体 · 92 法庭级 · 96–100 本源/全能。0 = 无此项能力，100 = 理论上限。
+`;
+
+function buildPrompt(name, lang, sources) {
+  const en = lang === 'en';
+  const srcText = (sources && sources.length)
+    ? sources.map((s, i) => `${i + 1}. ${s.title} — ${s.url}\n   ${s.snippet}`).join('\n')
+    : '（未检索到可用资料）';
+  const sys = en
+    ? `You are a cross-franchise power-scaling profile generator. Given a search term and whatever web snippets were found, produce ONE strict JSON object matching this site's schema. Use only the supplied snippets as canon evidence; do not invent feats outside them. If the evidence is thin, stay conservative and mark confidence low. ${ANCHORS}
+Classify: "kind" = "real" if the term corresponds to an identifiable existing character (anime, comic, film, game, mythology, real person); otherwise "abstract" (object, concept, abstract idea, or no reliable info found). For "abstract", design a fitting character concept that embodies the term and assign creative stats.
+Output ONLY the JSON object, no markdown fence, no commentary. Fields:
+kind: "real"|"abstract"; system: franchise/affiliation; version: form/positioning; ability: one-line positioning & core toolkit; bio: 2–4 sentence background; story: background summary; powers: array of 2–4 core means; comics: array of source works; films: array of adaptations; wiki: a wiki search URL or ""; peer: comparable reference; note: context & uncertainty; tier: one of T0,T1,T2,T2.5,T3,T4,T5,T6,T7; score:{pow,spe,dur,enr,int,real} each 0–100, total: civilian-equivalent multiplier number or null, uncapped: bool; confidence: "high"|"low".
+Field values in English when lang is en, Chinese otherwise.`
+    : `你是跨体系战力档案生成器。根据检索词与检索到的资料，输出严格符合本站结构的单个 JSON 对象。仅以所给资料作为正史依据，不要编造资料外的战绩；依据不足时档位取保守值并把 confidence 标为 low。${ANCHORS}
+分类：若检索词对应可识别的已有角色（动漫/漫画/影视/游戏/神话/真实人物），kind 填 "real"；否则（物品、概念、抽象意象，或未找到可靠资料）kind 填 "abstract"，此时围绕该词设计一个贴合的角色概念并给出创意档位。
+只输出 JSON 对象，不要代码块、不要解释文字。字段：
+kind: "real"|"abstract"；system: 体系/归属；version: 形态/定位；ability: 一句话定位与核心手段；bio: 2–4 句背景；story: 故事背景；powers: 2–4 条核心手段数组；comics: 出处作品数组；films: 改编作品数组；wiki: 可检索 wiki 链接或空串；peer: 对位参考；note: 口径与不确定性；tier: T0/T1/T2/T2.5/T3/T4/T5/T6/T7 之一；score:{pow,spe,dur,enr,int,real} 各 0–100，total: 普通人倍率数值或 null，uncapped: 布尔；confidence: "high"|"low"。
+字段内容按语言：lang 为 en 用英文，否则用中文。`;
+  const user = en
+    ? `Search term: ${name}\nWeb sources:\n${srcText}\n\nNow output the profile JSON.`
+    : `检索词：${name}\n检索资料：\n${srcText}\n\n请输出档案 JSON。`;
+  return { sys, user };
+}
+
+function extractJson(text) {
+  const m = String(text || '').match(/\{[\s\S]*\}/);
+  if (!m) throw { status: 502, detail: 'no_json' };
+  return JSON.parse(m[0]);
+}
+
+function clampAxis(v) {
+  const n = Number(v);
+  if (!isFinite(n)) return 50;
+  return Math.max(0, Math.min(100, Math.round(n * 10) / 10));
+}
+
+function normalize(raw, name) {
+  const s = raw.score || {};
+  const uncapped = !!raw.uncapped;
+  const totalRaw = Number(s.total);
+  const total = uncapped ? null : (isFinite(totalRaw) ? Math.max(1, Math.round(totalRaw)) : 3);
+  const tier = TIERS.includes(raw.tier) ? raw.tier : 'T7';
+  const strArr = a => (Array.isArray(a) ? a.map(clean).filter(Boolean) : []);
+  return {
+    tier, rank: '', name,
+    system: clean(raw.system) || (lang === 'en' ? 'Unknown' : '未归类'),
+    version: clean(raw.version) || '',
+    ability: clean(raw.ability) || clean(raw.story) || name,
+    peer: clean(raw.peer),
+    note: clean(raw.note),
+    av: '', ty: '',
+    score: {
+      pow: clampAxis(s.pow), spe: clampAxis(s.spe), dur: clampAxis(s.dur),
+      enr: clampAxis(s.enr), int: clampAxis(s.int), real: clampAxis(s.real),
+      total, uncapped
+    },
+    rels: [], missingRels: [],
+    story: clean(raw.story) || clean(raw.bio) || '',
+    comics: strArr(raw.comics),
+    films: strArr(raw.films),
+    powers: strArr(raw.powers),
+    wiki: clean(raw.wiki),
+    bio: clean(raw.bio) || clean(raw.story) || '',
+    kind: raw.kind === 'abstract' ? 'abstract' : 'real',
+    confidence: raw.confidence === 'low' ? 'low' : 'high'
+  };
+}
+
+let lang = 'zh';
+
+async function callGroq(prompt, key) {
+  const g = await fetch(GROQ_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key },
+    body: JSON.stringify({
+      model: GROQ_MODEL,
+      messages: [{ role: 'system', content: prompt.sys }, { role: 'user', content: prompt.user }],
+      temperature: 0.7,
+      max_tokens: 1600,
+      response_format: { type: 'json_object' },
+      reasoning_effort: 'low',
+      reasoning_format: 'hidden'
+    }),
+    signal: AbortSignal.timeout(TIMEOUT_MS)
+  });
+  const j = await g.json().catch(() => ({}));
+  if (!g.ok) throw { status: 502, detail: (j.error && (j.error.message || j.error.type)) || g.status };
+  const text = (((j.choices && j.choices[0]) || {}).message || {}).content || '';
+  if (!text) throw { status: 502, detail: 'empty_completion' };
+  return extractJson(text);
+}
+
+async function callGemini(prompt, key) {
+  const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + GEMINI_MODEL + ':generateContent';
+  const g = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'x-goog-api-key': key },
+    body: JSON.stringify({
+      system_instruction: { parts: [{ text: prompt.sys }] },
+      contents: [{ role: 'user', parts: [{ text: prompt.user }] }],
+      generationConfig: { temperature: 0.7, maxOutputTokens: 1200, responseMimeType: 'application/json' }
+    }),
+    signal: AbortSignal.timeout(TIMEOUT_MS)
+  });
+  const j = await g.json().catch(() => ({}));
+  if (!g.ok) throw { status: 502, detail: (j.error && (j.error.message || j.error.status)) || g.status };
+  const cand = (j.candidates && j.candidates[0]) || {};
+  const parts = (cand.content && cand.content.parts) || [];
+  const text = parts.map(p => p.text || '').join('').trim();
+  if (!text) throw { status: 502, detail: 'empty_completion' };
+  return extractJson(text);
+}
+
+export default async function handler(req, res) {
+  res.setHeader('Content-Type', 'application/json; charset=utf-8');
+  let data = {};
+  try { data = req.body && typeof req.body === 'object' ? req.body : JSON.parse(await req.text()); }
+  catch { res.statusCode = 400; return res.end(JSON.stringify({ error: 'bad_json' })); }
+
+  const name = clean(data.name);
+  if (!name) { res.statusCode = 400; return res.end(JSON.stringify({ error: 'empty_name' })); }
+  lang = data.lang === 'en' ? 'en' : 'zh';
+
+  const groqKey = process.env.GROQ_API_KEY;
+  const gemKey = process.env.GEMINI_API_KEY;
+  if (!groqKey && !gemKey) { res.statusCode = 503; return res.end(JSON.stringify({ error: 'unconfigured' })); }
+
+  let sources = Array.isArray(data.sources) ? data.sources : [];
+  if (!sources.length) sources = await runSearch(name + ' character');
+
+  try {
+    const prompt = buildPrompt(name, lang, sources);
+    const raw = groqKey ? await callGroq(prompt, groqKey) : await callGemini(prompt, gemKey);
+    const profile = normalize(raw, name);
+    res.statusCode = 200;
+    return res.end(JSON.stringify({ profile, sources: sources.slice(0, 5) }));
+  } catch (e) {
+    const status = (e && e.status) || 502;
+    res.statusCode = status;
+    return res.end(JSON.stringify({ error: 'upstream', detail: String((e && e.detail) || (e && e.message) || e) }));
+  }
+}

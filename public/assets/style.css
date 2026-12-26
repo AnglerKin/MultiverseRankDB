@@ -182,3 +182,13 @@ h1{font-size:26px}
 .cmp-ai .ai-head strong{color:var(--accent)}
 .web-empty{color:var(--muted);font-size:12.5px}
 .web-note{color:var(--muted);font-size:11.5px;margin-top:8px}
+
+/* AI 生成档案卡 */
+.gen-card{max-width:640px;align-items:stretch;gap:14px;text-align:left;padding:20px}
+.gen-head{display:flex;gap:16px;align-items:flex-start}
+.gen-head .modal-av{flex:none}
+.gen-bars{margin:4px 0}
+.gen-conf{color:var(--muted);font-size:12px;margin-top:6px}
+.gen-card .media-list a{color:var(--accent);text-decoration:none}
+.gen-card .media-list a:hover{text-decoration:underline}
+.gen-card .modal-actions{justify-content:flex-start;flex-wrap:wrap}

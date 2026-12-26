@@ -7,7 +7,7 @@ const count = document.getElementById('count');
 const modal = document.getElementById('modal');
 const modalBody = document.getElementById('modalBody');
 const toast = document.getElementById('toast');
-const VERSION = 'v1.6.4';
+const VERSION = 'v1.6.5';
 const homeBtn = document.getElementById('homeBtn');
 const backTop = document.getElementById('backTop');
 
@@ -50,6 +50,7 @@ const I18N = {
     quotaLeft: '剩余 {n}/{m}',
     quotaUnknown: '额度未知',
     aiNote: 'AI 依据本站角色档案与设定锚点生成，仅供参考；不代表剧情必然结果。',
+    srcHead: '检索佐证（补充参考）',
     home: '🏠 主页',
     backTop: '⬆ 置顶',
     version: '版本 {v}',
@@ -187,6 +188,7 @@ const I18N = {
     quotaLeft: '{n}/{m} left',
     quotaUnknown: 'quota unknown',
     aiNote: 'Generated from this site’s profiles and setting anchors; reference only, not a canon outcome.',
+    srcHead: 'Reference sources (supplementary)',
     home: '🏠 Home',
     backTop: '⬆ Top',
     version: '{v}',
@@ -391,7 +393,7 @@ function fmtPower(r){const sc=r.score||r;return sc.uncapped?'∞':'×'+Number(sc
 function fmtAxis(v){return v==null?'–':Number(v).toFixed(1);}
 let HIDDEN = loadHidden();
 function isHidden(name){ return HIDDEN.includes(name); }
-function bust(src){return src?src+(src.includes('?')?'&':'?')+'v=20261226s':src;}
+function bust(src){return src?src+(src.includes('?')?'&':'?')+'v=20261226t':src;}
 function avatarHtml(r, cls){
   const src=bust(r.av||'');
   const eager=/cmp-av|modal-av/.test(cls);
@@ -1103,6 +1105,22 @@ async function refreshQuota(){
     renderQuotaChip(chip,j);
   }catch(e){ renderQuotaChip(chip,null); }
 }
+function renderSources(sources){
+  if(!sources) return "";
+  const lines=String(sources).split("\n").map(x=>x.trim()).filter(Boolean);
+  if(!lines.length) return "";
+  const items=lines.map(ln=>{
+    const tm=ln.match(/^\[(.*?)\]\s*/);
+    const tag=tm?tm[1]:"";
+    const rest=tm?ln.slice(tm[0].length):ln;
+    const em=rest.indexOf(" — ");
+    let title=rest, url="";
+    if(em>-1){ title=rest.slice(0,em); const tail=rest.slice(em+3); const ci=tail.indexOf(": "); url=ci>-1?tail.slice(0,ci):tail; }
+    const body=url?`<a href="${esc(url)}" target="_blank" rel="noopener">${esc(title)}</a>`:esc(title);
+    return `<li><span class="src-tag">${esc(tag)}</span>${body}</li>`;
+  }).join("");
+  return `<h4>${esc(t("srcHead"))}</h4><ul>${items}</ul>`;
+}
 async function hydrateAI(recsA, recsB, local){
   const box=document.getElementById('cmpAI'); if(!box) return;
   box.innerHTML='<p class="web-empty">'+esc(t('aiLoading'))+'</p>';
@@ -1116,6 +1134,7 @@ async function hydrateAI(recsA, recsB, local){
     if(g.status===503||j.error==='unconfigured'){ box.innerHTML='<p class="web-empty">'+esc(t('aiUnconfigured'))+'</p>'; return; }
     if(!g.ok){ box.innerHTML='<p class="web-empty">'+esc(t('aiFail'))+'</p>'; return; }
     box.innerHTML=renderAiText(j.analysis||'');
+    const srcBox=document.getElementById('cmpSources'); if(srcBox) srcBox.innerHTML=renderSources(j.sources||'');
     if(j.quota){const qchip=document.getElementById('cmpQuota'); if(qchip) renderQuotaChip(qchip,j.quota);}
   }catch(e){ box.innerHTML='<p class="web-empty">'+esc(t('aiFail'))+'</p>'; }
 }
@@ -1275,6 +1294,7 @@ function renderCompare(){
     <div class="cmp-section">
       <h3>${t('aiHead')} <span id="cmpQuota" class="quota-chip"></span></h3>
       <div id="cmpAI" class="cmp-ai"></div>
+      <div id="cmpSources" class="cmp-sources"></div>
       <p class="web-note">${t('aiNote')}</p>
     </div>
 

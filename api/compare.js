@@ -33,6 +33,7 @@ function profileBlock(p, side, lang) {
     '背景：' + clean(p.bio || '')
   ];
   if (p.powers && p.powers.length) lines.push('核心手段：' + p.powers.map(clean).join('；'));
+  if (p.moves && p.moves.length) lines.push('特定招式/绝招：' + p.moves.map(clean).join('；'));
   if (p.peer) lines.push('对位：' + clean(p.peer));
   if (p.note) lines.push('备注：' + clean(p.note));
   return lines.join('\n');

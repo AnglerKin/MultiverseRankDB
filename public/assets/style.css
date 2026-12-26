@@ -192,3 +192,33 @@ h1{font-size:26px}
 .gen-card .media-list a{color:var(--accent);text-decoration:none}
 .gen-card .media-list a:hover{text-decoration:underline}
 .gen-card .modal-actions{justify-content:flex-start;flex-wrap:wrap}
+
+/* 占位头像（无图时按梯队着色 + 首字母） */
+.av.empty,.modal-av.empty,.cmp-av.empty{font-weight:800;font-size:30px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.av.empty{font-size:40px}
+.av.empty[data-tier="T0"],.modal-av.empty[data-tier="T0"],.cmp-av.empty[data-tier="T0"]{background:linear-gradient(135deg,#6d3b9e,#2a1b45)}
+.av.empty[data-tier="T1"],.modal-av.empty[data-tier="T1"],.cmp-av.empty[data-tier="T1"]{background:linear-gradient(135deg,#3b6ea5,#1b2f45)}
+.av.empty[data-tier="T2"],.modal-av.empty[data-tier="T2"],.cmp-av.empty[data-tier="T2"]{background:linear-gradient(135deg,#2f8f9e,#1b3f45)}
+.av.empty[data-tier="T2.5"],.modal-av.empty[data-tier="T2.5"],.cmp-av.empty[data-tier="T2.5"]{background:linear-gradient(135deg,#37a57a,#1b4536)}
+.av.empty[data-tier="T3"],.modal-av.empty[data-tier="T3"],.cmp-av.empty[data-tier="T3"]{background:linear-gradient(135deg,#4f9e3b,#2a451b)}
+.av.empty[data-tier="T4"],.modal-av.empty[data-tier="T4"],.cmp-av.empty[data-tier="T4"]{background:linear-gradient(135deg,#a5723b,#45321b)}
+.av.empty[data-tier="T5"],.modal-av.empty[data-tier="T5"],.cmp-av.empty[data-tier="T5"]{background:linear-gradient(135deg,#a5923b,#453f1b)}
+.av.empty[data-tier="T6"],.modal-av.empty[data-tier="T6"],.cmp-av.empty[data-tier="T6"]{background:linear-gradient(135deg,#6a737d,#2b2f33)}
+.av.empty[data-tier="T7"],.modal-av.empty[data-tier="T7"],.cmp-av.empty[data-tier="T7"]{background:linear-gradient(135deg,#4a5058,#22262a)}
+
+.badge.tag-own{color:var(--good);border-color:var(--good)}
+.modal-actions.row{flex-wrap:wrap}
+.moves-list li{color:var(--accent)}
+.moves-list li::before{content:"★ ";color:var(--accent)}
+
+/* 编辑表单 */
+.edit-form{display:flex;flex-direction:column;gap:12px;margin-top:6px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form-grid.axes{grid-template-columns:repeat(3,1fr)}
+.form-row{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--muted)}
+.form-row.check{flex-direction:row;align-items:center;gap:8px;color:var(--text)}
+.form-row input,.form-row select,.form-row textarea{
+  background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:9px 11px;font-size:14px;font-family:inherit}
+.form-row textarea{resize:vertical}
+.btn-danger{color:var(--bad);border-color:var(--bad)}
+@media(max-width:560px){.form-grid,.form-grid.axes{grid-template-columns:1fr 1fr}}

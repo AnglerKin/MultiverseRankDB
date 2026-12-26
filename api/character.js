@@ -96,13 +96,13 @@ function buildPrompt(name, lang, sources) {
 Classify: "kind" = "real" if the term corresponds to an identifiable existing character (anime, comic, film, game, mythology, real person); otherwise "abstract" (object, concept, abstract idea, or no reliable info found). For "abstract", design a fitting character concept that embodies the term and assign creative stats.
 The total multiplier MUST match the chosen tier anchor above; T0 always uncapped=true with total=null. Do not leave a T4/T5 character at total 3.
 Output ONLY the JSON object, no markdown fence, no commentary. Fields:
-kind: "real"|"abstract"; system: franchise/affiliation; version: form/positioning; ability: one-line positioning & core toolkit; bio: 2–4 sentence background; story: background summary; powers: array of 2–4 core means; comics: array of source works; films: array of adaptations; wiki: a wiki search URL or ""; peer: comparable reference; note: context & uncertainty; tier: one of T0,T1,T2,T2.5,T3,T4,T5,T6,T7; score:{pow,spe,dur,enr,int,real} each 0–100, total: civilian-equivalent multiplier number or null, uncapped: bool; confidence: "high"|"low".
+kind: "real"|"abstract"; system: franchise/affiliation; version: form/positioning; ability: one-line positioning & core toolkit; bio: 2–4 sentence background; story: background summary; powers: array of 2–4 core means; moves: array of named signature techniques / ultimate moves (empty if none); comics: array of source works; films: array of adaptations; wiki: a wiki search URL or ""; avatar: a direct public character image URL or ""; peer: comparable reference; note: context & uncertainty; tier: one of T0,T1,T2,T2.5,T3,T4,T5,T6,T7; score:{pow,spe,dur,enr,int,real} each 0–100, total: civilian-equivalent multiplier number or null, uncapped: bool; confidence: "high"|"low".
 Field values in English when lang is en, Chinese otherwise.`
     : `你是跨体系战力档案生成器。根据检索词与检索到的资料，输出严格符合本站结构的单个 JSON 对象。仅以所给资料作为正史依据，不要编造资料外的战绩；依据不足时档位取保守值并把 confidence 标为 low。${ANCHORS}
 分类：若检索词对应可识别的已有角色（动漫/漫画/影视/游戏/神话/真实人物），kind 填 "real"；否则（物品、概念、抽象意象，或未找到可靠资料）kind 填 "abstract"，此时围绕该词设计一个贴合的角色概念并给出创意档位。
 倍率 total 必须与所选梯队锚点一致；T0 恒为 uncapped=true、total=null。不要出现 T4/T5 角色 total 仍为 3 的情况。
 只输出 JSON 对象，不要代码块、不要解释文字。字段：
-kind: "real"|"abstract"；system: 体系/归属；version: 形态/定位；ability: 一句话定位与核心手段；bio: 2–4 句背景；story: 故事背景；powers: 2–4 条核心手段数组；comics: 出处作品数组；films: 改编作品数组；wiki: 可检索 wiki 链接或空串；peer: 对位参考；note: 口径与不确定性；tier: T0/T1/T2/T2.5/T3/T4/T5/T6/T7 之一；score:{pow,spe,dur,enr,int,real} 各 0–100，total: 普通人倍率数值或 null，uncapped: 布尔；confidence: "high"|"low"。
+kind: "real"|"abstract"；system: 体系/归属；version: 形态/定位；ability: 一句话定位与核心手段；bio: 2–4 句背景；story: 故事背景；powers: 2–4 条核心手段数组；moves: 有名字的特定招式/绝招数组（没有则空数组）；comics: 出处作品数组；films: 改编作品数组；wiki: 可检索 wiki 链接或空串；avatar: 可直接访问的角色图片 URL 或空串；peer: 对位参考；note: 口径与不确定性；tier: T0/T1/T2/T2.5/T3/T4/T5/T6/T7 之一；score:{pow,spe,dur,enr,int,real} 各 0–100，total: 普通人倍率数值或 null，uncapped: 布尔；confidence: "high"|"low"。
 字段内容按语言：lang 为 en 用英文，否则用中文。`;
   const user = en
     ? `Search term: ${name}\nWeb sources:\n${srcText}\n\nNow output the profile JSON.`
@@ -142,7 +142,7 @@ function normalize(raw, name) {
     ability: clean(raw.ability) || clean(raw.story) || name,
     peer: clean(raw.peer),
     note: clean(raw.note),
-    av: '', ty: '',
+    av: clean(raw.avatar) || '', ty: '',
     score: {
       pow: clampAxis(s.pow), spe: clampAxis(s.spe), dur: clampAxis(s.dur),
       enr: clampAxis(s.enr), int: clampAxis(s.int), real: clampAxis(s.real),
@@ -153,6 +153,7 @@ function normalize(raw, name) {
     comics: strArr(raw.comics),
     films: strArr(raw.films),
     powers: strArr(raw.powers),
+    moves: strArr(raw.moves),
     wiki: clean(raw.wiki),
     bio: clean(raw.bio) || clean(raw.story) || '',
     kind: raw.kind === 'abstract' ? 'abstract' : 'real',

@@ -7,7 +7,7 @@ const count = document.getElementById('count');
 const modal = document.getElementById('modal');
 const modalBody = document.getElementById('modalBody');
 const toast = document.getElementById('toast');
-const VERSION = 'v1.3.3';
+const VERSION = 'v1.4.0';
 const homeBtn = document.getElementById('homeBtn');
 const backTop = document.getElementById('backTop');
 
@@ -66,6 +66,9 @@ const I18N = {
     wishExist: '该角色已在待添加清单中',
     wiki: '📖 Wiki 资料',
     toCompare: '⚔ 加入战力对比',
+    toCompareA: '⚔ 加入左侧对比',
+    toCompareB: '⚔ 加入右侧对比',
+    pickChar: '— 选择角色 —',
     legend: '评分锚点：普通人 1 · 凡人巅峰 3 · 精英 100 · 英雄级 1千 · 行星级 10万 · 宇宙级 1亿 · 本源 ∞',
     guideTitle: '六维评级说明',
     guideIntro: '六维是 0–100 的相对强弱分项（与顶部「战力倍率：普通人=1 的指数倍率」是两套口径，分项仅供同口径横向参考，不代表实战必胜）；每项保留一位小数。',
@@ -111,7 +114,21 @@ const I18N = {
     confLow: '设定依据不足，档位为参考推断',
     genBio: 'AI 生成档案',
     addedToast: '已把「{n}」加入排行榜，按梯队归入对应档位',
-    genAbstractAdd: '作为创意角色加入'
+    genAbstractAdd: '作为创意角色加入',
+    moves: '招式 / 绝招',
+    edit: '✏ 编辑',
+    newChar: '➕ 新建角色',
+    editTitle: '编辑角色档案',
+    newTitle: '新建角色',
+    fName: '名称', fSystem: '体系 / 归属', fVersion: '形态 / 版本', fTier: '梯队',
+    fAbility: '定位与核心手段', fPeer: '对位参考', fNote: '备注', fBio: '背景故事',
+    fPowers: '核心手段（每行一条）', fMoves: '招式 / 绝招（每行一条）', fWiki: 'Wiki 链接', fAvatar: '头像图片 URL',
+    fAxes: '六维（0–100）', fTotal: '战力倍率（普通人=1）', fUncapped: '不封顶（∞）',
+    saveOverride: '覆盖保存', saveVariant: '另存为同人角色', restoreDefault: '还原默认设定',
+    deleteChar: '删除角色', save: '保存', cancel: '取消',
+    delConfirm: '确定删除该角色？内置角色删除后仅在本机隐藏，可还原。',
+    customBadge: '本机自定义', variantSuffix: '（同人）', restoreToast: '已还原为默认设定',
+    addToast: '已保存新角色', editToast: '角色信息已更新', builtinTag: '内置档案'
   },
   en: {
     title: 'Multiverse Power Rankings',
@@ -166,6 +183,9 @@ const I18N = {
     wishExist: 'Already in wishlist',
     wiki: '📖 Wiki',
     toCompare: '⚔ Compare in Versus',
+    toCompareA: '⚔ Add to side A',
+    toCompareB: '⚔ Add to side B',
+    pickChar: '— Pick a character —',
     legend: 'Anchors: civilian 1 · peak human 3 · elite 100 · hero 1k · planetary 100k · cosmic 100M · origin ∞',
     guideTitle: 'Six-axis rating guide',
     guideIntro: 'The six axes are relative 0–100 ratings (a separate scale from the “power multiplier” above, which anchors a civilian at 1). Axis scores are for like-for-like comparison only and do not guarantee a win; each value keeps one decimal.',
@@ -211,7 +231,21 @@ const I18N = {
     confLow: 'Thin evidence; tier is a reference estimate',
     genBio: 'AI-generated profile',
     addedToast: 'Added “{n}” to the ranking in its tier band',
-    genAbstractAdd: 'Add as original concept'
+    genAbstractAdd: 'Add as original concept',
+    moves: 'Signature moves / ultimates',
+    edit: '✏ Edit',
+    newChar: '➕ New character',
+    editTitle: 'Edit profile',
+    newTitle: 'New character',
+    fName: 'Name', fSystem: 'Franchise', fVersion: 'Form / version', fTier: 'Tier',
+    fAbility: 'Positioning & core toolkit', fPeer: 'Peer reference', fNote: 'Notes', fBio: 'Background',
+    fPowers: 'Core means (one per line)', fMoves: 'Signature moves / ultimates (one per line)', fWiki: 'Wiki link', fAvatar: 'Avatar image URL',
+    fAxes: 'Six axes (0–100)', fTotal: 'Multiplier (civilian = 1)', fUncapped: 'Uncapped (∞)',
+    saveOverride: 'Overwrite save', saveVariant: 'Save as variant', restoreDefault: 'Restore default',
+    deleteChar: 'Delete', save: 'Save', cancel: 'Cancel',
+    delConfirm: 'Delete this character? Built-in characters are hidden locally only and can be restored.',
+    customBadge: 'Local custom', variantSuffix: ' (variant)', restoreToast: 'Restored to default profile',
+    addToast: 'New character saved', editToast: 'Profile updated', builtinTag: 'Built-in'
   }
 };
 
@@ -245,11 +279,58 @@ let genPending=null;         // { term, reqId } 当前正在生成的检索词
 let genError=null;           // 上次生成失败的检索词
 
 // 本地持久化：用户主动加入排行榜的自定义角色（静态站无法回写 data.js，存 localStorage）
+const BUILTIN = JSON.parse(JSON.stringify(RANK_DATA));
 function loadCustom(){
   try{ return JSON.parse(localStorage.getItem('mr_custom')||'[]'); }catch(e){ return []; }
 }
 function saveCustom(list){ localStorage.setItem('mr_custom', JSON.stringify(list)); }
+function loadOver(){ try{ return JSON.parse(localStorage.getItem('mr_overrides')||'{}'); }catch(e){ return {}; } }
+function saveOver(o){ localStorage.setItem('mr_overrides', JSON.stringify(o)); }
+function loadHidden(){ try{ return JSON.parse(localStorage.getItem('mr_hidden')||'[]'); }catch(e){ return []; } }
+function saveHidden(h){ localStorage.setItem('mr_hidden', JSON.stringify(h)); }
 loadCustom().forEach(r=>{ if(r && r.name) RANK_DATA.push(r); });
+
+function isBuiltin(name){ return BUILTIN.some(b=>b.name===name); }
+function getRecord(name){ return RANK_DATA.find(r=>r.name===name); }
+function applyOverrides(){
+  const ov=loadOver();
+  RANK_DATA.forEach(r=>{ if(ov[r.name]) Object.assign(r, JSON.parse(JSON.stringify(ov[r.name]))); });
+}
+applyOverrides();
+
+function persistRecord(rec, isNew){
+  rec.rank = rec.rank || '';
+  if(!TIER_ORDER.includes(rec.tier)) rec.tier='T7';
+  if(isNew){
+    RANK_DATA.push(rec);
+    const custom=loadCustom(); custom.push(rec); saveCustom(custom);
+  } else {
+    const idx=RANK_DATA.findIndex(r=>r.name===rec.name);
+    if(idx>=0) RANK_DATA[idx]=rec;
+    if(isBuiltin(rec.name)){
+      const ov=loadOver(); ov[rec.name]=rec; saveOver(ov);
+    } else {
+      const custom=loadCustom(); const ci=custom.findIndex(c=>c.name===rec.name);
+      if(ci>=0){ custom[ci]=rec; saveCustom(custom); } else { custom.push(rec); saveCustom(custom); }
+    }
+  }
+}
+function deleteRecord(name){
+  RANK_DATA.splice(RANK_DATA.findIndex(r=>r.name===name),1);
+  const custom=loadCustom().filter(c=>c.name!==name); saveCustom(custom);
+  const ov=loadOver(); delete ov[name]; saveOver(ov);
+  if(isBuiltin(name)){ const hid=loadHidden(); if(!hid.includes(name)){hid.push(name);saveHidden(hid);} if(!HIDDEN.includes(name)) HIDDEN.push(name); }
+}
+function restoreRecord(name){
+  const ov=loadOver(); delete ov[name]; saveOver(ov);
+  const hid=loadHidden().filter(n=>n!==name); saveHidden(hid); HIDDEN=hid;
+  const base=BUILTIN.find(b=>b.name===name);
+  if(base){
+    const fresh=JSON.parse(JSON.stringify(base));
+    const idx=RANK_DATA.findIndex(r=>r.name===name);
+    if(idx>=0) RANK_DATA[idx]=fresh; else RANK_DATA.push(fresh);
+  }
+}
 
 function ensureTemp(name){
   if(!RANK_DATA.find(r=>r.name===name) && !genChars.has(name) && !tempChars.has(name)){
@@ -268,6 +349,23 @@ function dispName(r){return lang==='en'?enName(r):r.name;}
 function fmtNum(v){return v==null?'∞':Number(v).toLocaleString('en-US');}
 function fmtPower(r){return r.score.uncapped?'∞':'×'+Number(r.score.total).toLocaleString('en-US');}
 function fmtAxis(v){return v==null?'–':Number(v).toFixed(1);}
+let HIDDEN = loadHidden();
+function isHidden(name){ return HIDDEN.includes(name); }
+function avatarHtml(r, cls){
+  const src=r.av||'';
+  if(src) return `<img class="${cls}" src="${esc(src)}" alt="${esc(dispName(r))}" loading="lazy" data-tier="${esc(r.tier||'T7')}" data-name="${esc(dispName(r))}">`;
+  const ch=esc((dispName(r)||'?').trim().slice(0,1).toUpperCase());
+  return `<div class="${cls} empty" data-tier="${esc(r.tier||'T7')}">${ch}</div>`;
+}
+function fallbackAvatar(img){
+  const tier=img.dataset.tier||'T7', name=img.dataset.name||'?';
+  const ch=name.trim().slice(0,1).toUpperCase();
+  const div=document.createElement('div');
+  div.className=img.className+' empty';
+  div.dataset.tier=tier; div.textContent=ch;
+  img.replaceWith(div);
+}
+document.addEventListener('error',e=>{const img=e.target;if(img&&img.tagName==='IMG'&&img.dataset.av!=='skip'){fallbackAvatar(img);img.dataset.av='skip';}},true);
 
 TIER_ORDER.forEach(t=>{const o=document.createElement('option');o.value=t;o.textContent=t;tierFilter.appendChild(o);});
 
@@ -337,6 +435,7 @@ function scoreLine(r){
 function render(){
   const q=search.value.trim().toLowerCase(), tf=tierFilter.value, sf=sysFilter.value;
   const rows=RANK_DATA.filter(r=>{
+    if(isHidden(r.name)) return false;
     if(tf && r.tier!==tf) return false;
     if(sf && r.system!==sf) return false;
     if(q){const hay=(r.name+' '+r.system+' '+r.version+' '+r.ability).toLowerCase();if(!hay.includes(q))return false;}
@@ -356,7 +455,7 @@ function render(){
     list.forEach(r=>{
       const card=document.createElement('article'); card.className='card';
       card.dataset.name=r.name;
-      const av=r.av?`<img class="av" src="${r.av}" alt="${esc(dispName(r))}" loading="lazy">`:`<div class="av"></div>`;
+      const av=avatarHtml(r,'av');
       const ty=r.ty?`<div class="toyline"><img src="${r.ty}" alt="figure" loading="lazy"><span>${t('figure')}</span></div>`:'';
       card.innerHTML=`${av}
         <div class="body">
@@ -406,10 +505,11 @@ function renderGenCard(term, r){
   const sources=(r._sources||[]).map(s=>`<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a></li>`).join('');
   const srcBlock=sources?`<div class="modal-section"><b>${t('genSources')}</b><ul class="media-list">${sources}</ul></div>`:'';
   const powers=(r.powers&&r.powers.length)?`<ul class="media-list">${r.powers.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
+  const moves=(r.moves&&r.moves.length)?`<ul class="media-list moves-list">${r.moves.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
   const addLabel = r.kind==='abstract' ? t('genAbstractAdd') : t('addBoard');
   board.innerHTML=`<div class="unmatched gen-card">
     <div class="gen-head">
-      <div class="modal-av empty">${esc(term.slice(0,1))}</div>
+      ${avatarHtml(r,'modal-av')}
       <div>
         <div class="modal-name">${esc(dispName(r))}</div>
         <div class="badges">
@@ -423,7 +523,7 @@ function renderGenCard(term, r){
     </div>
     ${scoreLine(r)}
     <div class="modal-score gen-bars">${axisBars(r.score)}</div>
-    <div class="modal-section"><b>${t('genBio')}</b><p>${esc(r.ability)}</p>${powers}</div>
+    <div class="modal-section"><b>${t('genBio')}</b><p>${esc(r.ability)}</p>${powers}${moves}</div>
     ${r.bio?`<div class="modal-section"><b>${t('background')}</b><div class="bio">${bioParagraphs(r)}</div></div>`:''}
     ${srcBlock}
     <div class="modal-actions">
@@ -491,26 +591,33 @@ function bioParagraphs(r){
 function openDetail(name){
   const r=findByName(name); if(!r) return;
   const seq=seqMap[name]||'-';
-  const av=r.av?`<img class="modal-av" src="${r.av}" alt="${esc(dispName(r))}">`:`<div class="modal-av empty"></div>`;
+  const av=avatarHtml(r,'modal-av');
   const ty=r.ty?`<div class="meta"><b>${t('figure')}：</b><img class="toy-mini" src="${r.ty}" alt="figure"></div>`:'';
   const rels=(r.rels||[]).map(n=>relChip(n,true));
   const miss=(r.missingRels||[]).map(n=>relChip(n,false));
   const comics=(r.comics||[]).length?`<div class="modal-section"><b>${t('source')}</b><ul class="media-list">${r.comics.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:'';
   const films=(r.films||[]).length?`<div class="modal-section"><b>${t('media')}</b><ul class="media-list">${r.films.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:'';
   const powers=(r.powers&&r.powers.length)?`<ul class="media-list">${r.powers.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:(r.ability?`<p>${esc(r.ability)}</p>`:'—');
+  const moves=(r.moves&&r.moves.length)?`<ul class="media-list moves-list">${r.moves.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
+  const ownTag=isBuiltin(r.name)?t('builtinTag'):t('customBadge');
   modalBody.innerHTML=`
     <div class="modal-head">${av}
       <div>
         <div class="modal-name">${esc(dispName(r))}</div>
-        <div class="badges"><span class="badge sys">${esc(r.system)}</span><span class="badge">${esc(r.version)}</span><span class="badge">${r.tier} · #${seq} · ${t('rank')} ${esc(r.rank)}</span></div>
+        <div class="badges"><span class="badge sys">${esc(r.system)}</span><span class="badge">${esc(r.version)}</span><span class="badge">${r.tier} · #${seq} · ${t('rank')} ${esc(r.rank)}</span><span class="badge tag-own">${ownTag}</span></div>
         <div class="score-line big"><span class="score-total">${t('totalPower')} <b>${fmtPower(r)}</b></span><span class="score-sub">${r.score.uncapped?t('uncapped'):t('powerCivilian',{n:Number(r.score.total).toLocaleString('en-US')})}</span></div>
-        ${r.wiki?`<a class="btn wiki-btn" href="${esc(r.wiki)}" target="_blank" rel="noopener">${t('wiki')}</a>`:''}
-        <button id="cmpFromDetail" class="btn" type="button">${t('toCompare')}</button>
+        <div class="modal-actions row">
+          ${r.wiki?`<a class="btn wiki-btn" href="${esc(r.wiki)}" target="_blank" rel="noopener">${t('wiki')}</a>`:''}
+          <button id="cmpFromDetailA" class="btn" type="button">${t('toCompareA')}</button>
+          <button id="cmpFromDetailB" class="btn" type="button">${t('toCompareB')}</button>
+          <button id="editFromDetail" class="btn btn-ghost" type="button">${t('edit')}</button>
+        </div>
       </div>
     </div>
     <div class="modal-score">${axisBars(r.score)}</div>
     <div class="modal-section"><b>${t('background')}</b><div class="bio">${bioParagraphs(r)}</div></div>
     <div class="modal-section"><b>${t('abilities')}</b>${powers}</div>
+    ${moves?`<div class="modal-section"><b>${t('moves')}</b>${moves}</div>`:''}
     ${comics}
     ${films}
     ${r.peer?`<div class="modal-section"><b>${t('peer')}</b><p>${esc(r.peer)}</p></div>`:''}
@@ -520,10 +627,144 @@ function openDetail(name){
   `;
   modalBody.querySelectorAll('.chip-link').forEach((c,i)=>{const n=r.rels[i];c.addEventListener('click',()=>openDetail(n));});
   let mi=0; modalBody.querySelectorAll('.chip-add').forEach(c=>{const n=r.missingRels[mi++];c.addEventListener('click',()=>openAddPrompt(n));});
-  const cmpBtn=document.getElementById('cmpFromDetail');
-  if(cmpBtn) cmpBtn.addEventListener('click',()=>{modal.classList.add('hidden');openCompare(r.name);});
+  const cmpBtnA=document.getElementById('cmpFromDetailA');
+  if(cmpBtnA) cmpBtnA.addEventListener('click',()=>{modal.classList.add('hidden');openCompare(r.name,'a');});
+  const cmpBtnB=document.getElementById('cmpFromDetailB');
+  if(cmpBtnB) cmpBtnB.addEventListener('click',()=>{modal.classList.add('hidden');openCompare(r.name,'b');});
+  const editBtn=document.getElementById('editFromDetail');
+  if(editBtn) editBtn.addEventListener('click',()=>openEdit(r.name));
   modal.classList.remove('hidden');
 }
+
+// ---------- 编辑 / 新建 / 删除 ----------
+function blankRecord(){
+  return {
+    tier:'T7', rank:'', name:'', system:'', version:'', ability:'', peer:'', note:'',
+    av:'', ty:'', story:'', bio:'', rels:[], missingRels:[], comics:[], films:[],
+    powers:[], moves:[], wiki:'',
+    score:{pow:50,spe:50,dur:50,enr:50,int:50,real:50,total:3,uncapped:false}
+  };
+}
+function splitLines(s){ return String(s||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean); }
+function openEdit(name, opts){
+  const isNew = !name;
+  const src = isNew ? blankRecord() : (findByName(name)||blankRecord());
+  const rec = JSON.parse(JSON.stringify(src));
+  const builtin = !isNew && isBuiltin(name);
+  const tierOpts=TIER_ORDER.map(x=>`<option value="${x}" ${x===rec.tier?'selected':''}>${x}</option>`).join('');
+  const ax=rec.score||{};
+  const axInput=(k,label)=>`<label class="form-row"><span>${label}</span><input type="number" id="f-${k}" min="0" max="100" step="0.1" value="${ax[k]==null?50:ax[k]}"></label>`;
+  modalBody.innerHTML=`
+    <div class="modal-head"><div>
+      <div class="modal-name">${isNew?t('newTitle'):t('editTitle')}</div>
+      <div class="meta">${builtin?t('builtinTag'):t('customBadge')}</div>
+    </div></div>
+    <div class="edit-form">
+      <label class="form-row"><span>${t('fName')}</span><input type="text" id="f-name" value="${esc(rec.name)}"></label>
+      <div class="form-grid">
+        <label class="form-row"><span>${t('fSystem')}</span><input type="text" id="f-system" value="${esc(rec.system||'')}"></label>
+        <label class="form-row"><span>${t('fVersion')}</span><input type="text" id="f-version" value="${esc(rec.version||'')}"></label>
+        <label class="form-row"><span>${t('fTier')}</span><select id="f-tier">${tierOpts}</select></label>
+      </div>
+      <label class="form-row"><span>${t('fAbility')}</span><textarea id="f-ability" rows="2">${esc(rec.ability||'')}</textarea></label>
+      <label class="form-row"><span>${t('fBio')}</span><textarea id="f-bio" rows="3">${esc(rec.bio||rec.story||'')}</textarea></label>
+      <label class="form-row"><span>${t('fPowers')}</span><textarea id="f-powers" rows="3">${esc((rec.powers||[]).join('\n'))}</textarea></label>
+      <label class="form-row"><span>${t('fMoves')}</span><textarea id="f-moves" rows="2">${esc((rec.moves||[]).join('\n'))}</textarea></label>
+      <div class="form-grid">
+        <label class="form-row"><span>${t('fPeer')}</span><input type="text" id="f-peer" value="${esc(rec.peer||'')}"></label>
+        <label class="form-row"><span>${t('fNote')}</span><input type="text" id="f-note" value="${esc(rec.note||'')}"></label>
+      </div>
+      <div class="form-grid">
+        <label class="form-row"><span>${t('fWiki')}</span><input type="text" id="f-wiki" value="${esc(rec.wiki||'')}"></label>
+        <label class="form-row"><span>${t('fAvatar')}</span><input type="text" id="f-avatar" value="${esc(rec.av||'')}"></label>
+      </div>
+      <div class="form-grid axes">
+        ${axInput('pow',lang==='en'?'Str':'力量')}
+        ${axInput('spe',lang==='en'?'Spd':'速度')}
+        ${axInput('dur',lang==='en'?'Dur':'耐久')}
+        ${axInput('enr',lang==='en'?'Eng':'能量')}
+        ${axInput('int',lang==='en'?'Skl':'技巧')}
+        ${axInput('real',lang==='en'?'Ral':'规则')}
+      </div>
+      <div class="form-grid">
+        <label class="form-row"><span>${t('fTotal')}</span><input type="number" id="f-total" min="1" step="1" value="${rec.score.uncapped?'':(rec.score.total==null?'':rec.score.total)}"></label>
+        <label class="form-row check"><span>${t('fUncapped')}</span><input type="checkbox" id="f-uncapped" ${rec.score.uncapped?'checked':''}></label>
+      </div>
+      <div class="modal-actions row">
+        ${isNew?`<button id="f-save" class="btn btn-primary" type="button">${t('save')}</button>`:''}
+        ${!isNew&&builtin?`<button id="f-override" class="btn btn-primary" type="button">${t('saveOverride')}</button>`:''}
+        ${!isNew&&!builtin?`<button id="f-save" class="btn btn-primary" type="button">${t('save')}</button>`:''}
+        ${!isNew&&builtin?`<button id="f-variant" class="btn" type="button">${t('saveVariant')}</button>`:''}
+        ${!isNew&&builtin?`<button id="f-reset" class="btn btn-ghost" type="button">${t('restoreDefault')}</button>`:''}
+        ${!isNew?`<button id="f-delete" class="btn btn-ghost danger" type="button">${t('deleteChar')}</button>`:''}
+        <button class="btn btn-ghost" data-close type="button">${t('cancel')}</button>
+      </div>
+    </div>`;
+
+  const gather=()=>{
+    const name=document.getElementById('f-name').value.trim();
+    const uncapped=document.getElementById('f-uncapped').checked;
+    const axis={};
+    ['pow','spe','dur','enr','int','real'].forEach(k=>{ axis[k]=clampAxisNum(document.getElementById('f-'+k).value); });
+    let total=Number(document.getElementById('f-total').value);
+    if(uncapped) total=null;
+    else if(!isFinite(total)||total<=0) total=TIER_TOTAL_ANCHOR[document.getElementById('f-tier').value]||3;
+    const out=Object.assign({},rec,{
+      name,
+      system:document.getElementById('f-system').value.trim(),
+      version:document.getElementById('f-version').value.trim(),
+      tier:document.getElementById('f-tier').value,
+      ability:document.getElementById('f-ability').value.trim(),
+      bio:document.getElementById('f-bio').value.trim(),
+      powers:splitLines(document.getElementById('f-powers').value),
+      moves:splitLines(document.getElementById('f-moves').value),
+      peer:document.getElementById('f-peer').value.trim(),
+      note:document.getElementById('f-note').value.trim(),
+      wiki:document.getElementById('f-wiki').value.trim(),
+      av:document.getElementById('f-avatar').value.trim(),
+      score:Object.assign(rec.score||{},axis,{total,uncapped:!!uncapped})
+    });
+    if(!out.story) out.story=out.bio;
+    return out;
+  };
+  const afterSave=(rec2,isNew2)=>{
+    rebuildIndex(); fillOptions(cmpA); fillOptions(cmpB); render();
+    if(isNew2){ showToast(t('addToast')); } else { showToast(t('editToast')); }
+    modal.classList.add('hidden');
+    if(!isNew2) openDetail(rec2.name);
+  };
+  const saveBtn=document.getElementById('f-save');
+  if(saveBtn) saveBtn.addEventListener('click',()=>{
+    const r=gather(); if(!r.name){showToast(t('fName'));return;}
+    persistRecord(r,isNew); afterSave(r,isNew);
+  });
+  const ovBtn=document.getElementById('f-override');
+  if(ovBtn) ovBtn.addEventListener('click',()=>{
+    const r=gather(); if(!r.name){showToast(t('fName'));return;}
+    persistRecord(r,false); afterSave(r,false);
+  });
+  const varBtn=document.getElementById('f-variant');
+  if(varBtn) varBtn.addEventListener('click',()=>{
+    const r=gather(); if(!r.name){showToast(t('fName'));return;}
+    if(!/（同人）|\(variant\)/i.test(r.name)) r.name=r.name+t('variantSuffix');
+    persistRecord(r,true); afterSave(r,true);
+  });
+  const resetBtn=document.getElementById('f-reset');
+  if(resetBtn) resetBtn.addEventListener('click',()=>{
+    restoreRecord(name); rebuildIndex(); fillOptions(cmpA); fillOptions(cmpB); render();
+    showToast(t('restoreToast')); modal.classList.add('hidden'); openDetail(name);
+  });
+  const delBtn=document.getElementById('f-delete');
+  if(delBtn) delBtn.addEventListener('click',()=>{
+    if(!confirm(t('delConfirm'))) return;
+    deleteRecord(name); rebuildIndex(); fillOptions(cmpA); fillOptions(cmpB); render();
+    modal.classList.add('hidden');
+  });
+  modal.classList.remove('hidden');
+}
+
+function clampAxisNum(v){ const n=Number(v); if(!isFinite(n)) return 50; return Math.max(0,Math.min(100,Math.round(n*10)/10)); }
+const TIER_TOTAL_ANCHOR={T1:1e12,T2:1e10,'T2.5':1e7,T3:1e5,T4:1e3,T5:400,T6:30,T7:3};
 
 function openAddPrompt(name){
   const wish=getWishlist();
@@ -557,16 +798,16 @@ const cmpResult=document.getElementById('cmpResult');
 
 function fillOptions(sel){
   sel.innerHTML='';
-  ordered.forEach(r=>{
+  const ph=document.createElement('option');ph.value='';ph.textContent=t('pickChar');sel.appendChild(ph);
+  ordered.filter(r=>!isHidden(r.name)).forEach(r=>{
     const o=document.createElement('option');o.value=r.name;o.textContent=`${r.tier} · #${seqMap[r.name]} · ${dispName(r)}`;sel.appendChild(o);
   });
 }
 fillOptions(cmpA); fillOptions(cmpB);
-cmpA.value=ordered[0].name; cmpB.value=ordered[Math.min(1,ordered.length-1)].name;
 
 function cmpCard(r, side){
   if(!r) return '<div class="cmp-card empty">未选择</div>';
-  const av=r.av?`<img class="cmp-av" src="${r.av}" alt="${esc(dispName(r))}">`:`<div class="cmp-av empty"></div>`;
+  const av=avatarHtml(r,'cmp-av');
   return `<div class="cmp-card ${side}">
     ${av}
     <div class="cmp-name">${esc(dispName(r))}</div>
@@ -601,9 +842,10 @@ function axisVs(a,b){
 
 const WEAK_CUE=/脱甲|凡人|短板|弱点|仍为人类|举不起|上限|消耗|失误|受限于|失去|裸装|无装备/;
 function featList(r){
+  const rawM=(r.moves&&r.moves.length)?r.moves:[];
   const rawP=(r.powers&&r.powers.length)?r.powers:[r.ability];
-  const good=rawP.filter(p=>!WEAK_CUE.test(p));
-  const pick=(good.length?good:rawP).filter(Boolean).slice(0,3);
+  const good=[...rawM,...rawP].filter(p=>!WEAK_CUE.test(p));
+  const pick=(good.length?good:[...rawM,...rawP]).filter(Boolean).slice(0,3);
   return pick.join('；');
 }
 function weaknessOf(r){
@@ -629,6 +871,7 @@ function profileOf(r){
   return {
     name:r.name, en:enName(r), system:r.system, version:r.version, tier:r.tier,
     ability:r.ability||'', bio:r.bio||r.story||'', powers:(r.powers||[]).slice(),
+    moves:(r.moves||[]).slice(),
     peer:r.peer||'', note:r.note||'',
     score:{ pow:r.score.pow, spe:r.score.spe, dur:r.score.dur, enr:r.score.enr, int:r.score.int, real:r.score.real, total:r.score.total, uncapped:!!r.score.uncapped },
     wiki:r.wiki||''
@@ -795,13 +1038,15 @@ function ensureOption(sel,name){
     const o=document.createElement('option');o.value=name;o.textContent=`${sys} · ${name}`;sel.appendChild(o);
   }
 }
-function openCompare(presetName){
+function openCompare(presetName, slot){
   cmpPanel.classList.remove('hidden');
   if(presetName){
     ensureTemp(presetName);
-    ensureOption(cmpA,presetName);
-    cmpA.value=presetName;
-    if(cmpB.value===presetName){const other=ordered.find(r=>r.name!==presetName); if(other) cmpB.value=other.name;}
+    const target = slot==='b'?cmpB:cmpA;
+    const other = target===cmpA?cmpB:cmpA;
+    ensureOption(target,presetName);
+    target.value=presetName;
+    if(other.value===presetName){const o=ordered.find(r=>r.name!==presetName); if(o) other.value=o.name;}
   }
   renderCompare();
   const pickers=cmpPanel.querySelector('.cmp-pickers');
@@ -811,6 +1056,7 @@ document.getElementById('cmpToggle').addEventListener('click',()=>{
   if(cmpPanel.classList.contains('hidden')) openCompare();
   else cmpPanel.classList.add('hidden');
 });
+document.getElementById('newCharBtn').addEventListener('click',()=>openEdit(null));
 document.getElementById('cmpClose').addEventListener('click',()=>cmpPanel.classList.add('hidden'));
 cmpA.addEventListener('change',renderCompare);
 cmpB.addEventListener('change',renderCompare);
@@ -829,12 +1075,15 @@ function applyLang(){
   document.getElementById('siteTitle').textContent=t('title');
   document.getElementById('siteSub').textContent=t('sub');
   document.getElementById('cmpToggle').textContent=t('compare');
+  document.getElementById('newCharBtn').textContent=t('newChar');
   homeBtn.textContent=t('home');
   document.getElementById('version').textContent=t('version',{v:VERSION});
   backTop.setAttribute('aria-label',t('backTop'));
   document.getElementById('search').placeholder=t('searchPh');
   tierFilter.options[0].textContent=t('allTiers');
   sysFilter.options[0].textContent=t('allSystems');
+  if(cmpA.options[0]) cmpA.options[0].textContent=t('pickChar');
+  if(cmpB.options[0]) cmpB.options[0].textContent=t('pickChar');
   langBtn.textContent=lang==='en'?'中':'EN';
   document.getElementById('legend').textContent=t('legend');
   renderGuide();

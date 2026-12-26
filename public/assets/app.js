@@ -7,7 +7,7 @@ const count = document.getElementById('count');
 const modal = document.getElementById('modal');
 const modalBody = document.getElementById('modalBody');
 const toast = document.getElementById('toast');
-const VERSION = 'v1.2.2';
+const VERSION = 'v1.3.0';
 const homeBtn = document.getElementById('homeBtn');
 const backTop = document.getElementById('backTop');
 
@@ -52,6 +52,11 @@ const I18N = {
     webGroupA: '「{n}」资料',
     webGroupB: '「{n}」资料',
     webGroupMatch: '双方对决',
+    aiHead: 'AI 深度研判',
+    aiLoading: 'AI 研判生成中…',
+    aiUnconfigured: 'AI 研判未配置密钥；可点下方外链把双方完整设定带入 AI 对话。',
+    aiFail: 'AI 研判暂不可达，可点下方外链检索。',
+    aiNote: 'AI 依据本站角色档案与设定锚点生成，仅供参考；不代表剧情必然结果。',
     home: '🏠 主页',
     backTop: '⬆ 置顶',
     version: '版本 {v}',
@@ -96,7 +101,7 @@ const I18N = {
     aiDeep: '🤖 交给 AI 深度分析',
     aiDeepHint: '以上为本站按角色设定做的推演；点下方按钮可把双方完整设定带入 AI 对话，得到更细的取胜条件与胜率研判。',
     rateCaveat: '胜率是按设定层级、六维分项与倍率估算的参考值，会随版本形态、剧情口径与临场条件变化，不代表剧情必然结果。',
-    cmpNote: '注：本站为纯静态页面，不做服务端实时 AI 推理。倍率以「普通人=1」为锚点，按梯队指数级放大；T0 本源层不封顶记为 ∞。分项为 0–100 相对评级，仅供同口径参考，不代表实战必胜。影视 / 漫画战绩请以上述外部检索为准。',
+    cmpNote: '注：本站为纯静态页面，本地判定由角色设定推演，AI 研判为可选服务端生成。倍率以「普通人=1」为锚点，按梯队指数级放大；T0 本源层不封顶记为 ∞。分项为 0–100 相对评级，仅供同口径参考，不代表实战必胜。影视 / 漫画战绩请以上述外部检索为准。',
     noMatch: '没有匹配的角色'
   },
   en: {
@@ -138,6 +143,11 @@ const I18N = {
     webGroupA: 'About {n}',
     webGroupB: 'About {n}',
     webGroupMatch: 'Matchup',
+    aiHead: 'AI Deep Read',
+    aiLoading: 'Generating AI analysis…',
+    aiUnconfigured: 'AI read key is not configured; use the external buttons below to bring both profiles into an AI chat.',
+    aiFail: 'AI read unavailable; use the external search below.',
+    aiNote: 'Generated from this site’s profiles and setting anchors; reference only, not a canon outcome.',
     home: '🏠 Home',
     backTop: '⬆ Top',
     version: '{v}',
@@ -182,7 +192,7 @@ const I18N = {
     aiDeep: '🤖 Ask an AI for a deep read',
     aiDeepHint: 'The local verdict is a setting-based inference; open the buttons below to paste both full profiles into an AI chat for a finer read on conditions and win rate.',
     rateCaveat: 'The rate is an estimate from setting tier, axes and multiplier; it shifts with version/form, storyline context and in-fight conditions, and is not a guaranteed canon outcome.',
-    cmpNote: 'Note: this is a static site with no server-side AI. The multiplier is anchored to “civilian = 1” and grows exponentially by tier; T0 origin-tier is uncapped (∞). Axes are 0–100 relative ratings. Reference only, not a guaranteed win. Check external sources for feats.',
+    cmpNote: 'Note: this is a static site; the local verdict is a setting-based inference and the AI read is an optional server-side generation. The multiplier is anchored to “civilian = 1” and grows exponentially by tier; T0 origin-tier is uncapped (∞). Axes are 0–100 relative ratings. Reference only, not a guaranteed win. Check external sources for feats.',
     noMatch: 'No matching character'
   }
 };
@@ -505,6 +515,31 @@ function hydrateWeb(a,b,matchQ){
   })();
 }
 
+function profileOf(r){
+  return {
+    name:r.name, en:enName(r), system:r.system, version:r.version, tier:r.tier,
+    ability:r.ability||'', bio:r.bio||r.story||'', powers:(r.powers||[]).slice(),
+    peer:r.peer||'', note:r.note||'',
+    score:{ pow:r.score.pow, spe:r.score.spe, dur:r.score.dur, enr:r.score.enr, int:r.score.int, real:r.score.real, total:r.score.total, uncapped:!!r.score.uncapped },
+    wiki:r.wiki||''
+  };
+}
+function renderAiText(text){
+  const safe=esc(String(text||'').trim());
+  return safe.split(/\n\s*\n/).map(p=>'<p>'+p.replace(/\n/g,'<br>')+'</p>').join('');
+}
+async function hydrateAI(a,b,local){
+  const box=document.getElementById('cmpAI'); if(!box) return;
+  box.innerHTML='<p class="web-empty">'+esc(t('aiLoading'))+'</p>';
+  try{
+    const g=await fetch('/api/compare',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({lang,a:profileOf(a),b:profileOf(b),local})});
+    const j=await g.json().catch(()=>({error:'bad_json'}));
+    if(g.status===503||j.error==='unconfigured'){ box.innerHTML='<p class="web-empty">'+esc(t('aiUnconfigured'))+'</p>'; return; }
+    if(!g.ok){ box.innerHTML='<p class="web-empty">'+esc(t('aiFail'))+'</p>'; return; }
+    box.innerHTML=renderAiText(j.analysis||'');
+  }catch(e){ box.innerHTML='<p class="web-empty">'+esc(t('aiFail'))+'</p>'; }
+}
+
 function renderCompare(){
   const a=findByName(cmpA.value), b=findByName(cmpB.value);
   if(!a||!b){cmpResult.innerHTML='';return;}
@@ -599,6 +634,12 @@ function renderCompare(){
     </div>
 
     <div class="cmp-section">
+      <h3>${t('aiHead')}</h3>
+      <div id="cmpAI" class="cmp-ai"></div>
+      <p class="web-note">${t('aiNote')}</p>
+    </div>
+
+    <div class="cmp-section">
       <h3>${t('webResults')}</h3>
       <div class="cmp-web" id="cmpWeb"></div>
       <p class="web-note">${t('webNote')}</p>
@@ -611,6 +652,7 @@ function renderCompare(){
     </div>
     <p class="cmp-note">${t('cmpNote')}`;
   hydrateWeb(a,b,decodeURIComponent(gq));
+  hydrateAI(a,b,{winner:dispName(winner),loser:dispName(loser),pa:prob.pa,pb:prob.pb,cls});
 }
 
 document.getElementById('cmpToggle').addEventListener('click',()=>{

@@ -1,8 +1,10 @@
 // Vercel serverless: death-battle analysis for 1v1 or team (Nv1 / 1vN / NvN) matches.
 // Provider chain: Groq model rotation -> Gemini. Server-side keys only, never exposed.
-// Frontend POST /api/compare expects { analysis, quota? }.
+// Frontend POST /api/compare expects { analysis, quota?, sources? }.
 // Payload: { lang, teams:{ a:[profile...], b:[profile...] }, local, mode }
 // Backward compatible with legacy single-profile { a, b } object payload.
+
+import { runWebSearch } from './lib/websearch.js';
 
 const GROQ_URL = 'https://api.groq.com/openai/v1/chat/completions';
 const GROQ_MODELS = groqModels();
@@ -65,12 +67,29 @@ function rosterBlocks(list, sideLabel, lang) {
   return list.map((p, i) => profileBlock(p, sideLabel, i, lang)).join('\n\n');
 }
 
-function buildPrompt(a, b, local, lang, team) {
+// Supplementary web evidence: one search per side. Serper first (when key set), Brave, then keyless Bing.
+async function gatherEvidence(a, b, lang) {
+  const names = arr => arr.map(p => p.name).join(' ');
+  const sysOf = arr => (arr[0] && arr[0].system) ? ' ' + arr[0].system : '';
+  const tail = lang === 'en' ? ' powers abilities feats' : ' 能力 招式 战绩 设定';
+  const qa = names(a) + sysOf(a) + tail;
+  const qb = names(b) + sysOf(b) + tail;
+  // 研判只接受 Serper/Brave 结构化结果；无付费 key 时静默跳过，不引入 Bing 噪音。
+  const [ra, rb] = await Promise.all([runWebSearch(qa, 3, { allowBing: false }), runWebSearch(qb, 3, { allowBing: false })]);
+  const fmt = (list, tag) => list.slice(0, 3)
+    .map(x => tag + ' ' + x.title + ' — ' + x.url + ': ' + x.snippet)
+    .join('\n');
+  return [fmt(ra, lang === 'en' ? '[Side A]' : '[左侧]'),
+          fmt(rb, lang === 'en' ? '[Side B]' : '[右侧]')]
+    .filter(Boolean).join('\n');
+}
+
+function buildPrompt(a, b, local, lang, team, sources) {
   const en = lang === 'en';
   const nameList = arr => arr.map(p => p.name).join(en ? ', ' : '、');
   const aNames = nameList(a), bNames = nameList(b);
 
-  const sys = en
+  let sys = en
     ? team
       ? `You are a cross-franchise team battle analyst. Given two rosters (1v1, Nv1, 1vN or NvN) and this site's anchors, analyze the death-battle strictly from the supplied profiles and anchors. Do not invent feats, ranks or canon outside the profiles; distinguish canon peak, form/version context. If both sides are unmeasurable origin-tier or tied, state there is no canon matchup and do not force a winner. Respond in English. Always use actual character names; never use A, B, "the former", "the latter", "one side" or "the other side" as labels.
 Cover: 1) roster composition and how members complement or overlap; 2) likely synergy, focus-fire target selection and who the opposing side must take down first; 3) counters, weaknesses and the biggest threat on each side; 4) MULTIPLE plausible outcomes — e.g. one side sweeps, a stalemate broken after attrition, the underdog flips it, or a draw — and the concrete conditions for each; 5) context and luck caveat. Be specific, use bullets, no tables, under 800 words; finish every section and the closing caveat.`
@@ -79,6 +98,10 @@ Cover: 1) roster composition and how members complement or overlap; 2) likely sy
       ? `你是跨体系团队战研判助手。根据双方阵容（1v1、多对 1、1 对多或多对多）的档案与本站锚点撰写死斗研判；不得编造档案外的战绩、等级或官方设定；区分正史峰值、形态/版本口径。双方为不可度量本源层或并列时，须说明无正史交手依据、不强行分高低。输出语言：中文。全程直接使用角色实际名称，禁止使用 A、B、前者、后者、一方、另一方这类代称。
 必须覆盖：1) 双方配队构成，成员之间是互补还是重复，同队羁绊带来的 1+1>2 协同；2) 协同方式、集火目标选择，以及对方必须优先解决谁；3) 克制链、对位克制、短板与各方最大威胁；4) 多种可能胜负走向——例如一方碾压、僵持消耗后一方胜出、弱势方翻盘、平局——分别给出成立的具体条件；5) 口径与偶然性提醒。要点列举、不使用表格，总长度 600–800 字，各部分写全，结尾提醒不得省略或截断。`
       : `你是跨体系战力研判助手。严格依据给定的双方角色档案与本站锚点（梯队、六维、倍率、本地判定）撰写死斗研判；不得编造档案外的战绩、等级或官方设定；区分正史峰值、形态/版本口径；若双方为不可度量本源层或并列，须说明无正史交手依据、不强行分高低。输出语言：中文。全程直接使用两个角色的实际名称，禁止使用 A、B、前者后者、一方、另一方这类代称。分析要充实、分节展开，可用要点列举；不使用表格；总长度 600–800 字，务必保证五个部分全部写完、结尾的口径与偶然性提醒不得省略或截断。结构：1) 一句话总判；2) 双方优势与核心手段；3) 关键克制与短板；4) 双方各自的取胜路径与赢面；5) 口径与偶然性提醒。段落清晰，避免模板腔与空泛套话。`;
+
+  sys += ' ' + (en
+    ? 'Retrieved reference material is supplementary evidence only; it must not override the supplied profiles and canon context.'
+    : '检索补充资料仅作佐证，不得凌驾给定档案与正史口径。');
 
   const localLine = local
     ? (en
@@ -101,6 +124,12 @@ Cover: 1) roster composition and how members complement or overlap; 2) likely sy
       : `对位克制：左侧克制右侧 — ${(local.counters.aToB || []).map(fmtCounter).join('；') || '无'}；右侧克制左侧 — ${(local.counters.bToA || []).map(fmtCounter).join('；') || '无'}。须在胜负研判中体现这些对位克制优势。`)
     : '';
 
+  const sourcesLine = sources
+    ? (en
+      ? `Retrieved reference materials (supplementary only; if they conflict with the supplied profiles, the profiles and canon context prevail; do not invent feats not supported here or in the profiles):\n${sources}`
+      : `检索补充资料（仅供佐证；与给定档案冲突时以档案与正史口径为准，不得编造下述资料与档案之外的战绩）：\n${sources}`)
+    : '';
+
   const mapping = en
     ? `The characters on Side A are ${aNames}; on Side B are ${bNames}. Use these names throughout; do not use A or B or any side label.`
     : `左侧阵容成员：${aNames}；右侧阵容成员：${bNames}。正文一律用这些名字称呼，不要出现 A、B 或任何一方/另一方的代称。`;
@@ -114,6 +143,7 @@ Cover: 1) roster composition and how members complement or overlap; 2) likely sy
     bondLine,
     counterLine,
     localLine,
+    sourcesLine,
     en ? 'Now write the death-battle analysis.' : '请据此撰写死斗研判。'
   ].filter(Boolean).join('\n\n');
   return { sys, user };
@@ -221,10 +251,14 @@ export default async function handler(req, res) {
   const team = a.length > 1 || b.length > 1;
 
   try {
-    const prompt = buildPrompt(a, b, data.local, lang, team);
+    // Supplementary web evidence per side (Serper first; falls back silently to Bing).
+    let sources = '';
+    try { sources = await gatherEvidence(a, b, lang); } catch { sources = ''; }
+
+    const prompt = buildPrompt(a, b, data.local, lang, team, sources);
     const out = groqKey ? await groqChain(prompt, groqKey) : await callGemini(prompt, gemKey);
     res.statusCode = 200;
-    return res.end(JSON.stringify({ analysis: out.text, quota: out.quota }));
+    return res.end(JSON.stringify({ analysis: out.text, quota: out.quota, sources }));
   } catch (e) {
     const status = (e && e.status) || 502;
     res.statusCode = status;

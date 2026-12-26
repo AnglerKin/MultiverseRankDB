@@ -7,7 +7,7 @@ const count = document.getElementById('count');
 const modal = document.getElementById('modal');
 const modalBody = document.getElementById('modalBody');
 const toast = document.getElementById('toast');
-const VERSION = 'v1.2.1';
+const VERSION = 'v1.2.2';
 const homeBtn = document.getElementById('homeBtn');
 const backTop = document.getElementById('backTop');
 
@@ -482,28 +482,27 @@ function webGroup(title,items){
     : '<ul class="web-list">'+items.map(x=>'<li><a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.title)+'</a><p>'+esc(x.snippet)+'</p></li>').join('')+'</ul>';
   return '<div class="web-group"><div class="web-group-title">'+esc(title)+'</div>'+body+'</div>';
 }
+function webGroups(a,b,ra,rb,rm){
+  return '<div class="web-grid">'+webGroup(t('webGroupA',{n:dispName(a)}),ra)+webGroup(t('webGroupB',{n:dispName(b)}),rb)+'</div>'+webGroup(t('webGroupMatch'),rm);
+}
 function hydrateWeb(a,b,matchQ){
   const box=document.getElementById('cmpWeb');
   if(!box) return;
   const qA=webQuery(a), qB=webQuery(b);
   if(webCache[qA]&&webCache[qB]&&webCache[matchQ]){
-    box.innerHTML='<div class="web-grid">'+webGroup(t('webGroupA',{n:dispName(a)}),webCache[qA])+webGroup(t('webGroupB',{n:dispName(b)}),webCache[qB])+'</div>'+webGroup(t('webGroupMatch'),webCache[matchQ]);
+    box.innerHTML=webGroups(a,b,webCache[qA],webCache[qB],webCache[matchQ]);
     return;
   }
-  box.innerHTML='<button id="cmpWebBtn" class="btn" type="button">'+esc(t('webLoad'))+'</button>';
-  const btn=document.getElementById('cmpWebBtn');
-  btn.addEventListener('click',async()=>{
-    btn.disabled=true;
-    box.innerHTML='<p class="web-empty">'+esc(t('webLoading'))+'</p>';
+  box.innerHTML='<p class="web-empty">'+esc(t('webLoading'))+'</p>';
+  (async()=>{
     try{
       const [ra,rb,rm]=await Promise.all([searchWeb(qA),searchWeb(qB),searchWeb(matchQ)]);
-      box.innerHTML='<div class="web-grid">'+webGroup(t('webGroupA',{n:dispName(a)}),ra)+webGroup(t('webGroupB',{n:dispName(b)}),rb)+'</div>'+webGroup(t('webGroupMatch'),rm);
+      box.innerHTML=webGroups(a,b,ra,rb,rm);
     }catch(e){
       const msg=e&&e.code==='unconfigured'?t('webUnconfigured'):t('webFail');
       box.innerHTML='<p class="web-empty">'+esc(msg)+'</p>';
-      btn.disabled=false;
     }
-  });
+  })();
 }
 
 function renderCompare(){
@@ -562,8 +561,8 @@ function renderCompare(){
   const settingLine=t('settingCompare',{a:dispName(a),aAb:esc(abilityBrief(a)),b:dispName(b),bAb:esc(abilityBrief(b)),assump:t('assumption')});
 
   const gq=lang==='en'
-    ? encodeURIComponent(`${enName(a)} vs ${enName(b)} powerscaling feats who wins`)
-    : encodeURIComponent(`${dispName(a)} 和 ${dispName(b)} 谁更强 战力对比 设定 战绩 谁赢`);
+    ? encodeURIComponent(`Compare the powers of character ${enName(a)} and character ${enName(b)}; if they fight to the death, who wins? If ${enName(a)} wins, how big is the edge and how do they win? If ${enName(b)} wins, how?`)
+    : encodeURIComponent(`对比角色${dispName(a)}和角色${dispName(b)}的战力，如果死斗，胜负如何？如果${dispName(a)}获胜，赢面如何，如何获胜？如果${dispName(b)}获胜，又如何？`);
   cmpResult.innerHTML=`
     <div class="cmp-grid ${cls}">
       ${cmpCard(a,'a')}

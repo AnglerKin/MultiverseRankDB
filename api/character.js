@@ -241,8 +241,16 @@ async function wikiAvatar(q){
   }catch{}
   return "";
 }
+async function avatarOk(url){
+  if(!/^https?:\/\/.+/.test(url)) return false;
+  try{
+    const g=await fetch(url,{headers:{"User-Agent":UA},signal:AbortSignal.timeout(6000)});
+    const ct=g.headers.get("content-type")||"";
+    return g.ok && /^image\//.test(ct);
+  }catch{return false;}
+}
 async function resolveAvatar(profile){
-  if(profile.av) return profile.av;
+  if(profile.av && await avatarOk(profile.av)) return profile.av;
   if(profile.kind!=="real") return "";
   return (await anilistAvatar(profile.name))||(await wikiAvatar(profile.name))||"";
 }

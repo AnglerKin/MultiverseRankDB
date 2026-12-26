@@ -33,6 +33,23 @@ function decodeBingRedirect(href) {
   }
 }
 
+async function searchTavily(q, num) {
+  const key = process.env.TAVILY_API_KEY;
+  const g = await fetch('https://api.tavily.com/search', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key },
+    body: JSON.stringify({ query: q, topic: 'general', search_depth: 'basic', max_results: num }),
+    signal: AbortSignal.timeout(8000)
+  });
+  const j = await g.json();
+  if (!g.ok) throw { status: 502, detail: (j && (j.error || j.message)) || g.status };
+  return ((j.results) || []).slice(0, num).map(it => ({
+    title: unescapeHtml(it.title || ''),
+    url: it.url || '',
+    snippet: unescapeHtml(String(it.content || '').slice(0, 300))
+  }));
+}
+
 async function searchSerper(q, num) {
   const key = process.env.SERPER_API_KEY;
   const g = await fetch('https://google.serper.dev/search', {
@@ -95,10 +112,11 @@ async function searchBing(q, num) {
   return out;
 }
 
-// Chain: Serper (Google results) first when key present; Brave if key present;
-// keyless Bing only when opts.allowBing is true (callers that reject junk results stay silent).
+// Chain: Tavily (LLM-grounding search) first when key present; Serper (Google SERP) next;
+// Brave if key present; keyless Bing only when opts.allowBing is true (callers that reject junk stay silent).
 export async function runWebSearch(q, num = 5, opts = {}) {
   try {
+    if (process.env.TAVILY_API_KEY) return await searchTavily(q, num);
     if (process.env.SERPER_API_KEY) return await searchSerper(q, num);
     if (process.env.BRAVE_API_KEY) return await searchBrave(q, num);
     if (opts.allowBing) return await searchBing(q, num);

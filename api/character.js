@@ -3,6 +3,7 @@
 // produces a strict-JSON profile matching this site's schema and anchors.
 // Provider chain: Groq model rotation -> Gemini -> local neutral baseline fallback.
 // Keys live server-side only; never exposed to the browser.
+import { runWebSearch } from './lib/websearch.js';
 // Frontend calls POST /api/character with { name, lang, sources? } and expects
 // { profile, sources:[{title,url,snippet}], quota?, fallback? }.
 
@@ -98,11 +99,7 @@ async function searchSerper(q, num) {
   }));
 }
 async function runSearch(q) {
-  try {
-    if (process.env.SERPER_API_KEY) return await searchSerper(q, 5);
-    if (process.env.BRAVE_API_KEY) return await searchBrave(q, 5);
-    return await searchBing(q, 5);
-  } catch { return []; }
+  try { return await runWebSearch(q, 5, { allowBing: true }); } catch { return []; }
 }
 
 const ANCHORS = `

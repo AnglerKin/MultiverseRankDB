@@ -13,6 +13,9 @@ const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
 
 const TIERS = ['T0','T1','T2','T2.5','T3','T4','T5','T6','T7'];
 
+// 各梯队典型倍率锚点（普通人=1）；total 与梯队偏差过大时以锚点为准
+const TIER_TOTAL = { T1: 1e12, T2: 1e10, 'T2.5': 1e7, T3: 1e5, T4: 1e3, T5: 400, T6: 30, T7: 3 };
+
 function clean(s) { return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); }
 function unescapeHtml(s) {
   return String(s || '')
@@ -91,11 +94,13 @@ function buildPrompt(name, lang, sources) {
   const sys = en
     ? `You are a cross-franchise power-scaling profile generator. Given a search term and whatever web snippets were found, produce ONE strict JSON object matching this site's schema. Use only the supplied snippets as canon evidence; do not invent feats outside them. If the evidence is thin, stay conservative and mark confidence low. ${ANCHORS}
 Classify: "kind" = "real" if the term corresponds to an identifiable existing character (anime, comic, film, game, mythology, real person); otherwise "abstract" (object, concept, abstract idea, or no reliable info found). For "abstract", design a fitting character concept that embodies the term and assign creative stats.
+The total multiplier MUST match the chosen tier anchor above; T0 always uncapped=true with total=null. Do not leave a T4/T5 character at total 3.
 Output ONLY the JSON object, no markdown fence, no commentary. Fields:
 kind: "real"|"abstract"; system: franchise/affiliation; version: form/positioning; ability: one-line positioning & core toolkit; bio: 2–4 sentence background; story: background summary; powers: array of 2–4 core means; comics: array of source works; films: array of adaptations; wiki: a wiki search URL or ""; peer: comparable reference; note: context & uncertainty; tier: one of T0,T1,T2,T2.5,T3,T4,T5,T6,T7; score:{pow,spe,dur,enr,int,real} each 0–100, total: civilian-equivalent multiplier number or null, uncapped: bool; confidence: "high"|"low".
 Field values in English when lang is en, Chinese otherwise.`
     : `你是跨体系战力档案生成器。根据检索词与检索到的资料，输出严格符合本站结构的单个 JSON 对象。仅以所给资料作为正史依据，不要编造资料外的战绩；依据不足时档位取保守值并把 confidence 标为 low。${ANCHORS}
 分类：若检索词对应可识别的已有角色（动漫/漫画/影视/游戏/神话/真实人物），kind 填 "real"；否则（物品、概念、抽象意象，或未找到可靠资料）kind 填 "abstract"，此时围绕该词设计一个贴合的角色概念并给出创意档位。
+倍率 total 必须与所选梯队锚点一致；T0 恒为 uncapped=true、total=null。不要出现 T4/T5 角色 total 仍为 3 的情况。
 只输出 JSON 对象，不要代码块、不要解释文字。字段：
 kind: "real"|"abstract"；system: 体系/归属；version: 形态/定位；ability: 一句话定位与核心手段；bio: 2–4 句背景；story: 故事背景；powers: 2–4 条核心手段数组；comics: 出处作品数组；films: 改编作品数组；wiki: 可检索 wiki 链接或空串；peer: 对位参考；note: 口径与不确定性；tier: T0/T1/T2/T2.5/T3/T4/T5/T6/T7 之一；score:{pow,spe,dur,enr,int,real} 各 0–100，total: 普通人倍率数值或 null，uncapped: 布尔；confidence: "high"|"low"。
 字段内容按语言：lang 为 en 用英文，否则用中文。`;
@@ -119,10 +124,16 @@ function clampAxis(v) {
 
 function normalize(raw, name) {
   const s = raw.score || {};
-  const uncapped = !!raw.uncapped;
-  const totalRaw = Number(s.total);
-  const total = uncapped ? null : (isFinite(totalRaw) ? Math.max(1, Math.round(totalRaw)) : 3);
+  let uncapped = !!raw.uncapped;
   const tier = TIERS.includes(raw.tier) ? raw.tier : 'T7';
+  if (tier === 'T0') uncapped = true;
+  const anchor = TIER_TOTAL[tier] || 3;
+  const totalRaw = Number(s.total);
+  let total;
+  if (uncapped) { total = null; }
+  else if (!isFinite(totalRaw) || totalRaw <= 0) { total = anchor; }
+  else if (totalRaw < anchor / 10 || totalRaw > anchor * 10) { total = anchor; }
+  else { total = Math.max(1, Math.round(totalRaw)); }
   const strArr = a => (Array.isArray(a) ? a.map(clean).filter(Boolean) : []);
   return {
     tier, rank: '', name,

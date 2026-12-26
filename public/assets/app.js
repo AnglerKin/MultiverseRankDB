@@ -7,7 +7,7 @@ const count = document.getElementById('count');
 const modal = document.getElementById('modal');
 const modalBody = document.getElementById('modalBody');
 const toast = document.getElementById('toast');
-const VERSION = 'v1.3.0';
+const VERSION = 'v1.3.1';
 const homeBtn = document.getElementById('homeBtn');
 const backTop = document.getElementById('backTop');
 
@@ -42,16 +42,6 @@ const I18N = {
     external: '核对真实战绩 / 设定依据（外部检索）：',
     google: '🔍 Google 检索对比',
     baidu: '🔍 百度检索对比',
-    webResults: '联网检索结果',
-    webLoad: '🔎 拉取联网检索结果',
-    webLoading: '检索中…',
-    webEmpty: '未检索到条目',
-    webUnconfigured: '检索接口尚未配置密钥，可点下方外链检索。',
-    webFail: '检索暂不可达，可点下方外链检索。',
-    webNote: '结果来自 Bing 网页检索（服务端代理），仅作背景核对；排名与胜负以本站设定为准。',
-    webGroupA: '「{n}」资料',
-    webGroupB: '「{n}」资料',
-    webGroupMatch: '双方对决',
     aiHead: 'AI 深度研判',
     aiLoading: 'AI 研判生成中…',
     aiUnconfigured: 'AI 研判未配置密钥；可点下方外链把双方完整设定带入 AI 对话。',
@@ -133,16 +123,6 @@ const I18N = {
     external: 'Verify feats / canon (external):',
     google: '🔍 Google search',
     baidu: '🔍 Baidu search',
-    webResults: 'Web search results',
-    webLoad: '🔎 Load web results',
-    webLoading: 'Searching…',
-    webEmpty: 'No entries found',
-    webUnconfigured: 'Search API key is not configured; use the external search below.',
-    webFail: 'Search unreachable; use the external search below.',
-    webNote: 'Results via Bing web search (server proxy); background reference only — rankings follow this site’s settings.',
-    webGroupA: 'About {n}',
-    webGroupB: 'About {n}',
-    webGroupMatch: 'Matchup',
     aiHead: 'AI Deep Read',
     aiLoading: 'Generating AI analysis…',
     aiUnconfigured: 'AI read key is not configured; use the external buttons below to bring both profiles into an AI chat.',
@@ -471,49 +451,6 @@ function scenarioOf(r){
   return s.length?s.join(sep):(lang==='en'?'favorable terrain and timing':'有利场地与时机');
 }
 
-const webCache = {};
-function webQuery(r){
-  const fr=(r.system||'').replace(/[（(].*?[)）]/g,'').trim();
-  return (enName(r)+' '+fr).trim();
-}
-async function searchWeb(q){
-  if(webCache[q]) return webCache[q];
-  const r=await fetch('/api/search?q='+encodeURIComponent(q),{headers:{'Accept':'application/json'}});
-  const j=await r.json().catch(()=>({error:'bad_json'}));
-  if(r.status===503 || j.error==='missing_credentials'){ throw {code:'unconfigured'}; }
-  if(!r.ok){ throw {code:'fail'}; }
-  const out=j.results||[];
-  webCache[q]=out;
-  return out;
-}
-function webGroup(title,items){
-  const body=(!items||!items.length)
-    ? '<p class="web-empty">'+esc(t('webEmpty'))+'</p>'
-    : '<ul class="web-list">'+items.map(x=>'<li><a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.title)+'</a><p>'+esc(x.snippet)+'</p></li>').join('')+'</ul>';
-  return '<div class="web-group"><div class="web-group-title">'+esc(title)+'</div>'+body+'</div>';
-}
-function webGroups(a,b,ra,rb,rm){
-  return '<div class="web-grid">'+webGroup(t('webGroupA',{n:dispName(a)}),ra)+webGroup(t('webGroupB',{n:dispName(b)}),rb)+'</div>'+webGroup(t('webGroupMatch'),rm);
-}
-function hydrateWeb(a,b,matchQ){
-  const box=document.getElementById('cmpWeb');
-  if(!box) return;
-  const qA=webQuery(a), qB=webQuery(b);
-  if(webCache[qA]&&webCache[qB]&&webCache[matchQ]){
-    box.innerHTML=webGroups(a,b,webCache[qA],webCache[qB],webCache[matchQ]);
-    return;
-  }
-  box.innerHTML='<p class="web-empty">'+esc(t('webLoading'))+'</p>';
-  (async()=>{
-    try{
-      const [ra,rb,rm]=await Promise.all([searchWeb(qA),searchWeb(qB),searchWeb(matchQ)]);
-      box.innerHTML=webGroups(a,b,ra,rb,rm);
-    }catch(e){
-      const msg=e&&e.code==='unconfigured'?t('webUnconfigured'):t('webFail');
-      box.innerHTML='<p class="web-empty">'+esc(msg)+'</p>';
-    }
-  })();
-}
 
 function profileOf(r){
   return {
@@ -524,9 +461,37 @@ function profileOf(r){
     wiki:r.wiki||''
   };
 }
+function aiInline(s){
+  return s.replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>');
+}
 function renderAiText(text){
-  const safe=esc(String(text||'').trim());
-  return safe.split(/\n\s*\n/).map(p=>'<p>'+p.replace(/\n/g,'<br>')+'</p>').join('');
+  const lines=String(text||'').trim().split(/\r?\n/);
+  const html=[]; let list=null;
+  const closeList=()=>{ if(list){ html.push('</'+list+'>'); list=null; } };
+  for(const raw of lines){
+    let line=raw.trim().replace(/^#+\s*/,'');
+    if(!line){ closeList(); continue; }
+    if(/^[-*•·=—]{3,}$/.test(line)){ closeList(); continue; }
+    let m=line.match(/^[-*•·]\s+(.*)/);
+    if(m){
+      if(list!=='ul'){ closeList(); html.push('<ul class="ai-list">'); list='ul'; }
+      html.push('<li>'+aiInline(esc(m[1]))+'</li>'); continue;
+    }
+    m=line.match(/^\d+[.、)]\s+(.*)/);
+    if(m){
+      if(list!=='ol'){ closeList(); html.push('<ol class="ai-list">'); list='ol'; }
+      html.push('<li>'+aiInline(esc(m[1]))+'</li>'); continue;
+    }
+    closeList();
+    const h=line.match(/^\*\*([^*]+)\*\*[:：]?\s*(.*)$/);
+    if(h && line.length<=42){
+      html.push('<h4 class="ai-head">'+esc(h[1])+(h[2]?'<span>'+aiInline(esc(h[2]))+'</span>':'')+'</h4>');
+      continue;
+    }
+    html.push('<p>'+aiInline(esc(line))+'</p>');
+  }
+  closeList();
+  return html.join('');
 }
 async function hydrateAI(a,b,local){
   const box=document.getElementById('cmpAI'); if(!box) return;
@@ -639,19 +604,12 @@ function renderCompare(){
       <p class="web-note">${t('aiNote')}</p>
     </div>
 
-    <div class="cmp-section">
-      <h3>${t('webResults')}</h3>
-      <div class="cmp-web" id="cmpWeb"></div>
-      <p class="web-note">${t('webNote')}</p>
-    </div>
-
     <div class="cmp-search">
       <span class="cmp-search-label">${t('external')}</span>
       <a class="btn" href="https://www.google.com/search?q=${gq}" target="_blank" rel="noopener">${t('google')}</a>
       <a class="btn" href="https://www.baidu.com/s?wd=${gq}" target="_blank" rel="noopener">${t('baidu')}</a>
     </div>
     <p class="cmp-note">${t('cmpNote')}`;
-  hydrateWeb(a,b,decodeURIComponent(gq));
   hydrateAI(a,b,{winner:dispName(winner),loser:dispName(loser),pa:prob.pa,pb:prob.pb,cls});
 }
 

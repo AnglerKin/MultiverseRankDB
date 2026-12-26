@@ -245,3 +245,10 @@ h1{font-size:26px}
 
 .title-wrap{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .ver-badge{font-size:13px;font-weight:600;color:var(--accent);background:rgba(91,157,255,.14);border:1px solid rgba(91,157,255,.3);border-radius:8px;padding:2px 9px;white-space:nowrap}
+
+.quota-chip{display:inline-flex;align-items:center;margin-left:8px;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:600;border:1px solid var(--line);background:var(--panel);color:var(--muted);vertical-align:middle}
+.quota-chip.ok{color:var(--good);border-color:var(--good)}
+.quota-chip.low{color:#e0a037;border-color:#e0a037}
+.quota-chip.empty{color:var(--bad);border-color:var(--bad)}
+.quota-chip.unknown{color:var(--muted)}
+.quota-chip.loading{opacity:.6}

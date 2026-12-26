@@ -1,12 +1,13 @@
 // Vercel serverless: identify a searched term and generate a power-scaling profile.
-// Flow: optional keyless web search (Brave if key set, otherwise Bing scrape) -> Groq
+// Flow: optional keyless web search (Brave if key set, otherwise Bing scrape) -> LLM
 // produces a strict-JSON profile matching this site's schema and anchors.
+// Provider chain: Groq model rotation -> Gemini -> local neutral baseline fallback.
 // Keys live server-side only; never exposed to the browser.
 // Frontend calls POST /api/character with { name, lang, sources? } and expects
-// { profile, sources:[{title,url,snippet}] }.
+// { profile, sources:[{title,url,snippet}], quota?, fallback? }.
 
 const GROQ_URL = 'https://api.groq.com/openai/v1/chat/completions';
-const GROQ_MODEL = process.env.GROQ_MODEL || 'openai/gpt-oss-120b';
+const GROQ_MODELS = groqModels();
 const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash';
 const TIMEOUT_MS = 14000;
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36';
@@ -15,6 +16,22 @@ const TIERS = ['T0','T1','T2','T2.5','T3','T4','T5','T6','T7'];
 
 // 各梯队典型倍率锚点（普通人=1）；total 与梯队偏差过大时以锚点为准
 const TIER_TOTAL = { T1: 1e12, T2: 1e10, 'T2.5': 1e7, T3: 1e5, T4: 1e3, T5: 400, T6: 30, T7: 3 };
+
+function readQuota(headers, model) {
+  if (!headers) return null;
+  const num = h => { const v = headers.get(h); const n = Number(v); return isFinite(n) ? n : null; };
+  const limit = num('x-ratelimit-limit-requests');
+  const remaining = num('x-ratelimit-remaining-requests');
+  if (limit == null && remaining == null) return null;
+  return { model, limit, remaining, reset: headers.get('x-ratelimit-reset-requests') || '' };
+}
+
+function groqModels() {
+  const primary = (process.env.GROQ_MODEL || 'openai/gpt-oss-120b').split(',').map(s => s.trim()).filter(Boolean);
+  const fallback = ['openai/gpt-oss-20b', 'qwen/qwen3.8-27b'];
+  for (const m of fallback) if (!primary.includes(m)) primary.push(m);
+  return primary;
+}
 
 function clean(s) { return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); }
 function unescapeHtml(s) {
@@ -163,18 +180,18 @@ function normalize(raw, name) {
 
 let lang = 'zh';
 
-async function callGroq(prompt, key) {
+async function callGroq(prompt, key, model) {
+  const useReasoning = model.startsWith('openai/gpt-oss');
   const g = await fetch(GROQ_URL, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key },
     body: JSON.stringify({
-      model: GROQ_MODEL,
+      model,
       messages: [{ role: 'system', content: prompt.sys }, { role: 'user', content: prompt.user }],
       temperature: 0.7,
       max_tokens: 1600,
       response_format: { type: 'json_object' },
-      reasoning_effort: 'low',
-      reasoning_format: 'hidden'
+      ...(useReasoning ? { reasoning_effort: 'low', reasoning_format: 'hidden' } : {})
     }),
     signal: AbortSignal.timeout(TIMEOUT_MS)
   });
@@ -182,7 +199,16 @@ async function callGroq(prompt, key) {
   if (!g.ok) throw { status: 502, detail: (j.error && (j.error.message || j.error.type)) || g.status };
   const text = (((j.choices && j.choices[0]) || {}).message || {}).content || '';
   if (!text) throw { status: 502, detail: 'empty_completion' };
-  return extractJson(text);
+  return { json: extractJson(text), quota: readQuota(g.headers, model) };
+}
+
+async function groqChain(prompt, key) {
+  const errs = [];
+  for (const model of GROQ_MODELS) {
+    try { return await callGroq(prompt, key, model); }
+    catch (e) { errs.push(model + '：' + ((e && e.detail) || e.status || e)); }
+  }
+  throw { status: 502, detail: 'all groq models failed: ' + errs.join(' | ') };
 }
 
 async function callGemini(prompt, key) {
@@ -203,7 +229,24 @@ async function callGemini(prompt, key) {
   const parts = (cand.content && cand.content.parts) || [];
   const text = parts.map(p => p.text || '').join('').trim();
   if (!text) throw { status: 502, detail: 'empty_completion' };
-  return extractJson(text);
+  return { json: extractJson(text), quota: null };
+}
+
+function neutralProfile(name) {
+  const en = lang === 'en';
+  return normalize({
+    system: en ? 'Unclassified' : '未归类',
+    version: en ? 'Placeholder' : '待定',
+    ability: en ? 'Neutral placeholder; the AI profile generator is currently unavailable.' : '中立基准占位；AI 档案生成暂时不可用。',
+    bio: en ? 'The AI profile generator is temporarily unavailable, so this entry is carried in as a neutral baseline. Regenerate later for an evidence-based profile.' : 'AI 档案生成暂时不可用，先以中立基准带入对比；稍后可重新生成基于资料的档案。',
+    story: en ? 'No reliable evidence was gathered; the stats below are a neutral baseline.' : '未获取到可靠资料，档位为中立基准。',
+    powers: [], moves: [], comics: [], films: [],
+    wiki: '', peer: '',
+    note: en ? 'Upstream models unavailable; locally generated neutral baseline, confidence low.' : '上游模型暂不可用，由本地中立基准生成，置信度低。',
+    kind: 'abstract', confidence: 'low',
+    tier: 'T6',
+    score: { pow: 20, spe: 20, dur: 20, enr: 20, int: 20, real: 20, total: 30, uncapped: false }
+  }, name);
 }
 
 export default async function handler(req, res) {
@@ -225,13 +268,19 @@ export default async function handler(req, res) {
 
   try {
     const prompt = buildPrompt(name, lang, sources);
-    const raw = groqKey ? await callGroq(prompt, groqKey) : await callGemini(prompt, gemKey);
-    const profile = normalize(raw, name);
+    const out = groqKey ? await groqChain(prompt, groqKey) : await callGemini(prompt, gemKey);
+    const profile = normalize(out.json, name);
     res.statusCode = 200;
-    return res.end(JSON.stringify({ profile, sources: sources.slice(0, 5) }));
+    return res.end(JSON.stringify({ profile, sources: sources.slice(0, 5), quota: out.quota }));
   } catch (e) {
-    const status = (e && e.status) || 502;
-    res.statusCode = status;
-    return res.end(JSON.stringify({ error: 'upstream', detail: String((e && e.detail) || (e && e.message) || e) }));
+    // 上游全部不可用：仍返回中立基准档案，前端可直接带入对比（可稍后重新生成）
+    const profile = neutralProfile(name);
+    res.statusCode = 200;
+    return res.end(JSON.stringify({
+      profile,
+      sources: sources.slice(0, 5),
+      fallback: true,
+      error: String((e && e.detail) || (e && e.message) || e)
+    }));
   }
 }

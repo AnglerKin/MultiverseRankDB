@@ -7,7 +7,7 @@ const count = document.getElementById('count');
 const modal = document.getElementById('modal');
 const modalBody = document.getElementById('modalBody');
 const toast = document.getElementById('toast');
-const VERSION = 'v1.6.1';
+const VERSION = 'v1.6.2';
 const homeBtn = document.getElementById('homeBtn');
 const backTop = document.getElementById('backTop');
 
@@ -46,6 +46,9 @@ const I18N = {
     aiLoading: 'AI 研判生成中…',
     aiUnconfigured: 'AI 研判未配置密钥；可点下方外链把双方完整设定带入 AI 对话。',
     aiFail: 'AI 研判暂不可达，可点下方外链检索。',
+    quotaLabel: 'Groq 额度',
+    quotaLeft: '剩余 {n}/{m}',
+    quotaUnknown: '额度未知',
     aiNote: 'AI 依据本站角色档案与设定锚点生成，仅供参考；不代表剧情必然结果。',
     home: '🏠 主页',
     backTop: '⬆ 置顶',
@@ -180,6 +183,9 @@ const I18N = {
     aiLoading: 'Generating AI analysis…',
     aiUnconfigured: 'AI read key is not configured; use the external buttons below to bring both profiles into an AI chat.',
     aiFail: 'AI read unavailable; use the external search below.',
+    quotaLabel: 'Groq quota',
+    quotaLeft: '{n}/{m} left',
+    quotaUnknown: 'quota unknown',
     aiNote: 'Generated from this site’s profiles and setting anchors; reference only, not a canon outcome.',
     home: '🏠 Home',
     backTop: '⬆ Top',
@@ -1078,6 +1084,24 @@ function renderAiText(text){
   closeList();
   return html.join('');
 }
+function renderQuotaChip(chip, q){
+  if(!chip) return;
+  if(!q || q.remaining == null){ chip.textContent=t('quotaUnknown'); chip.className='quota-chip unknown'; chip.title=''; return; }
+  const total=q.limit==null?'–':q.limit;
+  chip.textContent=t('quotaLeft',{n:q.remaining,m:total});
+  chip.className='quota-chip '+(q.remaining<=0?'empty':(q.remaining<=15?'low':'ok'));
+  chip.title=(q.model||'')+(q.reset?(' · reset '+q.reset):'');
+}
+async function refreshQuota(){
+  const chip=document.getElementById('cmpQuota'); if(!chip) return;
+  chip.classList.add('loading');
+  try{
+    const g=await fetch('/api/quota');
+    const j=await g.json().catch(()=>({}));
+    if(!g.ok||j.error){ renderQuotaChip(chip,null); return; }
+    renderQuotaChip(chip,j);
+  }catch(e){ renderQuotaChip(chip,null); }
+}
 async function hydrateAI(recsA, recsB, local){
   const box=document.getElementById('cmpAI'); if(!box) return;
   box.innerHTML='<p class="web-empty">'+esc(t('aiLoading'))+'</p>';
@@ -1091,6 +1115,7 @@ async function hydrateAI(recsA, recsB, local){
     if(g.status===503||j.error==='unconfigured'){ box.innerHTML='<p class="web-empty">'+esc(t('aiUnconfigured'))+'</p>'; return; }
     if(!g.ok){ box.innerHTML='<p class="web-empty">'+esc(t('aiFail'))+'</p>'; return; }
     box.innerHTML=renderAiText(j.analysis||'');
+    if(j.quota){const qchip=document.getElementById('cmpQuota'); if(qchip) renderQuotaChip(qchip,j.quota);}
   }catch(e){ box.innerHTML='<p class="web-empty">'+esc(t('aiFail'))+'</p>'; }
 }
 
@@ -1247,7 +1272,7 @@ function renderCompare(){
     </div>
 
     <div class="cmp-section">
-      <h3>${t('aiHead')}</h3>
+      <h3>${t('aiHead')} <span id="cmpQuota" class="quota-chip"></span></h3>
       <div id="cmpAI" class="cmp-ai"></div>
       <p class="web-note">${t('aiNote')}</p>
     </div>
@@ -1262,6 +1287,7 @@ function renderCompare(){
     bonds:{a:bondA.groups,b:bondB.groups},
     counters:{aToB:cnt.aToB,bToA:cnt.bToA},
     comp:{a:compA.total,b:compB.total}});
+  refreshQuota();
 }
 
 function ensureOption(sel,name){

@@ -1,15 +1,29 @@
 // Vercel serverless: death-battle analysis for 1v1 or team (Nv1 / 1vN / NvN) matches.
-// Providers (server-side keys only, never exposed to the browser):
-//   - Groq (OpenAI-compatible chat completions), used when GROQ_API_KEY is set
-//   - Gemini Developer API, used as fallback when only GEMINI_API_KEY is set
-// Frontend POST /api/compare expects { analysis: string }.
+// Provider chain: Groq model rotation -> Gemini. Server-side keys only, never exposed.
+// Frontend POST /api/compare expects { analysis, quota? }.
 // Payload: { lang, teams:{ a:[profile...], b:[profile...] }, local, mode }
 // Backward compatible with legacy single-profile { a, b } object payload.
 
 const GROQ_URL = 'https://api.groq.com/openai/v1/chat/completions';
-const GROQ_MODEL = process.env.GROQ_MODEL || 'openai/gpt-oss-120b';
+const GROQ_MODELS = groqModels();
 const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash';
 const TIMEOUT_MS = 12000;
+
+function readQuota(headers, model) {
+  if (!headers) return null;
+  const num = h => { const v = headers.get(h); const n = Number(v); return isFinite(n) ? n : null; };
+  const limit = num('x-ratelimit-limit-requests');
+  const remaining = num('x-ratelimit-remaining-requests');
+  if (limit == null && remaining == null) return null;
+  return { model, limit, remaining, reset: headers.get('x-ratelimit-reset-requests') || '' };
+}
+
+function groqModels() {
+  const primary = (process.env.GROQ_MODEL || 'openai/gpt-oss-120b').split(',').map(s => s.trim()).filter(Boolean);
+  const fallback = ['openai/gpt-oss-20b', 'qwen/qwen3.8-27b'];
+  for (const m of fallback) if (!primary.includes(m)) primary.push(m);
+  return primary;
+}
 
 function clean(s) { return String(s || '').replace(/\s+/g, ' ').trim(); }
 
@@ -105,20 +119,20 @@ Cover: 1) roster composition and how members complement or overlap; 2) likely sy
   return { sys, user };
 }
 
-async function callGroq(prompt, key) {
+async function callGroq(prompt, key, model) {
+  const useReasoning = model.startsWith('openai/gpt-oss');
   const g = await fetch(GROQ_URL, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key },
     body: JSON.stringify({
-      model: GROQ_MODEL,
+      model,
       messages: [
         { role: 'system', content: prompt.sys },
         { role: 'user', content: prompt.user }
       ],
       temperature: 0.7,
       max_tokens: 1600,
-      reasoning_effort: 'low',
-      reasoning_format: 'hidden'
+      ...(useReasoning ? { reasoning_effort: 'low', reasoning_format: 'hidden' } : {})
     }),
     signal: AbortSignal.timeout(TIMEOUT_MS)
   });
@@ -131,20 +145,30 @@ async function callGroq(prompt, key) {
   const out = String(text).trim();
   if (!out) throw { status: 502, detail: 'empty_completion' };
   // gpt-oss json_object may wrap prose in a JSON object; unwrap if so.
+  let analysis = out;
   if (/^\s*\{/.test(out)) {
     try {
       const obj = JSON.parse(out);
-      return obj.analysis || obj.text || JSON.stringify(obj);
-    } catch { return out; }
+      analysis = obj.analysis || obj.text || JSON.stringify(obj);
+    } catch { analysis = out; }
   }
-  return out;
+  return { text: analysis, quota: readQuota(g.headers, model) };
+}
+
+async function groqChain(prompt, key) {
+  const errs = [];
+  for (const model of GROQ_MODELS) {
+    try { return await callGroq(prompt, key, model); }
+    catch (e) { errs.push(model + '：' + ((e && e.detail) || e.status || e)); }
+  }
+  throw { status: 502, detail: 'all groq models failed: ' + errs.join(' | ') };
 }
 
 async function callGemini(prompt, key) {
   const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + GEMINI_MODEL + ':generateContent';
   const g = await fetch(url, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'x-goog-api-key': key },
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'x-goog-api-key': key },
     body: JSON.stringify({
       system_instruction: { parts: [{ text: prompt.sys }] },
       contents: [{ role: 'user', parts: [{ text: prompt.user }] }],
@@ -161,7 +185,7 @@ async function callGemini(prompt, key) {
   const parts = (cand.content && cand.content.parts) || [];
   const text = parts.map(p => p.text || '').join('').trim();
   if (!text) throw { status: 502, detail: 'empty_completion' };
-  return text;
+  return { text, quota: null };
 }
 
 export default async function handler(req, res) {
@@ -198,9 +222,9 @@ export default async function handler(req, res) {
 
   try {
     const prompt = buildPrompt(a, b, data.local, lang, team);
-    const analysis = groqKey ? await callGroq(prompt, groqKey) : await callGemini(prompt, gemKey);
+    const out = groqKey ? await groqChain(prompt, groqKey) : await callGemini(prompt, gemKey);
     res.statusCode = 200;
-    return res.end(JSON.stringify({ analysis }));
+    return res.end(JSON.stringify({ analysis: out.text, quota: out.quota }));
   } catch (e) {
     const status = (e && e.status) || 502;
     res.statusCode = status;

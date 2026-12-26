@@ -7,7 +7,7 @@ const count = document.getElementById('count');
 const modal = document.getElementById('modal');
 const modalBody = document.getElementById('modalBody');
 const toast = document.getElementById('toast');
-const VERSION = 'v1.3.2';
+const VERSION = 'v1.3.3';
 const homeBtn = document.getElementById('homeBtn');
 const backTop = document.getElementById('backTop');
 
@@ -281,7 +281,13 @@ function rebuildIndex(){
   ordered = RANK_DATA.slice().sort((a,b)=>{
     const ta=TIER_ORDER.indexOf(a.tier), tb=TIER_ORDER.indexOf(b.tier);
     if(ta!==tb) return ta-tb;
-    return (parseInt(a.rank)||0)-(parseInt(b.rank)||0);
+    const hasA=a.rank && /^\d/.test(String(a.rank)), hasB=b.rank && /^\d/.test(String(b.rank));
+    if(hasA && hasB) return (parseInt(a.rank)||0)-(parseInt(b.rank)||0);
+    if(hasA) return -1;
+    if(hasB) return 1;
+    const taT=a.score.uncapped?Infinity:Number(a.score.total)||0;
+    const tbT=b.score.uncapped?Infinity:Number(b.score.total)||0;
+    return tbT-taT;
   });
   Object.keys(seqMap).forEach(k=>delete seqMap[k]);
   TIER_ORDER.forEach(t=>{

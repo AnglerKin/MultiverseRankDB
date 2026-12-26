@@ -26,7 +26,7 @@ function profileBlock(p, side, lang) {
   const mult = sc.uncapped ? '∞（不可计量）' : (sc.total == null ? '–' : '×' + Number(sc.total).toLocaleString('en-US'));
 
   const lines = [
-    side + '：' + (p.name || '') + (p.en ? '（' + p.en + '）' : ''),
+    side + (en ? ': ' : '：') + (p.name || '') + (p.en ? (en ? ' (' + p.en + ')' : '（' + p.en + '）') : ''),
     '体系/版本：' + (p.system || '') + (p.version ? ' · ' + p.version : '') + '｜梯队：' + (p.tier || '') + '｜倍率：' + mult,
     '六维：' + axis,
     '定位：' + clean(p.ability || ''),
@@ -41,8 +41,8 @@ function profileBlock(p, side, lang) {
 function buildPrompt(a, b, local, lang) {
   const en = lang === 'en';
   const sys = en
-    ? `You are a cross-franchise power-scaling analyst. Write a death-battle analysis strictly from the supplied profiles and this site's anchors (tier, six axes, multiplier, local verdict). Do not invent feats, ranks or official canon outside the profiles; distinguish canon peak, form/version context. If both are unmeasurable origin-tier or tied, state there is no canon matchup and do not force a winner. Respond in English. Structure: 1) one-line verdict; 2) each side's edge and core toolkit; 3) key counters and weaknesses; 4) if A wins, the edge and how; if B wins, how instead; 5) context and luck caveat. Use clear paragraphs, avoid filler boilerplate and template wording.`
-    : `你是跨体系战力研判助手。严格依据给定的双方角色档案与本站锚点（梯队、六维、倍率、本地判定）撰写死斗研判；不得编造档案外的战绩、等级或官方设定；区分正史峰值、形态/版本口径；若双方为不可度量本源层或并列，须说明无正史交手依据、不强行分高低。输出语言：中文。结构：1) 一句话总判；2) 双方优势与核心手段；3) 关键克制与短板；4) 若 A 胜，赢面与取胜路径；若 B 胜，又如何；5) 口径与偶然性提醒。清晰分段，避免模板腔与空泛套话。`;
+    ? `You are a cross-franchise power-scaling analyst. Write a death-battle analysis strictly from the supplied profiles and this site's anchors (tier, six axes, multiplier, local verdict). Do not invent feats, ranks or official canon outside the profiles; distinguish canon peak, form/version context. If both are unmeasurable origin-tier or tied, state there is no canon matchup and do not force a winner. Respond in English. Keep it concise: 2–4 sentences per section, no tables, do not restate every score, under 600 words. Structure: 1) one-line verdict; 2) each side's edge and core toolkit; 3) key counters and weaknesses; 4) if A wins, the edge and how; if B wins, how instead; 5) context and luck caveat. Use clear paragraphs, avoid filler boilerplate and template wording.`
+    : `你是跨体系战力研判助手。严格依据给定的双方角色档案与本站锚点（梯队、六维、倍率、本地判定）撰写死斗研判；不得编造档案外的战绩、等级或官方设定；区分正史峰值、形态/版本口径；若双方为不可度量本源层或并列，须说明无正史交手依据、不强行分高低。输出语言：中文。务必精炼：每节 2–4 句，不使用表格，不复述全部数值，总长度控制在 600 字以内。结构：1) 一句话总判；2) 双方优势与核心手段；3) 关键克制与短板；4) 若 A 胜，赢面与取胜路径；若 B 胜，又如何；5) 口径与偶然性提醒。清晰分段，避免模板腔与空泛套话。`;
 
   const localLine = local
     ? (en
@@ -50,9 +50,13 @@ function buildPrompt(a, b, local, lang) {
       : `本站本地锚点：占优方 ${local.winner || '—'}，估算胜率 ${local.pa}% : ${local.pb}%。请与该锚点保持一致；若档案不足以定论，明确标注为参考推断。`)
     : '';
 
+  const mapping = en
+    ? `Role mapping: A = ${a.name}; B = ${b.name}. Refer to the first listed character as A and the second as B throughout.`
+    : `角色对应：A = ${a.name}；B = ${b.name}，全程用 A 指代前者、B 指代后者。`;
   const user = [
     profileBlock(a, 'A', lang),
     profileBlock(b, 'B', lang),
+    mapping,
     localLine,
     en ? 'Now write the death-battle analysis.' : '请据此撰写死斗研判。'
   ].filter(Boolean).join('\n\n');
@@ -70,7 +74,7 @@ async function callGroq(prompt, key) {
         { role: 'user', content: prompt.user }
       ],
       temperature: 0.7,
-      max_tokens: 1000
+      max_tokens: 1100
     }),
     signal: AbortSignal.timeout(TIMEOUT_MS)
   });
@@ -93,7 +97,7 @@ async function callGemini(prompt, key) {
     body: JSON.stringify({
       system_instruction: { parts: [{ text: prompt.sys }] },
       contents: [{ role: 'user', parts: [{ text: prompt.user }] }],
-      generationConfig: { temperature: 0.7, maxOutputTokens: 1000, responseMimeType: 'text/plain' }
+      generationConfig: { temperature: 0.7, maxOutputTokens: 1100, responseMimeType: 'text/plain' }
     }),
     signal: AbortSignal.timeout(TIMEOUT_MS)
   });

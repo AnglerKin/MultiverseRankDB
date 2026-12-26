@@ -242,3 +242,6 @@ h1{font-size:26px}
 .form-row textarea{resize:vertical}
 .btn-danger{color:var(--bad);border-color:var(--bad)}
 @media(max-width:560px){.form-grid,.form-grid.axes{grid-template-columns:1fr 1fr}}
+
+.title-wrap{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.ver-badge{font-size:13px;font-weight:600;color:var(--accent);background:rgba(91,157,255,.14);border:1px solid rgba(91,157,255,.3);border-radius:8px;padding:2px 9px;white-space:nowrap}

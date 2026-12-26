@@ -215,7 +215,7 @@ async function callGemini(prompt, key) {
   const parts = (cand.content && cand.content.parts) || [];
   const text = parts.map(p => p.text || '').join('').trim();
   if (!text) throw { status: 502, detail: 'empty_completion' };
-  return { text, quota: null };
+  return { text, quota: { model: GEMINI_MODEL, limit: null, remaining: null } };
 }
 
 export default async function handler(req, res) {

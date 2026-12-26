@@ -7,7 +7,7 @@ const count = document.getElementById('count');
 const modal = document.getElementById('modal');
 const modalBody = document.getElementById('modalBody');
 const toast = document.getElementById('toast');
-const VERSION = 'v1.6.5';
+const VERSION = 'v1.6.6';
 const homeBtn = document.getElementById('homeBtn');
 const backTop = document.getElementById('backTop');
 
@@ -48,6 +48,7 @@ const I18N = {
     aiFail: 'AI 研判暂不可达，可点下方外链检索。',
     quotaLabel: 'Groq 额度',
     quotaLeft: '剩余 {n}/{m}',
+    modelTag: '{p} · {m}',
     quotaUnknown: '额度未知',
     aiNote: 'AI 依据本站角色档案与设定锚点生成，仅供参考；不代表剧情必然结果。',
     srcHead: '检索佐证（补充参考）',
@@ -186,6 +187,7 @@ const I18N = {
     aiFail: 'AI read unavailable; use the external search below.',
     quotaLabel: 'Groq quota',
     quotaLeft: '{n}/{m} left',
+    modelTag: '{p} · {m}',
     quotaUnknown: 'quota unknown',
     aiNote: 'Generated from this site’s profiles and setting anchors; reference only, not a canon outcome.',
     srcHead: 'Reference sources (supplementary)',
@@ -393,7 +395,7 @@ function fmtPower(r){const sc=r.score||r;return sc.uncapped?'∞':'×'+Number(sc
 function fmtAxis(v){return v==null?'–':Number(v).toFixed(1);}
 let HIDDEN = loadHidden();
 function isHidden(name){ return HIDDEN.includes(name); }
-function bust(src){return src?src+(src.includes('?')?'&':'?')+'v=20261226t':src;}
+function bust(src){return src?src+(src.includes('?')?'&':'?')+'v=20261226u':src;}
 function avatarHtml(r, cls){
   const src=bust(r.av||'');
   const eager=/cmp-av|modal-av/.test(cls);
@@ -1095,6 +1097,14 @@ function renderQuotaChip(chip, q){
   chip.className='quota-chip '+(q.remaining<=0?'empty':(q.remaining<=15?'low':'ok'));
   chip.title=(q.model||'')+(q.reset?(' · reset '+q.reset):'');
 }
+function renderModel(tag, q){
+  if(!tag) return;
+  if(!q || !q.model){ tag.textContent=""; tag.style.display="none"; return; }
+  const short=String(q.model).split("/").pop();
+  const provider=String(q.model).toLowerCase().startsWith("gemini")?"Gemini":"Groq";
+  tag.textContent=t("modelTag",{p:provider,m:short});
+  tag.style.display="inline-block";
+}
 async function refreshQuota(){
   const chip=document.getElementById('cmpQuota'); if(!chip) return;
   chip.classList.add('loading');
@@ -1135,7 +1145,7 @@ async function hydrateAI(recsA, recsB, local){
     if(!g.ok){ box.innerHTML='<p class="web-empty">'+esc(t('aiFail'))+'</p>'; return; }
     box.innerHTML=renderAiText(j.analysis||'');
     const srcBox=document.getElementById('cmpSources'); if(srcBox) srcBox.innerHTML=renderSources(j.sources||'');
-    if(j.quota){const qchip=document.getElementById('cmpQuota'); if(qchip) renderQuotaChip(qchip,j.quota);}
+    if(j.quota){const qchip=document.getElementById('cmpQuota'); if(qchip) renderQuotaChip(qchip,j.quota); const mchip=document.getElementById('cmpModel'); renderModel(mchip,j.quota);}
   }catch(e){ box.innerHTML='<p class="web-empty">'+esc(t('aiFail'))+'</p>'; }
 }
 
@@ -1292,7 +1302,8 @@ function renderCompare(){
     </div>
 
     <div class="cmp-section">
-      <h3>${t('aiHead')} <span id="cmpQuota" class="quota-chip"></span></h3>
+      <h3>${t('aiHead')} <span id="cmpQuota" class="quota-chip"></span>
+      <span id="cmpModel" class="model-tag"></span></h3>
       <div id="cmpAI" class="cmp-ai"></div>
       <div id="cmpSources" class="cmp-sources"></div>
       <p class="web-note">${t('aiNote')}</p>

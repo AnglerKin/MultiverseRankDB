@@ -2899,46 +2899,6 @@ const RANK_DATA=[
  {
   "tier": "T3",
   "rank": "22",
-  "name": "大筒木辉夜",
-  "system": "日漫(Naruto)",
-  "version": "始祖女神",
-  "ability": "维度级战斗、查克拉本源、空间操控",
-  "peer": "",
-  "note": "",
-  "av": "avatar/T3_6_大筒木辉夜.jpeg",
-  "ty": "",
-  "score": {
-   "pow": 66,
-   "spe": 66,
-   "dur": 66,
-   "enr": 76,
-   "int": 66,
-   "real": 80,
-   "total": 280000,
-   "uncapped": false
-  },
-  "rels": [],
-  "missingRels": [],
-  "story": "始祖女神。维度级战斗、查克拉本源、空间操控",
-  "comics": [
-   "漫画 / 电视动画原作"
-  ],
-  "films": [
-   "《火影忍者》TV 动画"
-  ],
-  "wiki": "https://naruto.fandom.com/wiki/Special:Search?search=%E5%A4%A7%E7%AD%92%E6%9C%A8%E8%BE%89%E5%A4%9C",
-  "bio": "日漫(Naruto)体系，大筒木辉夜（始祖女神）。维度级战斗、查克拉本源、空间操控。",
-  "powers": [
-   "维度级战斗、查克拉本源、空间操控"
-  ],
-  "moves": [
-   "共杀灰骨",
-   "膨胀求道玉"
-  ]
- },
- {
-  "tier": "T3",
-  "rank": "23",
   "name": "百变天元 Amalgamous Prime",
   "system": "变形金刚",
   "version": "十三天元 · 变形形态始祖",
@@ -2976,7 +2936,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T3",
-  "rank": "24",
+  "rank": "23",
   "name": "SI Simon 西蒙",
   "system": "日漫(天元突破)",
   "version": "宇宙级螺旋力",
@@ -3015,7 +2975,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T3",
-  "rank": "25",
+  "rank": "24",
   "name": "Rimuru 终局",
   "system": "日漫(史莱姆)",
   "version": "小说终局",
@@ -3055,7 +3015,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T3",
-  "rank": "26",
+  "rank": "25",
   "name": "微天元 Micronus Prime",
   "system": "变形金刚",
   "version": "十三天元 · 火种守护者",
@@ -3091,7 +3051,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T3",
-  "rank": "27",
+  "rank": "26",
   "name": "GER 黄金体验镇魂曲",
   "system": "日漫(JoJo)",
   "version": "Giorno 镇魂曲态",
@@ -3136,7 +3096,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T3",
-  "rank": "28",
+  "rank": "27",
   "name": "炼金天元 Alchemist Prime",
   "system": "变形金刚",
   "version": "十三天元 · 炼金学者",
@@ -3171,7 +3131,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T3",
-  "rank": "29",
+  "rank": "28",
   "name": "如来佛祖",
   "system": "中国神话(西游/佛教)",
   "version": "峰值",
@@ -3210,7 +3170,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T3",
-  "rank": "30",
+  "rank": "29",
   "name": "太上老君",
   "system": "中国神话(西游/道教)",
   "version": "道祖",
@@ -3247,49 +3207,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T3",
-  "rank": "31",
-  "name": "究极 Kars",
-  "system": "日漫(JoJo)",
-  "version": "究极生物",
-  "ability": "全地球生物 DNA、细胞级身体操控、再生、飞行、反应进化",
-  "peer": "对位黑凤凰尾/Onslaught 边缘",
-  "note": "无因果/时间规则手段",
-  "av": "avatar/T3_9_究极-Kars.jpeg",
-  "ty": "toy/T3_9_究极-Kars-toy.jpeg",
-  "score": {
-   "pow": 66,
-   "spe": 76,
-   "dur": 76,
-   "enr": 66,
-   "int": 66,
-   "real": 80,
-   "total": 140000,
-   "uncapped": false
-  },
-  "rels": [
-   "黑凤凰 Phoenix Force",
-   "Onslaught"
-  ],
-  "missingRels": [],
-  "story": "究极生物。全地球生物 DNA、细胞级身体操控、再生、飞行、反应进化",
-  "comics": [
-   "漫画 / 电视动画原作"
-  ],
-  "films": [
-   "《JoJo 的奇妙冒险》TV 动画"
-  ],
-  "wiki": "https://jojo.fandom.com/wiki/Special:Search?search=Kars",
-  "bio": "日漫(JoJo)体系，究极 Kars（究极生物）。全地球生物 DNA、细胞级身体操控、再生、飞行、反应进化。在本榜中，对位黑凤凰尾/Onslaught 边缘。备注：无因果/时间规则手段。",
-  "powers": [
-   "全地球生物 DNA、细胞级身体操控、再生、飞行、反应进化"
-  ],
-  "moves": [
-   "柱之生物·生物改造"
-  ]
- },
- {
-  "tier": "T3",
-  "rank": "32",
+  "rank": "30",
   "name": "黑曜天元 Onyx Prime",
   "system": "变形金刚",
   "version": "十三天元 · 野兽形态始祖",
@@ -3324,7 +3242,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T3",
-  "rank": "33",
+  "rank": "31",
   "name": "Divine / God Spawn 峰值",
   "system": "Image Comics",
   "version": "Greenworld + Mother 外挂态",
@@ -3365,7 +3283,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T3",
-  "rank": "34",
+  "rank": "32",
   "name": "智慧天元 Quintus Prime",
   "system": "变形金刚",
   "version": "十三天元 · 智慧创造者",
@@ -3401,7 +3319,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T3",
-  "rank": "35",
+  "rank": "33",
   "name": "首领天元 Liege Maximo",
   "system": "变形金刚",
   "version": "十三天元 · 权谋者",
@@ -3436,7 +3354,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T3",
-  "rank": "36",
+  "rank": "34",
   "name": "第十三天元 Thirteenth Prime",
   "system": "变形金刚",
   "version": "十三天元 · 无名第十三员",
@@ -4176,6 +4094,48 @@ const RANK_DATA=[
  {
   "tier": "T4",
   "rank": "19",
+  "name": "惊破天 Galvatron",
+  "system": "变形金刚",
+  "version": "霸天虎 · 威震天强化/重生态",
+  "ability": "威震天被重塑强化后的形态，火力与狂暴程度更高，受 Unicron 影响",
+  "peer": "",
+  "note": "形态倒挂修正：原 510（T5 #4）低于其原身威震天 3000；惊破天为宇宙大帝重塑的强化态，故提至 3400（T4 档3），高于威震天 3000、低于擎天柱 3900",
+  "av": "avatar/T4_3_惊破天-Galvatron.jpeg",
+  "ty": "toy/T4_3_惊破天-Galvatron-toy.jpeg",
+  "score": {
+   "pow": 76,
+   "spe": 62,
+   "dur": 72,
+   "enr": 84,
+   "int": 52,
+   "real": 38,
+   "total": 3400,
+   "uncapped": false
+  },
+  "rels": [],
+  "missingRels": [],
+  "story": "威震天强化/重生态。反物质炮、行星级火力、狂暴近战与不死性（宇宙大帝赋予）；理智受损，战术判断下降。",
+  "comics": [
+   "变形金刚 G1 动画 / IDW 漫画原作"
+  ],
+  "films": [
+   "变形金刚 G1 动画",
+   "变形金刚真人电影 4"
+  ],
+  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=Galvatron",
+  "bio": "变形金刚体系，惊破天 Galvatron（霸天虎 · 威震天强化/重生态）。威震天被重塑强化后的形态，火力与狂暴程度更高，受 Unicron 影响。",
+  "powers": [
+   "威震天被重塑强化后的形态",
+   "火力与狂暴程度更高",
+   "受 Unicron 影响"
+  ],
+  "moves": [
+   "融合炮"
+  ]
+ },
+ {
+  "tier": "T4",
+  "rank": "20",
   "name": "Magus",
   "system": "Marvel",
   "version": "未来黑暗 Adam",
@@ -4212,7 +4172,46 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "20",
+  "rank": "21",
+  "name": "补天士 Rodimus Prime",
+  "system": "变形金刚",
+  "version": "汽车人 · Matrix 继承者",
+  "ability": "热破继承领导模块成为补天士，领袖级成长态，勇气与速度见长",
+  "peer": "",
+  "note": "口径修正：原 290（T5 #2 尾）比擎天柱 3900 低 13 倍，而补天士是持领导模块的正式领袖、与擎天柱同域，故提至 3300（T4 档3）",
+  "av": "avatar/T4_3_补天士-Rodimus-Prime.jpeg",
+  "ty": "toy/T4_3_补天士-Rodimus-Prime-toy.jpeg",
+  "score": {
+   "pow": 70,
+   "spe": 66,
+   "dur": 70,
+   "enr": 78,
+   "int": 66,
+   "real": 42,
+   "total": 3300,
+   "uncapped": false
+  },
+  "rels": [],
+  "missingRels": [],
+  "story": "Matrix 继承者。领导模块能量、领袖级火力与格斗、军团长指挥；模块加持下可短时爆发超凡输出。",
+  "comics": [
+   "变形金刚 G1 动画 / IDW 漫画原作"
+  ],
+  "films": [],
+  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=Rodimus%20Prime",
+  "bio": "变形金刚体系，补天士 Rodimus Prime（汽车人 · Matrix 继承者）。热破继承领导模块成为补天士，领袖级成长态，勇气与速度见长。",
+  "powers": [
+   "热破继承领导模块成为补天士",
+   "领袖级成长态",
+   "勇气与速度见长"
+  ],
+  "moves": [
+   "能量弓"
+  ]
+ },
+ {
+  "tier": "T4",
+  "rank": "22",
   "name": "手套 Adam Warlock",
   "system": "Marvel",
   "version": "短暂戴六宝石",
@@ -4250,7 +4249,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "21",
+  "rank": "23",
   "name": "威震天 Megatron",
   "system": "变形金刚",
   "version": "霸天虎 · 霸天虎领袖",
@@ -4295,7 +4294,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "22",
+  "rank": "24",
   "name": "Darkseid",
   "system": "DC",
   "version": "新神之王",
@@ -4334,7 +4333,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "23",
+  "rank": "25",
   "name": "Eclipso",
   "system": "DC",
   "version": "黑暗复仇灵",
@@ -4419,11 +4418,11 @@ const RANK_DATA=[
    "炎帝",
    "斗帝"
   ],
-  "rank": "24"
+  "rank": "26"
  },
  {
   "tier": "T4",
-  "rank": "25",
+  "rank": "27",
   "name": "王敦",
   "system": "国漫(聚宝仙盆)",
   "version": "九转淬体 / 气运系统",
@@ -4474,7 +4473,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "26",
+  "rank": "28",
   "name": "Neron",
   "system": "DC",
   "version": "地狱领主",
@@ -4511,7 +4510,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "27",
+  "rank": "29",
   "name": "Spectre",
   "system": "DC",
   "version": "上帝之怒",
@@ -4549,7 +4548,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "28",
+  "rank": "30",
   "name": "Beerus 比鲁斯",
   "system": "日漫(龙珠超)",
   "version": "破坏神",
@@ -4589,7 +4588,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "29",
+  "rank": "31",
   "name": "Whis 维斯",
   "system": "日漫(龙珠超)",
   "version": "天使",
@@ -4630,7 +4629,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "30",
+  "rank": "32",
   "name": "Meruem 峰值",
   "system": "日漫(HxH)",
   "version": "蚁王终局",
@@ -4717,11 +4716,11 @@ const RANK_DATA=[
    "修罗神",
    "海神"
   ],
-  "rank": "31"
+  "rank": "33"
  },
  {
   "tier": "T4",
-  "rank": "32",
+  "rank": "34",
   "name": "Mob 峰值",
   "system": "日漫(Mob Psycho)",
   "version": "100% 释放",
@@ -4760,7 +4759,44 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "33",
+  "rank": "35",
+  "name": "Superboy-Prime",
+  "system": "DC",
+  "version": "多元宇宙暴走",
+  "ability": "平行宇宙超人暴走态",
+  "peer": "",
+  "note": "口径修正：原 22（T6 #48）低于凡人蝙蝠侠峰值 22 同级、远低于常态超人 950，严重错档；Prime 打破多元宇宙墙、改写时间线，故提至 T4 档5（1700）",
+  "av": "avatar/T4_5_Superboy-Prime.jpeg",
+  "ty": "toy/T4_5_Superboy-Prime-toy.jpeg",
+  "score": {
+   "pow": 88,
+   "spe": 88,
+   "dur": 90,
+   "enr": 90,
+   "int": 42,
+   "real": 70,
+   "total": 1700,
+   "uncapped": false
+  },
+  "rels": [],
+  "missingRels": [],
+  "story": "多元宇宙暴走态。现实墙撕裂、时间线改写、无限耐力；纯力量超行星级且几乎不可杀死，弱点是心智极不稳定。",
+  "comics": [
+   "DC 漫画原作"
+  ],
+  "films": [],
+  "wiki": "https://dc.fandom.com/wiki/Special:Search?search=Superboy-Prime",
+  "bio": "DC体系，Superboy-Prime（多元宇宙暴走）。平行宇宙超人暴走态。备注：T6 头之上~T5 尾。",
+  "powers": [
+   "平行宇宙超人暴走态"
+  ],
+  "moves": [
+   "超级蛮力·热视线"
+  ]
+ },
+ {
+  "tier": "T4",
+  "rank": "36",
   "name": "Ainz Ooal Gown 终局",
   "system": "日漫(Overlord)",
   "version": "纳萨力克之王",
@@ -4800,7 +4836,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "34",
+  "rank": "37",
   "name": "Made in Heaven Pucci",
   "system": "日漫(JoJo)",
   "version": "天堂进化态",
@@ -4843,7 +4879,48 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "35",
+  "rank": "38",
+  "name": "峰值超人 Superman",
+  "system": "DC",
+  "version": "黄金时代/峰值",
+  "ability": "力速耐久顶级，热视线+呼吸",
+  "peer": "",
+  "note": "口径修正：原 270（T5 #20）低于其自身常态新锚（950），属于典型\"形态倒挂\"；黄金时代峰值可喷嚏吹散太阳系，故上提 1600（T4 档6），与哨兵 1500、Pucci 1600 同段",
+  "av": "avatar/T4_6_峰值超人-Superman.jpeg",
+  "ty": "",
+  "score": {
+   "pow": 90,
+   "spe": 92,
+   "dur": 92,
+   "enr": 88,
+   "int": 56,
+   "real": 62,
+   "total": 1600,
+   "uncapped": false
+  },
+  "rels": [],
+  "missingRels": [],
+  "story": "峰值（黄金时代/白银期上限）。可拖动行星、喷嚏吹散星系物质、超光速多段飞行、时间线穿越；能量输出恒星系级。",
+  "comics": [
+   "DC 漫画原作"
+  ],
+  "films": [
+   "DC 超人系列电影"
+  ],
+  "wiki": "https://dc.fandom.com/wiki/Special:Search?search=Superman",
+  "bio": "DC体系，峰值超人 Superman（黄金时代/峰值）。力速耐久顶级，热视线+呼吸。",
+  "powers": [
+   "力速耐久顶级",
+   "热视线+呼吸"
+  ],
+  "moves": [
+   "热视线",
+   "超级呼吸与速度"
+  ]
+ },
+ {
+  "tier": "T4",
+  "rank": "39",
   "name": "Sentry 哨兵",
   "system": "Marvel",
   "version": "常态",
@@ -4883,7 +4960,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "36",
+  "rank": "40",
   "name": "The World Over Heaven DIO",
   "system": "日漫(JoJo 游戏)",
   "version": "天堂游戏态",
@@ -4923,7 +5000,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "37",
+  "rank": "41",
   "name": "Star Platinum: The World 承太郎",
   "system": "日漫(JoJo)",
   "version": "峰值",
@@ -4964,7 +5041,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "38",
+  "rank": "42",
   "name": "The World DIO",
   "system": "日漫(JoJo)",
   "version": "吸血鬼+时停",
@@ -5003,7 +5080,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "39",
+  "rank": "43",
   "name": "Tusk Act 4 Johnny",
   "system": "日漫(JoJo)",
   "version": "回旋终极态",
@@ -5044,7 +5121,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "40",
+  "rank": "44",
   "name": "D4C Love Train Valentine",
   "system": "日漫(JoJo)",
   "version": "幸运转移态",
@@ -5084,7 +5161,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "41",
+  "rank": "45",
   "name": "二郎神杨戬",
   "system": "中国神话",
   "version": "峰值",
@@ -5124,7 +5201,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "42",
+  "rank": "46",
   "name": "孙悟空(大闹天宫态)",
   "system": "中国神话(西游)",
   "version": "大闹天宫",
@@ -5166,7 +5243,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "43",
+  "rank": "47",
   "name": "哪吒",
   "system": "中国神话",
   "version": "莲花化身",
@@ -5207,7 +5284,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "44",
+  "rank": "48",
   "name": "牛魔王",
   "system": "中国神话(西游)",
   "version": "妖王",
@@ -5247,7 +5324,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "45",
+  "rank": "49",
   "name": "Spawn 常态 (Al Simmons)",
   "system": "Image Comics",
   "version": "Hellspawn 常态",
@@ -5288,7 +5365,47 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "46",
+  "rank": "50",
+  "name": "常态超人",
+  "system": "DC",
+  "version": "常态",
+  "ability": "力速耐久+热视线",
+  "peer": "",
+  "note": "口径修正：原 26（T6 #41）低于纳摩 78、石头人 73，与\"峰值超人 270\"自相矛盾；常态超人被公认为行星级，故重锚 950（T4 档8），略低于 Spawn 常态 1000、高于九灵元圣 900",
+  "av": "avatar/T4_8_常态超人.jpeg",
+  "ty": "toy/T4_8_常态超人-toy.jpeg",
+  "score": {
+   "pow": 82,
+   "spe": 84,
+   "dur": 86,
+   "enr": 78,
+   "int": 52,
+   "real": 48,
+   "total": 950,
+   "uncapped": false
+  },
+  "rels": [],
+  "missingRels": [],
+  "story": "常态。生物力场、热视线、超光速飞行、行星级举力与耐久；太阳充能可短时爆发更高输出。上限：无现实改写手段，神性/魔法抗性偏弱。",
+  "comics": [
+   "DC 漫画原作"
+  ],
+  "films": [
+   "DC 超人系列电影"
+  ],
+  "wiki": "https://dc.fandom.com/wiki/Special:Search?search=%E5%B8%B8%E6%80%81%E8%B6%85%E4%BA%BA",
+  "bio": "DC体系，常态超人（常态）。力速耐久+热视线。",
+  "powers": [
+   "力速耐久+热视线"
+  ],
+  "moves": [
+   "热视线",
+   "超级呼吸/速度"
+  ]
+ },
+ {
+  "tier": "T4",
+  "rank": "51",
   "name": "九灵元圣",
   "system": "中国神话(西游)",
   "version": "九头狮子",
@@ -5324,6 +5441,44 @@ const RANK_DATA=[
   ],
   "moves": [
    "九头擒拿"
+  ]
+ },
+ {
+  "tier": "T4",
+  "rank": "52",
+  "name": "常态雷神 Thor",
+  "system": "Marvel",
+  "version": "常态",
+  "ability": "雷神之力+雷神之锤，未到符文王",
+  "peer": "",
+  "note": "口径修正：原 80（T6 #2）与蜘蛛侠 67 同段，明显是\"人间体/降力\"错档；常态托尔神力=行星级，与海格力斯、战争浩克同域以上，故提至 T4 档9，仍远低于符文王雷神 9000",
+  "av": "avatar/T4_9_常态雷神-Thor.jpeg",
+  "ty": "toy/T4_9_常态雷神-Thor-toy.jpeg",
+  "score": {
+   "pow": 78,
+   "spe": 80,
+   "dur": 82,
+   "enr": 84,
+   "int": 60,
+   "real": 50,
+   "total": 900,
+   "uncapped": false
+  },
+  "rels": [],
+  "missingRels": [],
+  "story": "常态。奥丁之力、雷神锤风暴战斧、召唤雷电与风暴、近战抗行星级冲击；神域身躯不惧真空与极端环境。上限受天父级位格约束，未及符文王形态。",
+  "comics": [
+   "Marvel 漫画原作"
+  ],
+  "films": [],
+  "wiki": "https://marvel.fandom.com/wiki/Special:Search?search=Thor",
+  "bio": "Marvel体系，常态雷神 Thor（常态）。雷神之力+雷神之锤，未到符文王。",
+  "powers": [
+   "雷神之力+雷神之锤",
+   "未到符文王"
+  ],
+  "moves": [
+   "雷神之锤·雷电召唤"
   ]
  },
  {
@@ -5443,48 +5598,6 @@ const RANK_DATA=[
  {
   "tier": "T5",
   "rank": "4",
-  "name": "惊破天 Galvatron",
-  "system": "变形金刚",
-  "version": "霸天虎 · 威震天强化/重生态",
-  "ability": "威震天被重塑强化后的形态，火力与狂暴程度更高，受 Unicron 影响",
-  "peer": "",
-  "note": "",
-  "av": "avatar/T5_1_惊破天-Galvatron.jpeg",
-  "ty": "toy/T5_1_惊破天-Galvatron-toy.jpeg",
-  "score": {
-   "pow": 46,
-   "spe": 42,
-   "dur": 44,
-   "enr": 46,
-   "int": 40,
-   "real": 38,
-   "total": 510,
-   "uncapped": false
-  },
-  "rels": [],
-  "missingRels": [],
-  "story": "霸天虎 · 威震天强化/重生态。威震天被重塑强化后的形态，火力与狂暴程度更高，受 Unicron 影响",
-  "comics": [
-   "变形金刚 G1 动画 / IDW 漫画原作"
-  ],
-  "films": [
-   "变形金刚 G1 动画",
-   "变形金刚真人电影 4"
-  ],
-  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=Galvatron",
-  "bio": "变形金刚体系，惊破天 Galvatron（霸天虎 · 威震天强化/重生态）。威震天被重塑强化后的形态，火力与狂暴程度更高，受 Unicron 影响。",
-  "powers": [
-   "威震天被重塑强化后的形态",
-   "火力与狂暴程度更高",
-   "受 Unicron 影响"
-  ],
-  "moves": [
-   "融合炮"
-  ]
- },
- {
-  "tier": "T5",
-  "rank": "5",
   "name": "Sue Storm 峰值",
   "system": "Marvel",
   "version": "力场全开",
@@ -5521,7 +5634,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "6",
+  "rank": "5",
   "name": "Collector 收集者",
   "system": "Marvel",
   "version": "宇宙长老",
@@ -5558,7 +5671,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "7",
+  "rank": "6",
   "name": "Binary Carol",
   "system": "Marvel",
   "version": "Binary 态",
@@ -5598,7 +5711,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "8",
+  "rank": "7",
   "name": "Count Nefaria 离子化",
   "system": "Marvel",
   "version": "离子常态",
@@ -5681,11 +5794,11 @@ const RANK_DATA=[
    "黑龙·天",
    "天"
   ],
-  "rank": "9"
+  "rank": "8"
  },
  {
   "tier": "T5",
-  "rank": "10",
+  "rank": "9",
   "name": "Ronan the Accuser",
   "system": "Marvel",
   "version": "漫画常态",
@@ -5718,6 +5831,48 @@ const RANK_DATA=[
   ],
   "moves": [
    "宇宙权杖（Universal Weapon）"
+  ]
+ },
+ {
+  "tier": "T5",
+  "rank": "10",
+  "name": "究极 Kars",
+  "system": "日漫(JoJo)",
+  "version": "究极生物",
+  "ability": "全地球生物 DNA、细胞级身体操控、再生、飞行、反应进化",
+  "peer": "对位黑凤凰尾/Onslaught 边缘",
+  "note": "口径修正：原 140000（T3 #31）高于 Divine Spawn 120000，属量级虚高；究极生物上限为地球生物极限（约行星表层级），故重锚 400（T5 档2），邻 Xemnu 390",
+  "av": "avatar/T5_2_究极-Kars.jpeg",
+  "ty": "toy/T5_2_究极-Kars-toy.jpeg",
+  "score": {
+   "pow": 54,
+   "spe": 56,
+   "dur": 62,
+   "enr": 44,
+   "int": 58,
+   "real": 40,
+   "total": 400,
+   "uncapped": false
+  },
+  "rels": [
+   "黑凤凰 Phoenix Force",
+   "Onslaught"
+  ],
+  "missingRels": [],
+  "story": "究极生物。全地球生物 DNA、细胞级形态重组、再生与进化适应、飞行；无宇宙级输出，怕真空与规则系手段。",
+  "comics": [
+   "漫画 / 电视动画原作"
+  ],
+  "films": [
+   "《JoJo 的奇妙冒险》TV 动画"
+  ],
+  "wiki": "https://jojo.fandom.com/wiki/Special:Search?search=Kars",
+  "bio": "日漫(JoJo)体系，究极 Kars（究极生物）。全地球生物 DNA、细胞级身体操控、再生、飞行、反应进化。在本榜中，对位黑凤凰尾/Onslaught 边缘。备注：无因果/时间规则手段。",
+  "powers": [
+   "全地球生物 DNA、细胞级身体操控、再生、飞行、反应进化"
+  ],
+  "moves": [
+   "柱之生物·生物改造"
   ]
  },
  {
@@ -5988,40 +6143,41 @@ const RANK_DATA=[
  {
   "tier": "T5",
   "rank": "18",
-  "name": "补天士 Rodimus Prime",
-  "system": "变形金刚",
-  "version": "汽车人 · Matrix 继承者",
-  "ability": "热破继承领导模块成为补天士，领袖级成长态，勇气与速度见长",
+  "name": "大筒木辉夜",
+  "system": "日漫(Naruto)",
+  "version": "始祖女神",
+  "ability": "维度级战斗、查克拉本源、空间操控",
   "peer": "",
-  "note": "",
-  "av": "avatar/T5_2_补天士-Rodimus-Prime.jpeg",
-  "ty": "toy/T5_2_补天士-Rodimus-Prime-toy.jpeg",
+  "note": "口径修正：原 280000（T3 #22）高于 Doctor Manhattan 320000 之下、碾压终局鸣佐 210 达 1300 倍，属量级虚高；辉夜上限为行星级查克拉本源，故重锚 280（T5 档3），居终局鸣佐之上约 1.3 倍",
+  "av": "avatar/T5_3_大筒木辉夜.jpeg",
+  "ty": "",
   "score": {
-   "pow": 44,
-   "spe": 54,
-   "dur": 44,
-   "enr": 44,
-   "int": 44,
-   "real": 44,
-   "total": 290,
+   "pow": 58,
+   "spe": 60,
+   "dur": 54,
+   "enr": 68,
+   "int": 62,
+   "real": 48,
+   "total": 280,
    "uncapped": false
   },
   "rels": [],
   "missingRels": [],
-  "story": "汽车人 · Matrix 继承者。热破继承领导模块成为补天士，领袖级成长态，勇气与速度见长",
+  "story": "始祖女神。无限月读、查克拉本源、空间门与灰骨、十尾人柱力形态；战斗智商与近身经验偏弱，被封印系手段克制。",
   "comics": [
-   "变形金刚 G1 动画 / IDW 漫画原作"
+   "漫画 / 电视动画原作"
   ],
-  "films": [],
-  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=Rodimus%20Prime",
-  "bio": "变形金刚体系，补天士 Rodimus Prime（汽车人 · Matrix 继承者）。热破继承领导模块成为补天士，领袖级成长态，勇气与速度见长。",
+  "films": [
+   "《火影忍者》TV 动画"
+  ],
+  "wiki": "https://naruto.fandom.com/wiki/Special:Search?search=%E5%A4%A7%E7%AD%92%E6%9C%A8%E8%BE%89%E5%A4%9C",
+  "bio": "日漫(Naruto)体系，大筒木辉夜（始祖女神）。维度级战斗、查克拉本源、空间操控。",
   "powers": [
-   "热破继承领导模块成为补天士",
-   "领袖级成长态",
-   "勇气与速度见长"
+   "维度级战斗、查克拉本源、空间操控"
   ],
   "moves": [
-   "能量弓"
+   "共杀灰骨",
+   "膨胀求道玉"
   ]
  },
  {
@@ -6070,47 +6226,6 @@ const RANK_DATA=[
  {
   "tier": "T5",
   "rank": "20",
-  "name": "峰值超人 Superman",
-  "system": "DC",
-  "version": "黄金时代/峰值",
-  "ability": "力速耐久顶级，热视线+呼吸",
-  "peer": "",
-  "note": "",
-  "av": "avatar/T5_3_峰值超人-Superman.jpeg",
-  "ty": "",
-  "score": {
-   "pow": 44,
-   "spe": 44,
-   "dur": 54,
-   "enr": 44,
-   "int": 44,
-   "real": 44,
-   "total": 270,
-   "uncapped": false
-  },
-  "rels": [],
-  "missingRels": [],
-  "story": "黄金时代/峰值。力速耐久顶级，热视线+呼吸",
-  "comics": [
-   "DC 漫画原作"
-  ],
-  "films": [
-   "DC 超人系列电影"
-  ],
-  "wiki": "https://dc.fandom.com/wiki/Special:Search?search=Superman",
-  "bio": "DC体系，峰值超人 Superman（黄金时代/峰值）。力速耐久顶级，热视线+呼吸。",
-  "powers": [
-   "力速耐久顶级",
-   "热视线+呼吸"
-  ],
-  "moves": [
-   "热视线",
-   "超级呼吸与速度"
-  ]
- },
- {
-  "tier": "T5",
-  "rank": "21",
   "name": "Doomsday",
   "system": "DC",
   "version": "常态",
@@ -6150,7 +6265,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "22",
+  "rank": "21",
   "name": "Shazam",
   "system": "DC",
   "version": "常态",
@@ -6190,7 +6305,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "23",
+  "rank": "22",
   "name": "MUI Goku",
   "system": "日漫(龙珠超)",
   "version": "自在极意",
@@ -6232,7 +6347,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "24",
+  "rank": "23",
   "name": "Gojo Satoru",
   "system": "日漫(咒术回战)",
   "version": "巅峰",
@@ -6284,7 +6399,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "25",
+  "rank": "24",
   "name": "Ryomen Sukuna 宿傩",
   "system": "日漫(咒术回战)",
   "version": "咒王",
@@ -6325,7 +6440,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "26",
+  "rank": "25",
   "name": "Vegeta ego",
   "system": "日漫(龙珠超)",
   "version": "自我极意",
@@ -6366,7 +6481,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "27",
+  "rank": "26",
   "name": "Monkey D. Luffy Gear 5",
   "aka": [
    "路飞",
@@ -6413,7 +6528,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "28",
+  "rank": "27",
   "name": "Naruto/Sasuke 峰值",
   "system": "日漫(Naruto)",
   "version": "终局",
@@ -6453,7 +6568,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "29",
+  "rank": "28",
   "name": "Gon Freecss",
   "aka": [
    "小杰",
@@ -6503,7 +6618,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "30",
+  "rank": "29",
   "name": "Ichigo 终解",
   "system": "日漫(Bleach)",
   "version": "终态",
@@ -6543,7 +6658,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "31",
+  "rank": "30",
   "name": "冲云霄 Predaking",
   "system": "变形金刚",
   "version": "巨狰狞 · 组合金刚",
@@ -6584,7 +6699,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "32",
+  "rank": "31",
   "name": "Wonder of U 透龙",
   "system": "日漫(JoJo)",
   "version": "替身常态",
@@ -6624,7 +6739,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "33",
+  "rank": "32",
   "name": "Weather Report",
   "system": "日漫(JoJo)",
   "version": "替身常态",
@@ -6663,7 +6778,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "34",
+  "rank": "33",
   "name": "猪八戒",
   "system": "中国神话(西游)",
   "version": "常态",
@@ -6703,7 +6818,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "35",
+  "rank": "34",
   "name": "Killer Queen / BtD",
   "system": "日漫(JoJo)",
   "version": "Kira 态",
@@ -6743,7 +6858,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "36",
+  "rank": "35",
   "name": "沙僧",
   "system": "中国神话(西游)",
   "version": "常态",
@@ -6783,7 +6898,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "37",
+  "rank": "36",
   "name": "King Crimson Diavolo",
   "system": "日漫(JoJo)",
   "version": "替身常态",
@@ -6823,7 +6938,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "38",
+  "rank": "37",
   "name": "计算王 Computron",
   "system": "变形金刚",
   "version": "神风队 · 组合金刚·智慧型",
@@ -6862,7 +6977,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "39",
+  "rank": "38",
   "name": "钢铁侠 Tony Stark 峰值",
   "system": "Marvel",
   "version": "巅峰·纳米战甲",
@@ -6910,7 +7025,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "40",
+  "rank": "39",
   "name": "反浩克装甲 Hulkbuster",
   "system": "Marvel",
   "version": "重装·反浩克机甲",
@@ -6955,7 +7070,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "41",
+  "rank": "40",
   "name": "满大人 Mandarin（漫画峰值）",
   "system": "Marvel",
   "version": "反派·十环秘术",
@@ -6997,7 +7112,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "42",
+  "rank": "41",
   "name": "非凡龙 Fin Fang Foom",
   "system": "Marvel",
   "version": "巨型龙族·外星",
@@ -7039,7 +7154,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "43",
+  "rank": "42",
   "name": "守护神 Defensor",
   "system": "变形金刚",
   "version": "机器卫兵 · 组合金刚·防御型",
@@ -7078,7 +7193,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "44",
+  "rank": "43",
   "name": "大无畏 Superion",
   "system": "变形金刚",
   "version": "飞行太保 · 组合金刚·空中型",
@@ -7157,44 +7272,6 @@ const RANK_DATA=[
  {
   "tier": "T6",
   "rank": "2",
-  "name": "常态雷神 Thor",
-  "system": "Marvel",
-  "version": "常态",
-  "ability": "雷神之力+雷神之锤，未到符文王",
-  "peer": "",
-  "note": "",
-  "av": "avatar/T6_1_常态雷神-Thor.jpeg",
-  "ty": "toy/T6_1_常态雷神-Thor-toy.jpeg",
-  "score": {
-   "pow": 42,
-   "spe": 30,
-   "dur": 30,
-   "enr": 30,
-   "int": 30,
-   "real": 30,
-   "total": 80,
-   "uncapped": false
-  },
-  "rels": [],
-  "missingRels": [],
-  "story": "常态。雷神之力+雷神之锤，未到符文王",
-  "comics": [
-   "Marvel 漫画原作"
-  ],
-  "films": [],
-  "wiki": "https://marvel.fandom.com/wiki/Special:Search?search=Thor",
-  "bio": "Marvel体系，常态雷神 Thor（常态）。雷神之力+雷神之锤，未到符文王。",
-  "powers": [
-   "雷神之力+雷神之锤",
-   "未到符文王"
-  ],
-  "moves": [
-   "雷神之锤·雷电召唤"
-  ]
- },
- {
-  "tier": "T6",
-  "rank": "3",
   "name": "Namor 纳摩",
   "system": "Marvel",
   "version": "常态",
@@ -7234,7 +7311,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "4",
+  "rank": "3",
   "name": "常态 Carol Danvers",
   "system": "Marvel",
   "version": "常态",
@@ -7272,7 +7349,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "5",
+  "rank": "4",
   "name": "Ben Grimm 石头人",
   "system": "Marvel",
   "version": "常态",
@@ -7310,7 +7387,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "6",
+  "rank": "5",
   "name": "Reed Richards 神奇先生",
   "system": "Marvel",
   "version": "常态",
@@ -7348,7 +7425,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "7",
+  "rank": "6",
   "name": "Wolverine 金刚狼",
   "system": "Marvel",
   "version": "常态",
@@ -7387,7 +7464,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "8",
+  "rank": "7",
   "name": "常态蜘蛛侠 Peter Parker",
   "system": "Marvel",
   "version": "常态",
@@ -7425,7 +7502,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "9",
+  "rank": "8",
   "name": "Spider-Gwen",
   "system": "Marvel",
   "version": "常态",
@@ -7462,7 +7539,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "10",
+  "rank": "9",
   "name": "Kaine Parker",
   "system": "Marvel",
   "version": "常态",
@@ -7500,7 +7577,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "11",
+  "rank": "10",
   "name": "Spider-Punk",
   "system": "Marvel",
   "version": "常态",
@@ -7539,7 +7616,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "12",
+  "rank": "11",
   "name": "Morlun",
   "system": "Marvel",
   "version": "常态",
@@ -7576,7 +7653,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "13",
+  "rank": "12",
   "name": "The Spot",
   "system": "Marvel",
   "version": "漫画常态",
@@ -7613,7 +7690,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "14",
+  "rank": "13",
   "name": "Kamala Khan  Ms. Marvel",
   "system": "Marvel",
   "version": "常态",
@@ -7652,7 +7729,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "15",
+  "rank": "14",
   "name": "Marc Spector 月光骑士",
   "system": "Marvel",
   "version": "人格常态",
@@ -7691,7 +7768,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "16",
+  "rank": "15",
   "name": "Cyclops",
   "system": "Marvel",
   "version": "常态",
@@ -7728,7 +7805,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "17",
+  "rank": "16",
   "name": "Shang-Chi 上气",
   "system": "Marvel",
   "version": "常态",
@@ -7767,7 +7844,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "18",
+  "rank": "17",
   "name": "Ant-Man Scott",
   "system": "Marvel",
   "version": "常态",
@@ -7808,7 +7885,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "19",
+  "rank": "18",
   "name": "Wasp",
   "system": "Marvel",
   "version": "常态",
@@ -7848,7 +7925,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "20",
+  "rank": "19",
   "name": "Cassie Lang",
   "system": "Marvel",
   "version": "常态",
@@ -7888,7 +7965,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "21",
+  "rank": "20",
   "name": "Namorita",
   "system": "Marvel",
   "version": "常态",
@@ -7925,7 +8002,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "22",
+  "rank": "21",
   "name": "Polaris",
   "system": "Marvel",
   "version": "常态",
@@ -7962,7 +8039,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "23",
+  "rank": "22",
   "name": "Bloodstorm",
   "system": "Marvel",
   "version": "常态",
@@ -7999,7 +8076,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "24",
+  "rank": "23",
   "name": "Sunspot",
   "system": "Marvel",
   "version": "常态",
@@ -8036,7 +8113,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "25",
+  "rank": "24",
   "name": "Electro",
   "system": "Marvel",
   "version": "常态",
@@ -8073,7 +8150,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "26",
+  "rank": "25",
   "name": "Husk",
   "system": "Marvel",
   "version": "常态",
@@ -8110,7 +8187,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "27",
+  "rank": "26",
   "name": "Marrow",
   "system": "Marvel",
   "version": "常态",
@@ -8147,7 +8224,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "28",
+  "rank": "27",
   "name": "Mystique 漫画",
   "system": "Marvel",
   "version": "常态",
@@ -8185,7 +8262,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "29",
+  "rank": "28",
   "name": "MODOK 漫画",
   "system": "Marvel",
   "version": "常态",
@@ -8222,7 +8299,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "30",
+  "rank": "29",
   "name": "Zero",
   "system": "Marvel(X-Men 5-Pack)",
   "version": "ADAM Unit",
@@ -8259,7 +8336,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "31",
+  "rank": "30",
   "name": "Random",
   "system": "Marvel(X-Men 5-Pack)",
   "version": "常态",
@@ -8296,7 +8373,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "32",
+  "rank": "31",
   "name": "Vertigo",
   "system": "Marvel(X-Men 5-Pack)",
   "version": "常态",
@@ -8333,7 +8410,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "33",
+  "rank": "32",
   "name": "飞天虎 Menasor",
   "system": "变形金刚",
   "version": "抢劫队 · 组合金刚",
@@ -8371,7 +8448,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "34",
+  "rank": "33",
   "name": "Vindicator James Hudson",
   "system": "Marvel",
   "version": "装甲 cyborg",
@@ -8407,7 +8484,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "35",
+  "rank": "34",
   "name": "Vindicator Heather Hudson",
   "system": "Marvel",
   "version": "地热装甲",
@@ -8442,7 +8519,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "36",
+  "rank": "35",
   "name": "Prowler",
   "system": "Marvel",
   "version": "常态",
@@ -8477,7 +8554,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "37",
+  "rank": "36",
   "name": "Squirrel Girl",
   "system": "Marvel",
   "version": "常态",
@@ -8515,7 +8592,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "38",
+  "rank": "37",
   "name": "Jake Lockley",
   "system": "Marvel",
   "version": "月光骑士人格",
@@ -8555,7 +8632,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "39",
+  "rank": "38",
   "name": "Steven / Mr. Knight",
   "system": "Marvel",
   "version": "月光骑士人格",
@@ -8595,7 +8672,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "40",
+  "rank": "39",
   "name": "混天豹 Bruticus",
   "system": "变形金刚",
   "version": "战车队 · 组合金刚",
@@ -8634,47 +8711,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "41",
-  "name": "常态超人",
-  "system": "DC",
-  "version": "常态",
-  "ability": "力速耐久+热视线",
-  "peer": "",
-  "note": "",
-  "av": "avatar/T6_3_常态超人.jpeg",
-  "ty": "toy/T6_3_常态超人-toy.jpeg",
-  "score": {
-   "pow": 30,
-   "spe": 30,
-   "dur": 40,
-   "enr": 30,
-   "int": 30,
-   "real": 30,
-   "total": 26,
-   "uncapped": false
-  },
-  "rels": [],
-  "missingRels": [],
-  "story": "常态。力速耐久+热视线",
-  "comics": [
-   "DC 漫画原作"
-  ],
-  "films": [
-   "DC 超人系列电影"
-  ],
-  "wiki": "https://dc.fandom.com/wiki/Special:Search?search=%E5%B8%B8%E6%80%81%E8%B6%85%E4%BA%BA",
-  "bio": "DC体系，常态超人（常态）。力速耐久+热视线。",
-  "powers": [
-   "力速耐久+热视线"
-  ],
-  "moves": [
-   "热视线",
-   "超级呼吸/速度"
-  ]
- },
- {
-  "tier": "T6",
-  "rank": "42",
+  "rank": "40",
   "name": "Aquaman 海王",
   "system": "DC",
   "version": "常态",
@@ -8713,7 +8750,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "43",
+  "rank": "41",
   "name": "Martian Manhunter",
   "system": "DC",
   "version": "常态",
@@ -8752,7 +8789,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "44",
+  "rank": "42",
   "name": "绿灯侠",
   "system": "DC",
   "version": "常态",
@@ -8791,7 +8828,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "45",
+  "rank": "43",
   "name": "Flash 常态",
   "system": "DC",
   "version": "常态",
@@ -8830,7 +8867,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "46",
+  "rank": "44",
   "name": "Supergirl",
   "system": "DC",
   "version": "常态",
@@ -8869,7 +8906,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "47",
+  "rank": "45",
   "name": "蝙蝠侠(凡人峰值)",
   "system": "DC",
   "version": "装备巅峰",
@@ -8909,44 +8946,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "48",
-  "name": "Superboy-Prime",
-  "system": "DC",
-  "version": "多元宇宙暴走",
-  "ability": "平行宇宙超人暴走态",
-  "peer": "",
-  "note": "T6 头之上~T5 尾",
-  "av": "avatar/T6_3_Superboy-Prime.jpeg",
-  "ty": "toy/T6_3_Superboy-Prime-toy.jpeg",
-  "score": {
-   "pow": 34,
-   "spe": 34,
-   "dur": 32,
-   "enr": 30,
-   "int": 26,
-   "real": 22,
-   "total": 22,
-   "uncapped": false
-  },
-  "rels": [],
-  "missingRels": [],
-  "story": "多元宇宙暴走。平行宇宙超人暴走态",
-  "comics": [
-   "DC 漫画原作"
-  ],
-  "films": [],
-  "wiki": "https://dc.fandom.com/wiki/Special:Search?search=Superboy-Prime",
-  "bio": "DC体系，Superboy-Prime（多元宇宙暴走）。平行宇宙超人暴走态。备注：T6 头之上~T5 尾。",
-  "powers": [
-   "平行宇宙超人暴走态"
-  ],
-  "moves": [
-   "超级蛮力·热视线"
-  ]
- },
- {
-  "tier": "T6",
-  "rank": "49",
+  "rank": "46",
   "name": "Wally West（沃利·韦斯特）",
   "system": "DC",
   "version": "峰值 Flash（Speed Metal 造型）",
@@ -8988,7 +8988,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "50",
+  "rank": "47",
   "name": "Jay Garrick（杰伊·加里克）",
   "system": "DC",
   "version": "初代闪电侠（Speed Metal 造型）",
@@ -9030,7 +9030,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "51",
+  "rank": "48",
   "name": "求雨鬼 Abominus",
   "system": "变形金刚",
   "version": "龙头部队 · 组合金刚",
@@ -9068,7 +9068,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "52",
+  "rank": "49",
   "name": "常态 Goku/Vegeta",
   "system": "日漫(龙珠)",
   "version": "常态",
@@ -9108,7 +9108,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "53",
+  "rank": "50",
   "name": "青年 Naruto/Sasuke",
   "system": "日漫(Naruto)",
   "version": "青年态",
@@ -9148,7 +9148,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "54",
+  "rank": "51",
   "name": "Luffy 常态",
   "aka": [
    "路飞",
@@ -9192,7 +9192,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "55",
+  "rank": "52",
   "name": "Ichigo 常态",
   "system": "日漫(Bleach)",
   "version": "常态",
@@ -9232,7 +9232,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "56",
+  "rank": "53",
   "name": "鬼灭柱级",
   "system": "日漫(鬼灭)",
   "version": "柱",
@@ -9271,7 +9271,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "57",
+  "rank": "54",
   "name": "Deku 峰值",
   "system": "日漫(我的英雄学院)",
   "version": "峰值",
@@ -9311,7 +9311,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "58",
+  "rank": "55",
   "name": "Natsu",
   "system": "日漫(妖尾)",
   "version": "常态",
@@ -9350,7 +9350,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "59",
+  "rank": "56",
   "name": "大力神 Devastator",
   "system": "变形金刚",
   "version": "挖地虎 · 组合金刚·首个合体",
@@ -9390,7 +9390,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "60",
+  "rank": "57",
   "name": "晓美焰(常态) Homura",
   "system": "日漫(小圆)",
   "version": "魔法少女常态",
@@ -9434,7 +9434,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "61",
+  "rank": "58",
   "name": "海底狂魔 King Poseidon",
   "system": "变形金刚",
   "version": "水中部队 · 组合金刚·水中型",
@@ -9472,7 +9472,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "62",
+  "rank": "59",
   "name": "主流 JoJo 替身主力",
   "system": "日漫(JoJo)",
   "version": "替身常态",
@@ -9509,7 +9509,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "63",
+  "rank": "60",
   "name": "红蜘蛛 Starscream",
   "system": "变形金刚",
   "version": "霸天虎 · 空战指挥官",
@@ -9552,7 +9552,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "64",
+  "rank": "61",
   "name": "战争机器 War Machine（Rhodey）",
   "system": "Marvel",
   "version": "重火力军用装甲",
@@ -9597,7 +9597,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "65",
+  "rank": "62",
   "name": "杰诺斯 Genos",
   "system": "日漫(一拳超人)",
   "version": "改造人·生化机械身躯",
@@ -9644,7 +9644,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "66",
+  "rank": "63",
   "name": "救援装甲 Rescue（Pepper Potts）",
   "system": "Marvel",
   "version": "救援型装甲",
@@ -9688,7 +9688,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "67",
+  "rank": "64",
   "name": "铁心 Ironheart（Riri Williams）",
   "system": "Marvel",
   "version": "二代钢铁侠",
@@ -9732,7 +9732,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "68",
+  "rank": "65",
   "name": "铁霸王 Iron Monger（Obadiah Stane）",
   "system": "Marvel",
   "version": "初代反派装甲",
@@ -9775,7 +9775,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "69",
+  "rank": "66",
   "name": "钢铁爱国者 Iron Patriot（Norman Osborn）",
   "system": "Marvel",
   "version": "美队配色重型装甲",
@@ -9818,7 +9818,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "70",
+  "rank": "67",
   "name": "绯红机甲 Crimson Dynamo",
   "system": "Marvel",
   "version": "苏联能量装甲",
@@ -9859,7 +9859,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "71",
+  "rank": "68",
   "name": "钛甲人 Titanium Man",
   "system": "Marvel",
   "version": "苏联重装装甲",
@@ -9900,7 +9900,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "72",
+  "rank": "69",
   "name": "天庭天兵头领",
   "system": "中国神话",
   "version": "常规",
@@ -9937,7 +9937,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "73",
+  "rank": "70",
   "name": "声波 Soundwave",
   "system": "变形金刚",
   "version": "霸天虎 · 情报官",

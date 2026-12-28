@@ -6664,6 +6664,46 @@ const RANK_DATA=[
  {
   "tier": "T5",
   "rank": "35",
+  "name": "猪八戒",
+  "system": "中国神话(西游)",
+  "version": "常态",
+  "ability": "天罡三十六变、九齿钉耙（5048 斤）、腾云驾雾、水战（天蓬元帅统八万水军）",
+  "peer": "",
+  "note": "与孙悟空斗数十合力怯；流沙河与沙僧数次平手；西游战斗序列第二梯队",
+  "av": "avatar/T5_5_猪八戒.jpeg",
+  "ty": "",
+  "score": {
+   "pow": 48,
+   "spe": 34,
+   "dur": 44,
+   "enr": 32,
+   "int": 32,
+   "real": 26,
+   "total": 170,
+   "uncapped": false
+  },
+  "rels": [],
+  "missingRels": [],
+  "story": "常态。天罡三十六变、九齿钉耙、腾云、水战；与孙悟空斗数十合后力怯，与沙僧流沙河数次平手。",
+  "comics": [
+   "神话典籍 / 民间传说"
+  ],
+  "films": [
+   "《西游记》影视 / 动画改编"
+  ],
+  "wiki": "https://baike.baidu.com/search?word=%E7%8C%AA%E5%85%AB%E6%88%92",
+  "bio": "中国神话(西游)体系，猪八戒（常态）。天蓬元帅出身，统八万水军，会天罡三十六变、使九齿钉耙（5048 斤）。正史交手：与孙悟空从二更斗至天明，数十合后力怯；流沙河与沙僧数次交手不分胜负。定位：西游取经队伍的第二战力，远高于凡人与一般妖怪，但与孙悟空差一个档以上（变化圆满度、筋斗云机动、金箍棒量级均不及）。",
+  "powers": [
+   "八戒武力",
+   "水军出身"
+  ],
+  "moves": [
+   "九齿钉耙"
+  ]
+ },
+ {
+  "tier": "T5",
+  "rank": "36",
   "name": "Killer Queen / BtD",
   "system": "日漫(JoJo)",
   "version": "Kira 态",
@@ -6703,7 +6743,47 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "36",
+  "rank": "37",
+  "name": "沙僧",
+  "system": "中国神话(西游)",
+  "version": "常态",
+  "ability": "降妖宝杖、卷帘大将出身、流沙河水战、腾云",
+  "peer": "",
+  "note": "与猪八戒流沙河数次平手；弱于孙悟空两档以上",
+  "av": "avatar/T5_5_沙僧.jpeg",
+  "ty": "",
+  "score": {
+   "pow": 44,
+   "spe": 32,
+   "dur": 42,
+   "enr": 30,
+   "int": 30,
+   "real": 24,
+   "total": 155,
+   "uncapped": false
+  },
+  "rels": [],
+  "missingRels": [],
+  "story": "常态。降妖宝杖、卷帘大将、流沙河水战；与猪八戒数次平手。",
+  "comics": [
+   "神话典籍 / 民间传说"
+  ],
+  "films": [
+   "《西游记》影视 / 动画改编"
+  ],
+  "wiki": "https://baike.baidu.com/search?word=%E6%B2%99%E5%83%A7",
+  "bio": "中国神话(西游)体系，沙僧（常态）。原天庭卷帘大将，使降妖宝杖，据流沙河为妖。正史交手：与猪八戒在流沙河数次交手不分胜负，随后归顺取经。定位：与八戒同档略低，肉搏扎实但缺神通变化与机动优势。",
+  "powers": [
+   "流沙河武将",
+   "降妖宝杖"
+  ],
+  "moves": [
+   "降妖宝杖"
+  ]
+ },
+ {
+  "tier": "T5",
+  "rank": "38",
   "name": "King Crimson Diavolo",
   "system": "日漫(JoJo)",
   "version": "替身常态",
@@ -6743,7 +6823,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "37",
+  "rank": "39",
   "name": "计算王 Computron",
   "system": "变形金刚",
   "version": "神风队 · 组合金刚·智慧型",
@@ -6782,7 +6862,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "38",
+  "rank": "40",
   "name": "钢铁侠 Tony Stark 峰值",
   "system": "Marvel",
   "version": "巅峰·纳米战甲",
@@ -6830,7 +6910,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "39",
+  "rank": "41",
   "name": "反浩克装甲 Hulkbuster",
   "system": "Marvel",
   "version": "重装·反浩克机甲",
@@ -6875,7 +6955,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "40",
+  "rank": "42",
   "name": "满大人 Mandarin（漫画峰值）",
   "system": "Marvel",
   "version": "反派·十环秘术",
@@ -6917,7 +6997,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "41",
+  "rank": "43",
   "name": "非凡龙 Fin Fang Foom",
   "system": "Marvel",
   "version": "巨型龙族·外星",
@@ -6959,7 +7039,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "42",
+  "rank": "44",
   "name": "守护神 Defensor",
   "system": "变形金刚",
   "version": "机器卫兵 · 组合金刚·防御型",
@@ -6998,7 +7078,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "43",
+  "rank": "45",
   "name": "大无畏 Superion",
   "system": "变形金刚",
   "version": "飞行太保 · 组合金刚·空中型",
@@ -7037,6 +7117,46 @@ const RANK_DATA=[
  {
   "tier": "T6",
   "rank": "1",
+  "name": "白龙马",
+  "system": "中国神话(西游)",
+  "version": "常态",
+  "ability": "玉龙化身、龙体飞行、驮行、水族神通",
+  "peer": "",
+  "note": "西海龙王三太子；与孙悟空数合即不敌，后化为白马驮经",
+  "av": "avatar/T6_1_白龙马.jpeg",
+  "ty": "",
+  "score": {
+   "pow": 34,
+   "spe": 40,
+   "dur": 34,
+   "enr": 30,
+   "int": 24,
+   "real": 22,
+   "total": 90,
+   "uncapped": false
+  },
+  "rels": [],
+  "missingRels": [],
+  "story": "常态。玉龙化身、龙体飞行；与孙悟空数合不敌，后化白马驮唐僧西行。",
+  "comics": [
+   "神话典籍 / 民间传说"
+  ],
+  "films": [
+   "《西游记》影视 / 动画改编"
+  ],
+  "wiki": "https://baike.baidu.com/search?word=%E7%99%BD%E9%BE%99%E9%A9%AC",
+  "bio": "中国神话(西游)体系，白龙马（常态·西海龙王三太子敖烈）。龙体化身、飞行与水族神通。正史交手：与孙悟空交手数合即败走，远非其敌；取经途中主要承担驮行。定位：神灵血统带来基础体质优势，但战斗序列在八戒、沙僧之下，仅高于凡人层级强者。",
+  "powers": [
+   "玉龙化身",
+   "驮行+武力"
+  ],
+  "moves": [
+   "白龙冲撞"
+  ]
+ },
+ {
+  "tier": "T6",
+  "rank": "2",
   "name": "常态雷神 Thor",
   "system": "Marvel",
   "version": "常态",
@@ -7074,7 +7194,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "2",
+  "rank": "3",
   "name": "Namor 纳摩",
   "system": "Marvel",
   "version": "常态",
@@ -7114,7 +7234,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "3",
+  "rank": "4",
   "name": "常态 Carol Danvers",
   "system": "Marvel",
   "version": "常态",
@@ -7152,7 +7272,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "4",
+  "rank": "5",
   "name": "Ben Grimm 石头人",
   "system": "Marvel",
   "version": "常态",
@@ -7190,7 +7310,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "5",
+  "rank": "6",
   "name": "Reed Richards 神奇先生",
   "system": "Marvel",
   "version": "常态",
@@ -7228,7 +7348,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "6",
+  "rank": "7",
   "name": "Wolverine 金刚狼",
   "system": "Marvel",
   "version": "常态",
@@ -7267,7 +7387,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "7",
+  "rank": "8",
   "name": "常态蜘蛛侠 Peter Parker",
   "system": "Marvel",
   "version": "常态",
@@ -7305,7 +7425,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "8",
+  "rank": "9",
   "name": "Spider-Gwen",
   "system": "Marvel",
   "version": "常态",
@@ -7342,7 +7462,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "9",
+  "rank": "10",
   "name": "Kaine Parker",
   "system": "Marvel",
   "version": "常态",
@@ -7380,7 +7500,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "10",
+  "rank": "11",
   "name": "Spider-Punk",
   "system": "Marvel",
   "version": "常态",
@@ -7419,7 +7539,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "11",
+  "rank": "12",
   "name": "Morlun",
   "system": "Marvel",
   "version": "常态",
@@ -7456,7 +7576,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "12",
+  "rank": "13",
   "name": "The Spot",
   "system": "Marvel",
   "version": "漫画常态",
@@ -7493,7 +7613,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "13",
+  "rank": "14",
   "name": "Kamala Khan  Ms. Marvel",
   "system": "Marvel",
   "version": "常态",
@@ -7532,7 +7652,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "14",
+  "rank": "15",
   "name": "Marc Spector 月光骑士",
   "system": "Marvel",
   "version": "人格常态",
@@ -7571,7 +7691,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "15",
+  "rank": "16",
   "name": "Cyclops",
   "system": "Marvel",
   "version": "常态",
@@ -7608,7 +7728,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "16",
+  "rank": "17",
   "name": "Shang-Chi 上气",
   "system": "Marvel",
   "version": "常态",
@@ -7647,7 +7767,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "17",
+  "rank": "18",
   "name": "Ant-Man Scott",
   "system": "Marvel",
   "version": "常态",
@@ -7688,7 +7808,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "18",
+  "rank": "19",
   "name": "Wasp",
   "system": "Marvel",
   "version": "常态",
@@ -7728,7 +7848,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "19",
+  "rank": "20",
   "name": "Cassie Lang",
   "system": "Marvel",
   "version": "常态",
@@ -7768,7 +7888,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "20",
+  "rank": "21",
   "name": "Namorita",
   "system": "Marvel",
   "version": "常态",
@@ -7805,7 +7925,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "21",
+  "rank": "22",
   "name": "Polaris",
   "system": "Marvel",
   "version": "常态",
@@ -7842,7 +7962,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "22",
+  "rank": "23",
   "name": "Bloodstorm",
   "system": "Marvel",
   "version": "常态",
@@ -7879,7 +7999,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "23",
+  "rank": "24",
   "name": "Sunspot",
   "system": "Marvel",
   "version": "常态",
@@ -7916,7 +8036,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "24",
+  "rank": "25",
   "name": "Electro",
   "system": "Marvel",
   "version": "常态",
@@ -7953,7 +8073,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "25",
+  "rank": "26",
   "name": "Husk",
   "system": "Marvel",
   "version": "常态",
@@ -7990,7 +8110,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "26",
+  "rank": "27",
   "name": "Marrow",
   "system": "Marvel",
   "version": "常态",
@@ -8027,7 +8147,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "27",
+  "rank": "28",
   "name": "Mystique 漫画",
   "system": "Marvel",
   "version": "常态",
@@ -8065,7 +8185,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "28",
+  "rank": "29",
   "name": "MODOK 漫画",
   "system": "Marvel",
   "version": "常态",
@@ -8102,7 +8222,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "29",
+  "rank": "30",
   "name": "Zero",
   "system": "Marvel(X-Men 5-Pack)",
   "version": "ADAM Unit",
@@ -8139,7 +8259,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "30",
+  "rank": "31",
   "name": "Random",
   "system": "Marvel(X-Men 5-Pack)",
   "version": "常态",
@@ -8176,7 +8296,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "31",
+  "rank": "32",
   "name": "Vertigo",
   "system": "Marvel(X-Men 5-Pack)",
   "version": "常态",
@@ -8213,7 +8333,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "32",
+  "rank": "33",
   "name": "飞天虎 Menasor",
   "system": "变形金刚",
   "version": "抢劫队 · 组合金刚",
@@ -8251,7 +8371,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "33",
+  "rank": "34",
   "name": "Vindicator James Hudson",
   "system": "Marvel",
   "version": "装甲 cyborg",
@@ -8287,7 +8407,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "34",
+  "rank": "35",
   "name": "Vindicator Heather Hudson",
   "system": "Marvel",
   "version": "地热装甲",
@@ -8322,7 +8442,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "35",
+  "rank": "36",
   "name": "Prowler",
   "system": "Marvel",
   "version": "常态",
@@ -8357,7 +8477,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "36",
+  "rank": "37",
   "name": "Squirrel Girl",
   "system": "Marvel",
   "version": "常态",
@@ -8395,7 +8515,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "37",
+  "rank": "38",
   "name": "Jake Lockley",
   "system": "Marvel",
   "version": "月光骑士人格",
@@ -8435,7 +8555,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "38",
+  "rank": "39",
   "name": "Steven / Mr. Knight",
   "system": "Marvel",
   "version": "月光骑士人格",
@@ -8475,7 +8595,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "39",
+  "rank": "40",
   "name": "混天豹 Bruticus",
   "system": "变形金刚",
   "version": "战车队 · 组合金刚",
@@ -8514,7 +8634,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "40",
+  "rank": "41",
   "name": "常态超人",
   "system": "DC",
   "version": "常态",
@@ -8554,7 +8674,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "41",
+  "rank": "42",
   "name": "Aquaman 海王",
   "system": "DC",
   "version": "常态",
@@ -8593,7 +8713,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "42",
+  "rank": "43",
   "name": "Martian Manhunter",
   "system": "DC",
   "version": "常态",
@@ -8632,7 +8752,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "43",
+  "rank": "44",
   "name": "绿灯侠",
   "system": "DC",
   "version": "常态",
@@ -8671,7 +8791,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "44",
+  "rank": "45",
   "name": "Flash 常态",
   "system": "DC",
   "version": "常态",
@@ -8710,7 +8830,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "45",
+  "rank": "46",
   "name": "Supergirl",
   "system": "DC",
   "version": "常态",
@@ -8749,7 +8869,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "46",
+  "rank": "47",
   "name": "蝙蝠侠(凡人峰值)",
   "system": "DC",
   "version": "装备巅峰",
@@ -8789,7 +8909,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "47",
+  "rank": "48",
   "name": "Superboy-Prime",
   "system": "DC",
   "version": "多元宇宙暴走",
@@ -8826,7 +8946,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "48",
+  "rank": "49",
   "name": "Wally West（沃利·韦斯特）",
   "system": "DC",
   "version": "峰值 Flash（Speed Metal 造型）",
@@ -8868,7 +8988,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "49",
+  "rank": "50",
   "name": "Jay Garrick（杰伊·加里克）",
   "system": "DC",
   "version": "初代闪电侠（Speed Metal 造型）",
@@ -8910,7 +9030,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "50",
+  "rank": "51",
   "name": "求雨鬼 Abominus",
   "system": "变形金刚",
   "version": "龙头部队 · 组合金刚",
@@ -8948,7 +9068,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "51",
+  "rank": "52",
   "name": "常态 Goku/Vegeta",
   "system": "日漫(龙珠)",
   "version": "常态",
@@ -8988,7 +9108,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "52",
+  "rank": "53",
   "name": "青年 Naruto/Sasuke",
   "system": "日漫(Naruto)",
   "version": "青年态",
@@ -9028,7 +9148,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "53",
+  "rank": "54",
   "name": "Luffy 常态",
   "aka": [
    "路飞",
@@ -9072,7 +9192,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "54",
+  "rank": "55",
   "name": "Ichigo 常态",
   "system": "日漫(Bleach)",
   "version": "常态",
@@ -9112,7 +9232,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "55",
+  "rank": "56",
   "name": "鬼灭柱级",
   "system": "日漫(鬼灭)",
   "version": "柱",
@@ -9151,7 +9271,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "56",
+  "rank": "57",
   "name": "Deku 峰值",
   "system": "日漫(我的英雄学院)",
   "version": "峰值",
@@ -9191,7 +9311,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "57",
+  "rank": "58",
   "name": "Natsu",
   "system": "日漫(妖尾)",
   "version": "常态",
@@ -9230,7 +9350,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "58",
+  "rank": "59",
   "name": "大力神 Devastator",
   "system": "变形金刚",
   "version": "挖地虎 · 组合金刚·首个合体",
@@ -9270,7 +9390,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "59",
+  "rank": "60",
   "name": "晓美焰(常态) Homura",
   "system": "日漫(小圆)",
   "version": "魔法少女常态",
@@ -9314,7 +9434,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "60",
+  "rank": "61",
   "name": "海底狂魔 King Poseidon",
   "system": "变形金刚",
   "version": "水中部队 · 组合金刚·水中型",
@@ -9352,7 +9472,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "61",
+  "rank": "62",
   "name": "主流 JoJo 替身主力",
   "system": "日漫(JoJo)",
   "version": "替身常态",
@@ -9389,7 +9509,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "62",
+  "rank": "63",
   "name": "红蜘蛛 Starscream",
   "system": "变形金刚",
   "version": "霸天虎 · 空战指挥官",
@@ -9432,127 +9552,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "63",
-  "name": "猪八戒",
-  "system": "中国神话(西游)",
-  "version": "常态",
-  "ability": "八戒武力，水军出身",
-  "peer": "",
-  "note": "",
-  "av": "avatar/T6_6_猪八戒.jpeg",
-  "ty": "",
-  "score": {
-   "pow": 30,
-   "spe": 26,
-   "dur": 28,
-   "enr": 24,
-   "int": 26,
-   "real": 20,
-   "total": 14,
-   "uncapped": false
-  },
-  "rels": [],
-  "missingRels": [],
-  "story": "常态。八戒武力，水军出身",
-  "comics": [
-   "神话典籍 / 民间传说"
-  ],
-  "films": [
-   "《西游记》影视 / 动画改编"
-  ],
-  "wiki": "https://baike.baidu.com/search?word=%E7%8C%AA%E5%85%AB%E6%88%92",
-  "bio": "中国神话(西游)体系，猪八戒（常态）。八戒武力，水军出身。",
-  "powers": [
-   "八戒武力",
-   "水军出身"
-  ],
-  "moves": [
-   "九齿钉耙"
-  ]
- },
- {
-  "tier": "T6",
   "rank": "64",
-  "name": "沙僧",
-  "system": "中国神话(西游)",
-  "version": "常态",
-  "ability": "流沙河武将，降妖宝杖",
-  "peer": "",
-  "note": "",
-  "av": "avatar/T6_6_沙僧.jpeg",
-  "ty": "",
-  "score": {
-   "pow": 28,
-   "spe": 24,
-   "dur": 28,
-   "enr": 26,
-   "int": 26,
-   "real": 20,
-   "total": 13,
-   "uncapped": false
-  },
-  "rels": [],
-  "missingRels": [],
-  "story": "常态。流沙河武将，降妖宝杖",
-  "comics": [
-   "神话典籍 / 民间传说"
-  ],
-  "films": [
-   "《西游记》影视 / 动画改编"
-  ],
-  "wiki": "https://baike.baidu.com/search?word=%E6%B2%99%E5%83%A7",
-  "bio": "中国神话(西游)体系，沙僧（常态）。流沙河武将，降妖宝杖。",
-  "powers": [
-   "流沙河武将",
-   "降妖宝杖"
-  ],
-  "moves": [
-   "降妖宝杖"
-  ]
- },
- {
-  "tier": "T6",
-  "rank": "65",
-  "name": "白龙马",
-  "system": "中国神话(西游)",
-  "version": "常态",
-  "ability": "玉龙化身，驮行+武力",
-  "peer": "",
-  "note": "",
-  "av": "avatar/T6_6_白龙马.jpeg",
-  "ty": "",
-  "score": {
-   "pow": 26,
-   "spe": 28,
-   "dur": 26,
-   "enr": 24,
-   "int": 22,
-   "real": 22,
-   "total": 13,
-   "uncapped": false
-  },
-  "rels": [],
-  "missingRels": [],
-  "story": "常态。玉龙化身，驮行+武力",
-  "comics": [
-   "神话典籍 / 民间传说"
-  ],
-  "films": [
-   "《西游记》影视 / 动画改编"
-  ],
-  "wiki": "https://baike.baidu.com/search?word=%E7%99%BD%E9%BE%99%E9%A9%AC",
-  "bio": "中国神话(西游)体系，白龙马（常态）。玉龙化身，驮行+武力。",
-  "powers": [
-   "玉龙化身",
-   "驮行+武力"
-  ],
-  "moves": [
-   "白龙冲撞"
-  ]
- },
- {
-  "tier": "T6",
-  "rank": "66",
   "name": "战争机器 War Machine（Rhodey）",
   "system": "Marvel",
   "version": "重火力军用装甲",
@@ -9597,7 +9597,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "67",
+  "rank": "65",
   "name": "杰诺斯 Genos",
   "system": "日漫(一拳超人)",
   "version": "改造人·生化机械身躯",
@@ -9644,7 +9644,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "68",
+  "rank": "66",
   "name": "救援装甲 Rescue（Pepper Potts）",
   "system": "Marvel",
   "version": "救援型装甲",
@@ -9688,7 +9688,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "69",
+  "rank": "67",
   "name": "铁心 Ironheart（Riri Williams）",
   "system": "Marvel",
   "version": "二代钢铁侠",
@@ -9732,7 +9732,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "70",
+  "rank": "68",
   "name": "铁霸王 Iron Monger（Obadiah Stane）",
   "system": "Marvel",
   "version": "初代反派装甲",
@@ -9775,7 +9775,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "71",
+  "rank": "69",
   "name": "钢铁爱国者 Iron Patriot（Norman Osborn）",
   "system": "Marvel",
   "version": "美队配色重型装甲",
@@ -9818,7 +9818,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "72",
+  "rank": "70",
   "name": "绯红机甲 Crimson Dynamo",
   "system": "Marvel",
   "version": "苏联能量装甲",
@@ -9859,7 +9859,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "73",
+  "rank": "71",
   "name": "钛甲人 Titanium Man",
   "system": "Marvel",
   "version": "苏联重装装甲",
@@ -9900,7 +9900,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "74",
+  "rank": "72",
   "name": "天庭天兵头领",
   "system": "中国神话",
   "version": "常规",
@@ -9937,7 +9937,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "75",
+  "rank": "73",
   "name": "声波 Soundwave",
   "system": "变形金刚",
   "version": "霸天虎 · 情报官",

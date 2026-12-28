@@ -4844,6 +4844,46 @@ const RANK_DATA=[
  {
   "tier": "T4",
   "rank": "35",
+  "name": "Sentry 哨兵",
+  "system": "Marvel",
+  "version": "常态",
+  "ability": "百万恒星之力，反转人格，近乎无敌",
+  "peer": "",
+  "note": "对位 Pucci/DIO 天堂态尾。百万恒星之力＋分子操控，与战争浩克战平、一击撕裂战神阿瑞斯、摧毁仙宫；人格不稳定（Void）是其唯一硬限，故不入 T4 顶段",
+  "av": "avatar/T4_6_Sentry-哨兵.jpeg",
+  "ty": "toy/T4_6_Sentry-哨兵-toy.jpeg",
+  "score": {
+   "pow": 84,
+   "spe": 86,
+   "dur": 88,
+   "enr": 92,
+   "int": 56,
+   "real": 62,
+   "total": 1500,
+   "uncapped": false
+  },
+  "rels": [],
+  "missingRels": [],
+  "story": "常态。百万恒星之力（百万个爆发太阳的能量）、分子与能量操控、超光速飞行、精神能力；负面人格 Void。战绩：与战争浩克打平、一击撕裂战神阿瑞斯、围城战摧毁仙宫、秒杀屠杀等。",
+  "comics": [
+   "Marvel 漫画原作"
+  ],
+  "films": [],
+  "wiki": "https://marvel.fandom.com/wiki/Special:Search?search=Sentry",
+  "bio": "Marvel 体系，哨兵（Sentry / Robert Reynolds，常态）。设定核心：血清注入后拥有\"百万个爆发太阳\"的能量规模，可分子级重写物质、能量投射、以超光速飞行，肉身在宇宙环境无损；负面人格 Void 与其共享力量，人格崩解时无差别破坏。战绩：与战争浩克对轰打成平手；一击撕裂战神阿瑞斯；围城（Siege）中单人摧毁仙宫主体；随手秒杀屠杀、牌皇级对手。上限：能量规模恒星系级，但缺现实改写与规则层面手段，精神状态是最大变量——故落在 T4 档6，位于行星级（Spawn 常态 1000）之上、天堂态/时间系（Pucci、DIO 天堂）之下。",
+  "powers": [
+   "百万恒星之力",
+   "反转人格",
+   "近乎无敌"
+  ],
+  "moves": [
+   "虚无（Void）释放",
+   "百万恒星爆发"
+  ]
+ },
+ {
+  "tier": "T4",
+  "rank": "36",
   "name": "The World Over Heaven DIO",
   "system": "日漫(JoJo 游戏)",
   "version": "天堂游戏态",
@@ -4883,7 +4923,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "36",
+  "rank": "37",
   "name": "Star Platinum: The World 承太郎",
   "system": "日漫(JoJo)",
   "version": "峰值",
@@ -4924,7 +4964,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "37",
+  "rank": "38",
   "name": "The World DIO",
   "system": "日漫(JoJo)",
   "version": "吸血鬼+时停",
@@ -4963,7 +5003,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "38",
+  "rank": "39",
   "name": "Tusk Act 4 Johnny",
   "system": "日漫(JoJo)",
   "version": "回旋终极态",
@@ -5004,7 +5044,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "39",
+  "rank": "40",
   "name": "D4C Love Train Valentine",
   "system": "日漫(JoJo)",
   "version": "幸运转移态",
@@ -5044,7 +5084,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "40",
+  "rank": "41",
   "name": "二郎神杨戬",
   "system": "中国神话",
   "version": "峰值",
@@ -5084,7 +5124,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "41",
+  "rank": "42",
   "name": "孙悟空(大闹天宫态)",
   "system": "中国神话(西游)",
   "version": "大闹天宫",
@@ -5126,7 +5166,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "42",
+  "rank": "43",
   "name": "哪吒",
   "system": "中国神话",
   "version": "莲花化身",
@@ -5167,7 +5207,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "43",
+  "rank": "44",
   "name": "牛魔王",
   "system": "中国神话(西游)",
   "version": "妖王",
@@ -5207,7 +5247,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "44",
+  "rank": "45",
   "name": "Spawn 常态 (Al Simmons)",
   "system": "Image Comics",
   "version": "Hellspawn 常态",
@@ -5248,7 +5288,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "45",
+  "rank": "46",
   "name": "九灵元圣",
   "system": "中国神话(西游)",
   "version": "九头狮子",
@@ -5289,46 +5329,6 @@ const RANK_DATA=[
  {
   "tier": "T5",
   "rank": "1",
-  "name": "Sentry 哨兵",
-  "system": "Marvel",
-  "version": "常态",
-  "ability": "百万恒星之力，反转人格，近乎无敌",
-  "peer": "",
-  "note": "",
-  "av": "avatar/T5_1_Sentry-哨兵.jpeg",
-  "ty": "toy/T5_1_Sentry-哨兵-toy.jpeg",
-  "score": {
-   "pow": 56,
-   "spe": 44,
-   "dur": 44,
-   "enr": 54,
-   "int": 44,
-   "real": 44,
-   "total": 600,
-   "uncapped": false
-  },
-  "rels": [],
-  "missingRels": [],
-  "story": "常态。百万恒星之力，反转人格，近乎无敌",
-  "comics": [
-   "Marvel 漫画原作"
-  ],
-  "films": [],
-  "wiki": "https://marvel.fandom.com/wiki/Special:Search?search=Sentry",
-  "bio": "Marvel体系，Sentry 哨兵（常态）。百万恒星之力，反转人格，近乎无敌。",
-  "powers": [
-   "百万恒星之力",
-   "反转人格",
-   "近乎无敌"
-  ],
-  "moves": [
-   "虚无（Void）释放",
-   "百万恒星爆发"
-  ]
- },
- {
-  "tier": "T5",
-  "rank": "2",
   "name": "War Hulk 战争浩克",
   "system": "Marvel",
   "version": "战争态",
@@ -5366,7 +5366,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "3",
+  "rank": "2",
   "name": "Blue Marvel",
   "system": "Marvel",
   "version": "常态",
@@ -5404,7 +5404,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "4",
+  "rank": "3",
   "name": "Hercules 海格力斯",
   "system": "Marvel",
   "version": "常态",
@@ -5442,7 +5442,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "5",
+  "rank": "4",
   "name": "惊破天 Galvatron",
   "system": "变形金刚",
   "version": "霸天虎 · 威震天强化/重生态",
@@ -5484,7 +5484,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "6",
+  "rank": "5",
   "name": "Sue Storm 峰值",
   "system": "Marvel",
   "version": "力场全开",
@@ -5521,7 +5521,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "7",
+  "rank": "6",
   "name": "Collector 收集者",
   "system": "Marvel",
   "version": "宇宙长老",
@@ -5558,7 +5558,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "8",
+  "rank": "7",
   "name": "Binary Carol",
   "system": "Marvel",
   "version": "Binary 态",
@@ -5598,7 +5598,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "9",
+  "rank": "8",
   "name": "Count Nefaria 离子化",
   "system": "Marvel",
   "version": "离子常态",
@@ -5681,11 +5681,11 @@ const RANK_DATA=[
    "黑龙·天",
    "天"
   ],
-  "rank": "10"
+  "rank": "9"
  },
  {
   "tier": "T5",
-  "rank": "11",
+  "rank": "10",
   "name": "Ronan the Accuser",
   "system": "Marvel",
   "version": "漫画常态",
@@ -5722,7 +5722,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "12",
+  "rank": "11",
   "name": "Xemnu",
   "system": "Marvel",
   "version": "常态",
@@ -5759,7 +5759,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "13",
+  "rank": "12",
   "name": "Stryfe",
   "system": "Marvel",
   "version": "常态",
@@ -5797,7 +5797,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "14",
+  "rank": "13",
   "name": "Human Torch Johnny",
   "system": "Marvel",
   "version": "全开火焰",
@@ -5834,7 +5834,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "15",
+  "rank": "14",
   "name": "Ikaris",
   "system": "Marvel 永恒族",
   "version": "常态",
@@ -5873,7 +5873,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "16",
+  "rank": "15",
   "name": "Gilgamesh",
   "system": "Marvel 永恒族",
   "version": "常态",
@@ -5913,7 +5913,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "17",
+  "rank": "16",
   "name": "Iceman 全开",
   "system": "Marvel",
   "version": "Omega 全开",
@@ -5950,7 +5950,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "18",
+  "rank": "17",
   "name": "High Evolutionary 常态",
   "system": "Marvel",
   "version": "常态",
@@ -5987,7 +5987,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "19",
+  "rank": "18",
   "name": "补天士 Rodimus Prime",
   "system": "变形金刚",
   "version": "汽车人 · Matrix 继承者",
@@ -6026,7 +6026,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "20",
+  "rank": "19",
   "name": "钢锁 Grimlock",
   "system": "变形金刚",
   "version": "机器恐龙 · 恐龙首领",
@@ -6069,7 +6069,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "21",
+  "rank": "20",
   "name": "峰值超人 Superman",
   "system": "DC",
   "version": "黄金时代/峰值",
@@ -6110,7 +6110,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "22",
+  "rank": "21",
   "name": "Doomsday",
   "system": "DC",
   "version": "常态",
@@ -6150,7 +6150,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "23",
+  "rank": "22",
   "name": "Shazam",
   "system": "DC",
   "version": "常态",
@@ -6190,7 +6190,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "24",
+  "rank": "23",
   "name": "MUI Goku",
   "system": "日漫(龙珠超)",
   "version": "自在极意",
@@ -6232,7 +6232,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "25",
+  "rank": "24",
   "name": "Gojo Satoru",
   "system": "日漫(咒术回战)",
   "version": "巅峰",
@@ -6284,7 +6284,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "26",
+  "rank": "25",
   "name": "Ryomen Sukuna 宿傩",
   "system": "日漫(咒术回战)",
   "version": "咒王",
@@ -6325,7 +6325,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "27",
+  "rank": "26",
   "name": "Vegeta ego",
   "system": "日漫(龙珠超)",
   "version": "自我极意",
@@ -6366,7 +6366,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "28",
+  "rank": "27",
   "name": "Monkey D. Luffy Gear 5",
   "aka": [
    "路飞",
@@ -6413,7 +6413,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "29",
+  "rank": "28",
   "name": "Naruto/Sasuke 峰值",
   "system": "日漫(Naruto)",
   "version": "终局",
@@ -6453,7 +6453,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "30",
+  "rank": "29",
   "name": "Gon Freecss",
   "aka": [
    "小杰",
@@ -6503,7 +6503,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "31",
+  "rank": "30",
   "name": "Ichigo 终解",
   "system": "日漫(Bleach)",
   "version": "终态",
@@ -6543,7 +6543,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "32",
+  "rank": "31",
   "name": "冲云霄 Predaking",
   "system": "变形金刚",
   "version": "巨狰狞 · 组合金刚",
@@ -6584,7 +6584,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "33",
+  "rank": "32",
   "name": "Wonder of U 透龙",
   "system": "日漫(JoJo)",
   "version": "替身常态",
@@ -6624,7 +6624,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "34",
+  "rank": "33",
   "name": "Weather Report",
   "system": "日漫(JoJo)",
   "version": "替身常态",
@@ -6663,7 +6663,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "35",
+  "rank": "34",
   "name": "猪八戒",
   "system": "中国神话(西游)",
   "version": "常态",
@@ -6703,7 +6703,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "36",
+  "rank": "35",
   "name": "Killer Queen / BtD",
   "system": "日漫(JoJo)",
   "version": "Kira 态",
@@ -6743,7 +6743,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "37",
+  "rank": "36",
   "name": "沙僧",
   "system": "中国神话(西游)",
   "version": "常态",
@@ -6783,7 +6783,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "38",
+  "rank": "37",
   "name": "King Crimson Diavolo",
   "system": "日漫(JoJo)",
   "version": "替身常态",
@@ -6823,7 +6823,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "39",
+  "rank": "38",
   "name": "计算王 Computron",
   "system": "变形金刚",
   "version": "神风队 · 组合金刚·智慧型",
@@ -6862,7 +6862,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "40",
+  "rank": "39",
   "name": "钢铁侠 Tony Stark 峰值",
   "system": "Marvel",
   "version": "巅峰·纳米战甲",
@@ -6910,7 +6910,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "41",
+  "rank": "40",
   "name": "反浩克装甲 Hulkbuster",
   "system": "Marvel",
   "version": "重装·反浩克机甲",
@@ -6955,7 +6955,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "42",
+  "rank": "41",
   "name": "满大人 Mandarin（漫画峰值）",
   "system": "Marvel",
   "version": "反派·十环秘术",
@@ -6997,7 +6997,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "43",
+  "rank": "42",
   "name": "非凡龙 Fin Fang Foom",
   "system": "Marvel",
   "version": "巨型龙族·外星",
@@ -7039,7 +7039,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "44",
+  "rank": "43",
   "name": "守护神 Defensor",
   "system": "变形金刚",
   "version": "机器卫兵 · 组合金刚·防御型",
@@ -7078,7 +7078,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "45",
+  "rank": "44",
   "name": "大无畏 Superion",
   "system": "变形金刚",
   "version": "飞行太保 · 组合金刚·空中型",

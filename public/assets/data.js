@@ -5143,7 +5143,7 @@ const RANK_DATA=[
   "version": "峰值",
   "ability": "七十三变、三尖两刃刀、哮天犬",
   "peer": "",
-  "note": "对位 Namor/惊奇队长尾",
+  "note": "对位 Namor/惊奇队长尾；与孙悟空三百合平手，靠金刚琢+细犬方擒",
   "av": "avatar/T4_7_二郎神杨戬.jpeg",
   "ty": "toy/T4_7_二郎神杨戬-toy.jpeg",
   "score": {
@@ -5178,12 +5178,54 @@ const RANK_DATA=[
  {
   "tier": "T4",
   "rank": "43",
+  "name": "孙悟空(大闹天宫态)",
+  "system": "中国神话(西游)",
+  "version": "大闹天宫",
+  "ability": "七十二变、筋斗云、金刚不坏、金箍棒",
+  "peer": "",
+  "note": "与二郎神三百合平手（靠老君金刚琢+细犬方被擒）；三十合败哪吒；取经常态另降 T6",
+  "av": "avatar/T4_7_孙悟空大闹天宫态.jpeg",
+  "ty": "",
+  "score": {
+   "pow": 58,
+   "spe": 60,
+   "dur": 60,
+   "enr": 46,
+   "int": 54,
+   "real": 44,
+   "total": 1100,
+   "uncapped": false
+  },
+  "rels": [],
+  "missingRels": [],
+  "story": "大闹天宫。七十二变、筋斗云、金刚不坏、金箍棒。与二郎神三百合平手，需太上老君金刚琢+细犬助攻方被擒；三十合击败哪吒。",
+  "comics": [
+   "神话典籍 / 民间传说"
+  ],
+  "films": [
+   "《西游记》影视 / 动画改编",
+   "《大圣归来》动画电影"
+  ],
+  "wiki": "https://baike.baidu.com/search?word=%E5%AD%99%E6%82%9F%E7%A9%BA(%E5%A4%A7%E9%97%B9%E5%A4%A9%E5%AE%AB%E6%80%81)",
+  "bio": "中国神话(西游)体系，孙悟空(大闹天宫态)（大闹天宫）。七十二变、筋斗云、金刚不坏、金箍棒。正史交手：三十合败哪吒；与二郎神杨戬三百合不分胜负，最终靠老君金刚琢砸头+细犬咬腿才被擒。闹天宫期十万天兵、九曜、四天王不能制，八卦炉四十九日反炼出火眼金睛——单界（天庭—四大部洲）天花板级。取经时期常态另按 T6 口径。",
+  "powers": [
+   "七十二变、筋斗云、金刚不坏、金箍棒"
+  ],
+  "moves": [
+   "七十二变",
+   "筋斗云",
+   "金刚不坏·金箍棒"
+  ]
+ },
+ {
+  "tier": "T4",
+  "rank": "44",
   "name": "哪吒",
   "system": "中国神话",
   "version": "莲花化身",
   "ability": "风火轮、三头六臂、乾坤圈",
   "peer": "",
-  "note": "对位惊奇女士/神奇先生",
+  "note": "对位惊奇女士/神奇先生；西游正史三十合败于孙悟空",
   "av": "avatar/T4_7_哪吒.jpeg",
   "ty": "",
   "score": {
@@ -5193,7 +5235,7 @@ const RANK_DATA=[
    "enr": 50,
    "int": 50,
    "real": 48,
-   "total": 1100,
+   "total": 1050,
    "uncapped": false
   },
   "rels": [],
@@ -5218,7 +5260,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "44",
+  "rank": "45",
   "name": "Spawn 常态 (Al Simmons)",
   "system": "Image Comics",
   "version": "Hellspawn 常态",
@@ -6661,48 +6703,6 @@ const RANK_DATA=[
  {
   "tier": "T5",
   "rank": "36",
-  "name": "孙悟空(大闹天宫态)",
-  "system": "中国神话(西游)",
-  "version": "大闹天宫",
-  "ability": "七十二变、筋斗云、金刚不坏、金箍棒",
-  "peer": "",
-  "note": "取经常态降 T6 头",
-  "av": "avatar/T5_6_孙悟空大闹天宫态.jpeg",
-  "ty": "",
-  "score": {
-   "pow": 44,
-   "spe": 44,
-   "dur": 54,
-   "enr": 44,
-   "int": 44,
-   "real": 44,
-   "total": 140,
-   "uncapped": false
-  },
-  "rels": [],
-  "missingRels": [],
-  "story": "大闹天宫。七十二变、筋斗云、金刚不坏、金箍棒",
-  "comics": [
-   "神话典籍 / 民间传说"
-  ],
-  "films": [
-   "《西游记》影视 / 动画改编",
-   "《大圣归来》动画电影"
-  ],
-  "wiki": "https://baike.baidu.com/search?word=%E5%AD%99%E6%82%9F%E7%A9%BA(%E5%A4%A7%E9%97%B9%E5%A4%A9%E5%AE%AB%E6%80%81)",
-  "bio": "中国神话(西游)体系，孙悟空(大闹天宫态)（大闹天宫）。七十二变、筋斗云、金刚不坏、金箍棒。备注：取经常态降 T6 头。",
-  "powers": [
-   "七十二变、筋斗云、金刚不坏、金箍棒"
-  ],
-  "moves": [
-   "七十二变",
-   "筋斗云",
-   "金刚不坏·金箍棒"
-  ]
- },
- {
-  "tier": "T5",
-  "rank": "37",
   "name": "牛魔王",
   "system": "中国神话(西游)",
   "version": "妖王",
@@ -6742,7 +6742,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "38",
+  "rank": "37",
   "name": "九灵元圣",
   "system": "中国神话(西游)",
   "version": "九头狮子",
@@ -6782,7 +6782,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "39",
+  "rank": "38",
   "name": "钢铁侠 Tony Stark 峰值",
   "system": "Marvel",
   "version": "巅峰·纳米战甲",
@@ -6830,7 +6830,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "40",
+  "rank": "39",
   "name": "反浩克装甲 Hulkbuster",
   "system": "Marvel",
   "version": "重装·反浩克机甲",
@@ -6875,7 +6875,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "41",
+  "rank": "40",
   "name": "满大人 Mandarin（漫画峰值）",
   "system": "Marvel",
   "version": "反派·十环秘术",
@@ -6917,7 +6917,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "42",
+  "rank": "41",
   "name": "非凡龙 Fin Fang Foom",
   "system": "Marvel",
   "version": "巨型龙族·外星",
@@ -6959,7 +6959,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "43",
+  "rank": "42",
   "name": "守护神 Defensor",
   "system": "变形金刚",
   "version": "机器卫兵 · 组合金刚·防御型",
@@ -6998,7 +6998,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "44",
+  "rank": "43",
   "name": "大无畏 Superion",
   "system": "变形金刚",
   "version": "飞行太保 · 组合金刚·空中型",

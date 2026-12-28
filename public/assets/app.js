@@ -8,7 +8,7 @@ const count = document.getElementById('count');
 const modal = document.getElementById('modal');
 const modalBody = document.getElementById('modalBody');
 const toast = document.getElementById('toast');
-const VERSION = 'v1.8.0';
+const VERSION = 'v1.8.1';
 const homeBtn = document.getElementById('homeBtn');
 const backTop = document.getElementById('backTop');
 
@@ -137,6 +137,7 @@ const I18N = {
     confLow: '设定依据不足，档位为参考推断',
     genBio: 'AI 生成档案',
     addedToast: '已把「{n}」加入排行榜，按梯队归入对应档位',
+  mergedToast: '「{n}」已在榜，已合并为同一条记录，不再新增重复行',
     genAbstractAdd: '作为创意角色加入',
     moves: '招式 / 绝招',
     edit: '✏ 编辑',
@@ -276,6 +277,7 @@ const I18N = {
     confLow: 'Thin evidence; tier is a reference estimate',
     genBio: 'AI-generated profile',
     addedToast: 'Added “{n}” to the ranking in its tier band',
+  mergedToast: '“{n}” is already ranked — merged into the existing entry, no duplicate added',
     genAbstractAdd: 'Add as original concept',
     moves: 'Signature moves / ultimates',
     edit: '✏ Edit',
@@ -325,6 +327,13 @@ let genError=null;           // 上次生成失败的检索词
 
 // 本地持久化：用户主动加入排行榜的自定义角色（静态站无法回写 data.js，存 localStorage）
 const BUILTIN = JSON.parse(JSON.stringify(RANK_DATA));
+function normName(v){return String(v||'').toLowerCase().replace(/[\s\u00b7\u30fb\-_/\\()（）\[\]【】,，.。'’"“”]+/g,'');}
+const ALIAS_MAP=(()=>{
+  const m=new Map();
+  BUILTIN.forEach(b=>{ [b.name,...(b.aka||[])].forEach(k=>{const n=normName(k); if(n&&!m.has(n)) m.set(n,b.name);}); });
+  return m;
+})();
+function canonicalName(v){ return ALIAS_MAP.get(normName(v))||null; }
 function loadCustom(){
   try{ return JSON.parse(localStorage.getItem('mr_custom')||'[]'); }catch(e){ return []; }
 }
@@ -333,7 +342,18 @@ function loadOver(){ try{ return JSON.parse(localStorage.getItem('mr_overrides')
 function saveOver(o){ localStorage.setItem('mr_overrides', JSON.stringify(o)); }
 function loadHidden(){ try{ return JSON.parse(localStorage.getItem('mr_hidden')||'[]'); }catch(e){ return []; } }
 function saveHidden(h){ localStorage.setItem('mr_hidden', JSON.stringify(h)); }
-loadCustom().forEach(r=>{ if(r && r.name) RANK_DATA.push(r); });
+(function loadCustomDedup(){
+  const raw=loadCustom(), seen=new Set();
+  BUILTIN.forEach(b=>{ seen.add(normName(b.name)); (b.aka||[]).forEach(a=>seen.add(normName(a))); });
+  const kept=[];
+  raw.forEach(r=>{
+    if(!r||!r.name) return;
+    const k=normName(r.name);
+    if(!k||seen.has(k)) return;
+    seen.add(k); kept.push(r); RANK_DATA.push(r);
+  });
+  if(kept.length!==raw.length) saveCustom(kept);
+})();
 
 function isBuiltin(name){ return BUILTIN.some(b=>b.name===name); }
 function getRecord(name){ return RANK_DATA.find(r=>r.name===name); }
@@ -396,7 +416,7 @@ function fmtPower(r){const sc=r.score||r;return sc.uncapped?'∞':'×'+Number(sc
 function fmtAxis(v){return v==null?'–':Number(v).toFixed(1);}
 let HIDDEN = loadHidden();
 function isHidden(name){ return HIDDEN.includes(name); }
-function bust(src){return src?src+(src.includes('?')?'&':'?')+'v=20261229c':src;}
+function bust(src){return src?src+(src.includes('?')?'&':'?')+'v=20261229d':src;}
 function avatarHtml(r, cls){
   const src=bust(r.av||'');
   const eager=/cmp-av|modal-av/.test(cls);
@@ -619,7 +639,7 @@ function scheduleGenerate(term){
 }
 async function generateProfile(term){
   const t=term.toLowerCase();
-  if(RANK_DATA.find(r=>r.name===term || (r.aka||[]).some(a=>String(a).toLowerCase()===t))) return;
+  if(RANK_DATA.find(r=>normName(r.name)===normName(term) || (r.aka||[]).some(a=>normName(a)===normName(term)))) return;
   const reqId=++genReq;
   genPending={term,reqId}; genError=null;
   renderGenLoading(term);
@@ -643,6 +663,14 @@ function addToBoard(term){
   delete cleanRec._sources;
   cleanRec.rank='';
   if(!TIER_ORDER.includes(cleanRec.tier)) cleanRec.tier='T7';
+  const canon=canonicalName(cleanRec.name)||canonicalName(term);
+  if(canon){
+    genChars.delete(term);
+    rebuildIndex(); render();
+    showToast(t('mergedToast',{n:canon}));
+    openDetail(canon);
+    return;
+  }
   RANK_DATA.push(cleanRec);
   const custom=loadCustom(); custom.push(cleanRec); saveCustom(custom);
   genChars.delete(term);

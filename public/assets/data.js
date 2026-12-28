@@ -2066,45 +2066,6 @@ const RANK_DATA=[
  {
   "tier": "T3",
   "rank": "2",
-  "name": "第一天元 Prima Prime",
-  "system": "变形金刚",
-  "version": "十三天元 · 十三天元领袖",
-  "ability": "最早的天元之一，持领导模块传承，十三天元的首席",
-  "peer": "对位事件级创世副手",
-  "note": "",
-  "av": "avatar/T3_2_Prima-Prime.jpeg",
-  "ty": "",
-  "score": {
-   "pow": 66,
-   "spe": 64,
-   "dur": 66,
-   "enr": 64,
-   "int": 68,
-   "real": 62,
-   "total": 840000,
-   "uncapped": false
-  },
-  "rels": [],
-  "missingRels": [
-   "事件级创世副手"
-  ],
-  "story": "十三天元 · 十三天元领袖。最早的天元之一，持领导模块传承，十三天元的首席",
-  "comics": [
-   "变形金刚 G1 动画 / IDW 漫画原作"
-  ],
-  "films": [],
-  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=Prima%20Prime",
-  "bio": "变形金刚体系，第一天元 Prima Prime（十三天元 · 十三天元领袖）。最早的天元之一，持领导模块传承，十三天元的首席。在本榜中，对位事件级创世副手。",
-  "powers": [
-   "最早的天元之一",
-   "持领导模块传承",
-   "十三天元的首席"
-  ],
-  "moves": []
- },
- {
-  "tier": "T3",
-  "rank": "3",
   "name": "Infinity Ultron",
   "system": "Marvel What If",
   "version": "六宝石 Ultron",
@@ -2146,47 +2107,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T3",
-  "rank": "4",
-  "name": "堕落金刚 Megatronus Prime",
-  "system": "变形金刚",
-  "version": "十三天元/叛离 · 叛离天元",
-  "ability": "十三天元中最强战士之一，背叛火种原则，拥有跨空间毁灭能力",
-  "peer": "对位堕落/叛神级",
-  "note": "The Fallen",
-  "av": "avatar/T3_4_Megatronus-Prime.jpeg",
-  "ty": "",
-  "score": {
-   "pow": 66,
-   "spe": 66,
-   "dur": 66,
-   "enr": 66,
-   "int": 66,
-   "real": 80,
-   "total": 720000,
-   "uncapped": false
-  },
-  "rels": [],
-  "missingRels": [
-   "堕落",
-   "叛神级"
-  ],
-  "story": "十三天元/叛离 · 叛离天元。十三天元中最强战士之一，背叛火种原则，拥有跨空间毁灭能力",
-  "comics": [
-   "变形金刚 G1 动画 / IDW 漫画原作"
-  ],
-  "films": [],
-  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=Megatronus%20Prime",
-  "bio": "变形金刚体系，堕落金刚 Megatronus Prime（十三天元/叛离 · 叛离天元）。十三天元中最强战士之一，背叛火种原则，拥有跨空间毁灭能力。在本榜中，对位堕落/叛神级。备注：The Fallen。",
-  "powers": [
-   "十三天元中最强战士之一",
-   "背叛火种原则",
-   "拥有跨空间毁灭能力"
-  ],
-  "moves": []
- },
- {
-  "tier": "T3",
-  "rank": "5",
+  "rank": "3",
   "name": "峰值 Wanda 绯红女巫",
   "system": "Marvel",
   "version": "混沌魔法全开",
@@ -2223,7 +2144,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T3",
-  "rank": "6",
+  "rank": "4",
   "name": "Saitama 埼玉",
   "system": "日漫(一拳超人)",
   "version": "正史峰值（作者宣言无限）",
@@ -2268,7 +2189,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T3",
-  "rank": "7",
+  "rank": "5",
   "name": "Onslaught",
   "system": "Marvel",
   "version": "X 教授+万磁王意识融合",
@@ -2306,7 +2227,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T3",
-  "rank": "8",
+  "rank": "6",
   "name": "黑凤凰 Phoenix Force",
   "system": "Marvel",
   "version": "全开凤凰",
@@ -2344,7 +2265,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T3",
-  "rank": "9",
+  "rank": "7",
   "name": "Knull",
   "system": "Marvel",
   "version": "共生体之神",
@@ -2429,11 +2350,11 @@ const RANK_DATA=[
    "王麻子",
    "天逆珠"
   ],
-  "rank": "10"
+  "rank": "8"
  },
  {
   "tier": "T3",
-  "rank": "11",
+  "rank": "9",
   "name": "贺平生",
   "system": "国漫(聚宝仙盆)",
   "version": "封号神帝 / 鸿蒙道体",
@@ -2486,7 +2407,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T3",
-  "rank": "12",
+  "rank": "10",
   "name": "Captain Universe 附身蜘蛛侠",
   "system": "Marvel",
   "version": "Uni-Power 附身",
@@ -2521,43 +2442,6 @@ const RANK_DATA=[
   "moves": [
    "宇宙能量附身赋能"
   ]
- },
- {
-  "tier": "T3",
-  "rank": "13",
-  "name": "引天行 Vector Prime",
-  "system": "变形金刚",
-  "version": "十三天元 · 时空守护者",
-  "ability": "执掌时空与记忆的天元，可穿越时间线，守护天元遗产",
-  "peer": "",
-  "note": "",
-  "av": "avatar/T3_10_Vector-Prime.jpeg",
-  "ty": "",
-  "score": {
-   "pow": 66,
-   "spe": 66,
-   "dur": 66,
-   "enr": 66,
-   "int": 66,
-   "real": 80,
-   "total": 470000,
-   "uncapped": false
-  },
-  "rels": [],
-  "missingRels": [],
-  "story": "十三天元 · 时空守护者。执掌时空与记忆的天元，可穿越时间线，守护天元遗产",
-  "comics": [
-   "变形金刚 G1 动画 / IDW 漫画原作"
-  ],
-  "films": [],
-  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=Vector%20Prime",
-  "bio": "变形金刚体系，引天行 Vector Prime（十三天元 · 时空守护者）。执掌时空与记忆的天元，可穿越时间线，守护天元遗产。",
-  "powers": [
-   "执掌时空与记忆的天元",
-   "可穿越时间线",
-   "守护天元遗产"
-  ],
-  "moves": []
  },
  {
   "tier": "T3",
@@ -2606,48 +2490,11 @@ const RANK_DATA=[
    "狠人大帝",
    "狠人"
   ],
-  "rank": "14"
+  "rank": "11"
  },
  {
   "tier": "T3",
-  "rank": "15",
-  "name": "索拉斯天元 Solus Prime",
-  "system": "变形金刚",
-  "version": "十三天元 · 锻造者",
-  "ability": "十三天元中的锻造者，铸出神兵利器，力量转化为创造",
-  "peer": "",
-  "note": "",
-  "av": "avatar/T3_11_Solus-Prime.jpeg",
-  "ty": "",
-  "score": {
-   "pow": 78,
-   "spe": 66,
-   "dur": 66,
-   "enr": 66,
-   "int": 66,
-   "real": 66,
-   "total": 430000,
-   "uncapped": false
-  },
-  "rels": [],
-  "missingRels": [],
-  "story": "十三天元 · 锻造者。十三天元中的锻造者，铸出神兵利器，力量转化为创造",
-  "comics": [
-   "变形金刚 G1 动画 / IDW 漫画原作"
-  ],
-  "films": [],
-  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=Solus%20Prime",
-  "bio": "变形金刚体系，索拉斯天元 Solus Prime（十三天元 · 锻造者）。十三天元中的锻造者，铸出神兵利器，力量转化为创造。",
-  "powers": [
-   "十三天元中的锻造者",
-   "铸出神兵利器",
-   "力量转化为创造"
-  ],
-  "moves": []
- },
- {
-  "tier": "T3",
-  "rank": "16",
+  "rank": "12",
   "name": "Watcher Uatu",
   "system": "Marvel",
   "version": "常态",
@@ -2687,39 +2534,40 @@ const RANK_DATA=[
  },
  {
   "tier": "T3",
-  "rank": "17",
-  "name": "奈克萨斯天元 Nexus Prime",
+  "rank": "13",
+  "name": "第一天元 Prima Prime",
   "system": "变形金刚",
-  "version": "十三天元 · 组合联结者",
-  "ability": "首个建立组合金刚联结的天元，拆分/合体权柄",
-  "peer": "Throne of the Primes 套装 Prime Master",
-  "note": "",
-  "av": "avatar/T3_13_Nexus-Prime.jpeg",
+  "version": "十三天元 · 十三天元领袖",
+  "ability": "最早的天元之一，持领导模块传承，十三天元的首席",
+  "peer": "对位事件级创世副手",
+  "note": "量级压缩：原 840,000 高于黑凤凰 580000／Knull 540000（宇宙级实体），属跨多元宇宙虚高；天元是 Primus 分裂出的神族、单宇宙级造物，故压到 360000，全组落在 T3 中段、宇宙实体之下",
+  "av": "avatar/T3_2_Prima-Prime.jpeg",
   "ty": "",
   "score": {
-   "pow": 66,
-   "spe": 66,
-   "dur": 66,
-   "enr": 66,
-   "int": 66,
-   "real": 80,
-   "total": 370000,
+   "pow": 62,
+   "spe": 60,
+   "dur": 62,
+   "enr": 60,
+   "int": 68,
+   "real": 62,
+   "total": 360000,
    "uncapped": false
   },
   "rels": [],
   "missingRels": [
-   "Throne of the Primes 套装 Prime Master"
+   "事件级创世副手"
   ],
-  "story": "十三天元 · 组合联结者。首个建立组合金刚联结的天元，拆分/合体权柄",
+  "story": "十三天元 · 十三天元领袖。最早的天元之一，持领导模块传承，十三天元的首席",
   "comics": [
    "变形金刚 G1 动画 / IDW 漫画原作"
   ],
   "films": [],
-  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=Nexus%20Prime",
-  "bio": "变形金刚体系，奈克萨斯天元 Nexus Prime（十三天元 · 组合联结者）。首个建立组合金刚联结的天元，拆分/合体权柄。在本榜中，Throne of the Primes 套装 Prime Master。",
+  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=Prima%20Prime",
+  "bio": "变形金刚体系，第一天元 Prima Prime（十三天元 · 十三天元领袖）。最早的天元之一，持领导模块传承，十三天元的首席。在本榜中，对位事件级创世副手。",
   "powers": [
-   "首个建立组合金刚联结的天元",
-   "拆分/合体权柄"
+   "最早的天元之一",
+   "持领导模块传承",
+   "十三天元的首席"
   ],
   "moves": []
  },
@@ -2772,11 +2620,11 @@ const RANK_DATA=[
    "韩跑跑",
    "韩老魔"
   ],
-  "rank": "18"
+  "rank": "14"
  },
  {
   "tier": "T3",
-  "rank": "19",
+  "rank": "15",
   "name": "Anti-Monitor",
   "system": "DC",
   "version": "常态",
@@ -2816,7 +2664,47 @@ const RANK_DATA=[
  },
  {
   "tier": "T3",
-  "rank": "20",
+  "rank": "16",
+  "name": "堕落金刚 Megatronus Prime",
+  "system": "变形金刚",
+  "version": "十三天元/叛离 · 叛离天元",
+  "ability": "十三天元中最强战士之一，背叛火种原则，拥有跨空间毁灭能力",
+  "peer": "对位堕落/叛神级",
+  "note": "量级压缩：原 720,000 高于黑凤凰 580000／Knull 540000（宇宙级实体），属跨多元宇宙虚高；天元是 Primus 分裂出的神族、单宇宙级造物，故压到 330000，全组落在 T3 中段、宇宙实体之下",
+  "av": "avatar/T3_4_Megatronus-Prime.jpeg",
+  "ty": "",
+  "score": {
+   "pow": 62,
+   "spe": 62,
+   "dur": 62,
+   "enr": 62,
+   "int": 66,
+   "real": 80,
+   "total": 330000,
+   "uncapped": false
+  },
+  "rels": [],
+  "missingRels": [
+   "堕落",
+   "叛神级"
+  ],
+  "story": "十三天元/叛离 · 叛离天元。十三天元中最强战士之一，背叛火种原则，拥有跨空间毁灭能力",
+  "comics": [
+   "变形金刚 G1 动画 / IDW 漫画原作"
+  ],
+  "films": [],
+  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=Megatronus%20Prime",
+  "bio": "变形金刚体系，堕落金刚 Megatronus Prime（十三天元/叛离 · 叛离天元）。十三天元中最强战士之一，背叛火种原则，拥有跨空间毁灭能力。在本榜中，对位堕落/叛神级。备注：The Fallen。",
+  "powers": [
+   "十三天元中最强战士之一",
+   "背叛火种原则",
+   "拥有跨空间毁灭能力"
+  ],
+  "moves": []
+ },
+ {
+  "tier": "T3",
+  "rank": "17",
   "name": "Doctor Manhattan",
   "system": "DC(守望者)",
   "version": "峰值",
@@ -2857,7 +2745,44 @@ const RANK_DATA=[
  },
  {
   "tier": "T3",
-  "rank": "21",
+  "rank": "18",
+  "name": "引天行 Vector Prime",
+  "system": "变形金刚",
+  "version": "十三天元 · 时空守护者",
+  "ability": "执掌时空与记忆的天元，可穿越时间线，守护天元遗产",
+  "peer": "",
+  "note": "量级压缩：原 470,000 高于黑凤凰 580000／Knull 540000（宇宙级实体），属跨多元宇宙虚高；天元是 Primus 分裂出的神族、单宇宙级造物，故压到 300000，全组落在 T3 中段、宇宙实体之下",
+  "av": "avatar/T3_10_Vector-Prime.jpeg",
+  "ty": "",
+  "score": {
+   "pow": 62,
+   "spe": 62,
+   "dur": 62,
+   "enr": 62,
+   "int": 66,
+   "real": 80,
+   "total": 300000,
+   "uncapped": false
+  },
+  "rels": [],
+  "missingRels": [],
+  "story": "十三天元 · 时空守护者。执掌时空与记忆的天元，可穿越时间线，守护天元遗产",
+  "comics": [
+   "变形金刚 G1 动画 / IDW 漫画原作"
+  ],
+  "films": [],
+  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=Vector%20Prime",
+  "bio": "变形金刚体系，引天行 Vector Prime（十三天元 · 时空守护者）。执掌时空与记忆的天元，可穿越时间线，守护天元遗产。",
+  "powers": [
+   "执掌时空与记忆的天元",
+   "可穿越时间线",
+   "守护天元遗产"
+  ],
+  "moves": []
+ },
+ {
+  "tier": "T3",
+  "rank": "19",
   "name": "Yhwach 友哈巴赫",
   "system": "日漫(Bleach)",
   "version": "巅峰",
@@ -2898,45 +2823,82 @@ const RANK_DATA=[
  },
  {
   "tier": "T3",
-  "rank": "22",
-  "name": "百变天元 Amalgamous Prime",
+  "rank": "20",
+  "name": "索拉斯天元 Solus Prime",
   "system": "变形金刚",
-  "version": "十三天元 · 变形形态始祖",
-  "ability": "掌握万千变形形态的始祖，变形能力源头",
-  "peer": "Throne of the Primes 套装 Prime Master",
-  "note": "",
-  "av": "avatar/T3_18_Amalgamous-Prime.jpeg",
+  "version": "十三天元 · 锻造者",
+  "ability": "十三天元中的锻造者，铸出神兵利器，力量转化为创造",
+  "peer": "",
+  "note": "量级压缩：原 430,000 高于黑凤凰 580000／Knull 540000（宇宙级实体），属跨多元宇宙虚高；天元是 Primus 分裂出的神族、单宇宙级造物，故压到 280000，全组落在 T3 中段、宇宙实体之下",
+  "av": "avatar/T3_11_Solus-Prime.jpeg",
   "ty": "",
   "score": {
-   "pow": 64,
-   "spe": 66,
-   "dur": 64,
+   "pow": 74,
+   "spe": 62,
+   "dur": 62,
    "enr": 62,
-   "int": 62,
-   "real": 64,
-   "total": 260000,
+   "int": 66,
+   "real": 66,
+   "total": 280000,
+   "uncapped": false
+  },
+  "rels": [],
+  "missingRels": [],
+  "story": "十三天元 · 锻造者。十三天元中的锻造者，铸出神兵利器，力量转化为创造",
+  "comics": [
+   "变形金刚 G1 动画 / IDW 漫画原作"
+  ],
+  "films": [],
+  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=Solus%20Prime",
+  "bio": "变形金刚体系，索拉斯天元 Solus Prime（十三天元 · 锻造者）。十三天元中的锻造者，铸出神兵利器，力量转化为创造。",
+  "powers": [
+   "十三天元中的锻造者",
+   "铸出神兵利器",
+   "力量转化为创造"
+  ],
+  "moves": []
+ },
+ {
+  "tier": "T3",
+  "rank": "21",
+  "name": "奈克萨斯天元 Nexus Prime",
+  "system": "变形金刚",
+  "version": "十三天元 · 组合联结者",
+  "ability": "首个建立组合金刚联结的天元，拆分/合体权柄",
+  "peer": "Throne of the Primes 套装 Prime Master",
+  "note": "量级压缩：原 370,000 高于黑凤凰 580000／Knull 540000（宇宙级实体），属跨多元宇宙虚高；天元是 Primus 分裂出的神族、单宇宙级造物，故压到 250000，全组落在 T3 中段、宇宙实体之下",
+  "av": "avatar/T3_13_Nexus-Prime.jpeg",
+  "ty": "",
+  "score": {
+   "pow": 62,
+   "spe": 62,
+   "dur": 62,
+   "enr": 62,
+   "int": 66,
+   "real": 80,
+   "total": 250000,
    "uncapped": false
   },
   "rels": [],
   "missingRels": [
    "Throne of the Primes 套装 Prime Master"
   ],
-  "story": "十三天元 · 变形形态始祖。掌握万千变形形态的始祖，变形能力源头",
+  "story": "十三天元 · 组合联结者。首个建立组合金刚联结的天元，拆分/合体权柄",
   "comics": [
    "变形金刚 G1 动画 / IDW 漫画原作"
   ],
   "films": [],
-  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=Amalgamous%20Prime",
-  "bio": "变形金刚体系，百变天元 Amalgamous Prime（十三天元 · 变形形态始祖）。掌握万千变形形态的始祖，变形能力源头。在本榜中，Throne of the Primes 套装 Prime Master。",
+  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=Nexus%20Prime",
+  "bio": "变形金刚体系，奈克萨斯天元 Nexus Prime（十三天元 · 组合联结者）。首个建立组合金刚联结的天元，拆分/合体权柄。在本榜中，Throne of the Primes 套装 Prime Master。",
   "powers": [
-   "掌握万千变形形态的始祖",
-   "变形能力源头"
+   "首个建立组合金刚联结的天元",
+   "拆分/合体权柄"
   ],
   "moves": []
  },
  {
   "tier": "T3",
-  "rank": "23",
+  "rank": "22",
   "name": "SI Simon 西蒙",
   "system": "日漫(天元突破)",
   "version": "宇宙级螺旋力",
@@ -2972,6 +2934,44 @@ const RANK_DATA=[
   "moves": [
    "概率实体化"
   ]
+ },
+ {
+  "tier": "T3",
+  "rank": "23",
+  "name": "百变天元 Amalgamous Prime",
+  "system": "变形金刚",
+  "version": "十三天元 · 变形形态始祖",
+  "ability": "掌握万千变形形态的始祖，变形能力源头",
+  "peer": "Throne of the Primes 套装 Prime Master",
+  "note": "量级压缩：原 260,000 高于黑凤凰 580000／Knull 540000（宇宙级实体），属跨多元宇宙虚高；天元是 Primus 分裂出的神族、单宇宙级造物，故压到 230000，全组落在 T3 中段、宇宙实体之下",
+  "av": "avatar/T3_18_Amalgamous-Prime.jpeg",
+  "ty": "",
+  "score": {
+   "pow": 60,
+   "spe": 62,
+   "dur": 60,
+   "enr": 58,
+   "int": 62,
+   "real": 64,
+   "total": 230000,
+   "uncapped": false
+  },
+  "rels": [],
+  "missingRels": [
+   "Throne of the Primes 套装 Prime Master"
+  ],
+  "story": "十三天元 · 变形形态始祖。掌握万千变形形态的始祖，变形能力源头",
+  "comics": [
+   "变形金刚 G1 动画 / IDW 漫画原作"
+  ],
+  "films": [],
+  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=Amalgamous%20Prime",
+  "bio": "变形金刚体系，百变天元 Amalgamous Prime（十三天元 · 变形形态始祖）。掌握万千变形形态的始祖，变形能力源头。在本榜中，Throne of the Primes 套装 Prime Master。",
+  "powers": [
+   "掌握万千变形形态的始祖",
+   "变形能力源头"
+  ],
+  "moves": []
  },
  {
   "tier": "T3",
@@ -3021,17 +3021,17 @@ const RANK_DATA=[
   "version": "十三天元 · 火种守护者",
   "ability": "守护火种与微型战士，火种力量的源头",
   "peer": "",
-  "note": "",
+  "note": "量级压缩：原 210,000 高于黑凤凰 580000／Knull 540000（宇宙级实体），属跨多元宇宙虚高；天元是 Primus 分裂出的神族、单宇宙级造物，故压到 200000，全组落在 T3 中段、宇宙实体之下",
   "av": "avatar/T3_21_Micronus-Prime.jpeg",
   "ty": "",
   "score": {
-   "pow": 78,
-   "spe": 66,
-   "dur": 66,
-   "enr": 66,
+   "pow": 74,
+   "spe": 62,
+   "dur": 62,
+   "enr": 62,
    "int": 66,
    "real": 66,
-   "total": 210000,
+   "total": 200000,
    "uncapped": false
   },
   "rels": [],
@@ -3102,17 +3102,17 @@ const RANK_DATA=[
   "version": "十三天元 · 炼金学者",
   "ability": "精通元素转化与科技的天元",
   "peer": "",
-  "note": "",
+  "note": "量级压缩：原 180,000 高于黑凤凰 580000／Knull 540000（宇宙级实体），属跨多元宇宙虚高；天元是 Primus 分裂出的神族、单宇宙级造物，故压到 175000，全组落在 T3 中段、宇宙实体之下",
   "av": "avatar/T3_23_Alchemist-Prime.jpeg",
   "ty": "",
   "score": {
-   "pow": 66,
-   "spe": 66,
-   "dur": 66,
-   "enr": 66,
+   "pow": 62,
+   "spe": 62,
+   "dur": 62,
+   "enr": 62,
    "int": 78,
    "real": 66,
-   "total": 180000,
+   "total": 175000,
    "uncapped": false
   },
   "rels": [],
@@ -3213,17 +3213,17 @@ const RANK_DATA=[
   "version": "十三天元 · 野兽形态始祖",
   "ability": "野兽/恐龙形态与守护者传统的源头",
   "peer": "",
-  "note": "",
+  "note": "量级压缩：原 130,000 高于黑凤凰 580000／Knull 540000（宇宙级实体），属跨多元宇宙虚高；天元是 Primus 分裂出的神族、单宇宙级造物，故压到 150000，全组落在 T3 中段、宇宙实体之下",
   "av": "avatar/T3_27_Onyx-Prime.jpeg",
   "ty": "",
   "score": {
-   "pow": 66,
-   "spe": 64,
-   "dur": 66,
-   "enr": 60,
+   "pow": 62,
+   "spe": 60,
+   "dur": 62,
+   "enr": 56,
    "int": 60,
    "real": 60,
-   "total": 130000,
+   "total": 150000,
    "uncapped": false
   },
   "rels": [],
@@ -3243,6 +3243,77 @@ const RANK_DATA=[
  {
   "tier": "T3",
   "rank": "31",
+  "name": "智慧天元 Quintus Prime",
+  "system": "变形金刚",
+  "version": "十三天元 · 智慧创造者",
+  "ability": "赋予生命与智慧，科技与意识塑造者",
+  "peer": "",
+  "note": "量级压缩：原 120,000 高于黑凤凰 580000／Knull 540000（宇宙级实体），属跨多元宇宙虚高；天元是 Primus 分裂出的神族、单宇宙级造物，故压到 140000，全组落在 T3 中段、宇宙实体之下",
+  "av": "avatar/T3_29_Quintus-Prime.jpeg",
+  "ty": "",
+  "score": {
+   "pow": 62,
+   "spe": 62,
+   "dur": 62,
+   "enr": 62,
+   "int": 78,
+   "real": 66,
+   "total": 140000,
+   "uncapped": false
+  },
+  "rels": [],
+  "missingRels": [],
+  "story": "十三天元 · 智慧创造者。赋予生命与智慧，科技与意识塑造者",
+  "comics": [
+   "变形金刚 G1 动画 / IDW 漫画原作"
+  ],
+  "films": [],
+  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=Quintus%20Prime",
+  "bio": "变形金刚体系，智慧天元 Quintus Prime（十三天元 · 智慧创造者）。赋予生命与智慧，科技与意识塑造者。",
+  "powers": [
+   "赋予生命与智慧",
+   "科技与意识塑造者"
+  ],
+  "moves": []
+ },
+ {
+  "tier": "T3",
+  "rank": "32",
+  "name": "首领天元 Liege Maximo",
+  "system": "变形金刚",
+  "version": "十三天元 · 权谋者",
+  "ability": "十三天元中的谋略与领袖型存在",
+  "peer": "",
+  "note": "量级压缩：原 110,000 高于黑凤凰 580000／Knull 540000（宇宙级实体），属跨多元宇宙虚高；天元是 Primus 分裂出的神族、单宇宙级造物，故压到 130000，全组落在 T3 中段、宇宙实体之下",
+  "av": "avatar/T3_30_Liege-Maximo.jpeg",
+  "ty": "",
+  "score": {
+   "pow": 62,
+   "spe": 62,
+   "dur": 62,
+   "enr": 62,
+   "int": 78,
+   "real": 66,
+   "total": 130000,
+   "uncapped": false
+  },
+  "rels": [],
+  "missingRels": [],
+  "story": "十三天元 · 权谋者。十三天元中的谋略与领袖型存在",
+  "comics": [
+   "变形金刚 G1 动画 / IDW 漫画原作"
+  ],
+  "films": [],
+  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=Liege%20Maximo",
+  "bio": "变形金刚体系，首领天元 Liege Maximo（十三天元 · 权谋者）。十三天元中的谋略与领袖型存在。",
+  "powers": [
+   "十三天元中的谋略与领袖型存在"
+  ],
+  "moves": []
+ },
+ {
+  "tier": "T3",
+  "rank": "33",
   "name": "Divine / God Spawn 峰值",
   "system": "Image Comics",
   "version": "Greenworld + Mother 外挂态",
@@ -3283,94 +3354,23 @@ const RANK_DATA=[
  },
  {
   "tier": "T3",
-  "rank": "32",
-  "name": "智慧天元 Quintus Prime",
-  "system": "变形金刚",
-  "version": "十三天元 · 智慧创造者",
-  "ability": "赋予生命与智慧，科技与意识塑造者",
-  "peer": "",
-  "note": "",
-  "av": "avatar/T3_29_Quintus-Prime.jpeg",
-  "ty": "",
-  "score": {
-   "pow": 66,
-   "spe": 66,
-   "dur": 66,
-   "enr": 66,
-   "int": 78,
-   "real": 66,
-   "total": 120000,
-   "uncapped": false
-  },
-  "rels": [],
-  "missingRels": [],
-  "story": "十三天元 · 智慧创造者。赋予生命与智慧，科技与意识塑造者",
-  "comics": [
-   "变形金刚 G1 动画 / IDW 漫画原作"
-  ],
-  "films": [],
-  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=Quintus%20Prime",
-  "bio": "变形金刚体系，智慧天元 Quintus Prime（十三天元 · 智慧创造者）。赋予生命与智慧，科技与意识塑造者。",
-  "powers": [
-   "赋予生命与智慧",
-   "科技与意识塑造者"
-  ],
-  "moves": []
- },
- {
-  "tier": "T3",
-  "rank": "33",
-  "name": "首领天元 Liege Maximo",
-  "system": "变形金刚",
-  "version": "十三天元 · 权谋者",
-  "ability": "十三天元中的谋略与领袖型存在",
-  "peer": "",
-  "note": "",
-  "av": "avatar/T3_30_Liege-Maximo.jpeg",
-  "ty": "",
-  "score": {
-   "pow": 66,
-   "spe": 66,
-   "dur": 66,
-   "enr": 66,
-   "int": 78,
-   "real": 66,
-   "total": 110000,
-   "uncapped": false
-  },
-  "rels": [],
-  "missingRels": [],
-  "story": "十三天元 · 权谋者。十三天元中的谋略与领袖型存在",
-  "comics": [
-   "变形金刚 G1 动画 / IDW 漫画原作"
-  ],
-  "films": [],
-  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=Liege%20Maximo",
-  "bio": "变形金刚体系，首领天元 Liege Maximo（十三天元 · 权谋者）。十三天元中的谋略与领袖型存在。",
-  "powers": [
-   "十三天元中的谋略与领袖型存在"
-  ],
-  "moves": []
- },
- {
-  "tier": "T3",
   "rank": "34",
   "name": "第十三天元 Thirteenth Prime",
   "system": "变形金刚",
   "version": "十三天元 · 无名第十三员",
   "ability": "Throne 套装附赠的第十三天元 Prime Master",
   "peer": "Throne of the Primes 套装 Prime Master",
-  "note": "",
+  "note": "量级压缩：原 100,000 高于黑凤凰 580000／Knull 540000（宇宙级实体），属跨多元宇宙虚高；天元是 Primus 分裂出的神族、单宇宙级造物，故压到 120000，全组落在 T3 中段、宇宙实体之下",
   "av": "avatar/T3_31_Thirteenth-Prime.jpeg",
   "ty": "",
   "score": {
-   "pow": 60,
-   "spe": 60,
-   "dur": 60,
-   "enr": 58,
+   "pow": 56,
+   "spe": 56,
+   "dur": 56,
+   "enr": 54,
    "int": 60,
    "real": 58,
-   "total": 100000,
+   "total": 120000,
    "uncapped": false
   },
   "rels": [],
@@ -3397,17 +3397,17 @@ const RANK_DATA=[
   "version": "符文王形态",
   "ability": "奥丁之力+符文魔法，洞悉宇宙命运",
   "peer": "",
-  "note": "",
+  "note": "上调：原 9000 与奥丁 8500 仅差 500，压不过天父级。符文王形态洞悉宇宙命运、符文魔法近乎全能，故提至 15000（T4 档1 首位），与奥丁拉开 1.8 倍，仍远低于宇宙法则实体",
   "av": "avatar/T4_1_符文王雷神.jpeg",
   "ty": "toy/T4_1_符文王雷神-toy.jpeg",
   "score": {
-   "pow": 54,
-   "spe": 54,
-   "dur": 54,
-   "enr": 64,
-   "int": 54,
-   "real": 68,
-   "total": 9000,
+   "pow": 96,
+   "spe": 94,
+   "dur": 94,
+   "enr": 96,
+   "int": 70,
+   "real": 78,
+   "total": 15000,
    "uncapped": false
   },
   "rels": [],
@@ -3470,6 +3470,52 @@ const RANK_DATA=[
  {
   "tier": "T4",
   "rank": "3",
+  "name": "星辰擎天柱 Star Convoy",
+  "system": "变形金刚",
+  "version": "Star Convoy / Zodiac 能量巨大化",
+  "ability": "Zodiac 能量巨大化、星系级火力、可正面对抗 Dark Nova 级存在",
+  "peer": "对位 Megatron",
+  "note": "新增峰值行：日系 G1「星辰擎天柱」以 Zodiac 能量巨大化，是擎天柱全形态最高位；8400（T4 档1），仅次于奥丁 8500、远低于符文王雷神 15000——它有神域火力但没有造物/现实改写权能",
+  "av": "avatar/T4_1_星辰擎天柱 Star Convoy.jpeg",
+  "ty": "",
+  "score": {
+   "pow": 88,
+   "spe": 78,
+   "dur": 88,
+   "enr": 94,
+   "int": 66,
+   "real": 50,
+   "total": 8400,
+   "uncapped": false
+  },
+  "rels": [
+   "堕落金刚 Megatronus Prime"
+  ],
+  "missingRels": [],
+  "story": "星辰擎天柱形态。融合 Zodiac 能量后巨大化，火力达星系级，可正面压制 Dark Nova、Galvatron 级威胁。",
+  "comics": [
+   "变形金刚 G1 动画 / IDW 漫画原作"
+  ],
+  "films": [
+   "变形金刚 G1 动画",
+   "变形金刚真人电影系列"
+  ],
+  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=Optimus%20Prime",
+  "bio": "星辰擎天柱形态。融合 Zodiac 能量后巨大化，火力达星系级，可正面压制 Dark Nova、Galvatron 级威胁。",
+  "powers": [
+   "汽车人最高领袖",
+   "持领导模块 Matrix",
+   "意志与战力兼具",
+   "多次力挽多元危机"
+  ],
+  "moves": [
+   "能量斧/枪",
+   "领导模块"
+  ]
+ },
+ {
+  "tier": "T4",
+  "rank": "4",
   "name": "Dormammu",
   "system": "Marvel",
   "version": "黑暗维度之主",
@@ -3506,7 +3552,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "4",
+  "rank": "5",
   "name": "Doctor Strange 峰值",
   "system": "Marvel",
   "version": "至尊法师峰值",
@@ -3544,7 +3590,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "5",
+  "rank": "6",
   "name": "Kang the Conqueror",
   "system": "Marvel",
   "version": "常态",
@@ -3583,7 +3629,53 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "6",
+  "rank": "7",
+  "name": "擎天柱·领导模块全开",
+  "system": "变形金刚",
+  "version": "Matrix 全开 / 十三天元觉醒",
+  "ability": "领导模块能量全解放、赛博坦火种共鸣、十三天元位格短暂显现",
+  "peer": "对位 Megatron",
+  "note": "新增峰值行：领导模块全开时擎天柱可借用 Primus 级火种能量、驱散宇宙大帝的腐化，是汽车人侧最高常规峰值；7200（T4 档1），与 Kang 7200 并列，仍低于奥丁 8500 与星辰擎天柱 8400 之下",
+  "av": "avatar/T4_1_擎天柱·领导模块全开.jpeg",
+  "ty": "",
+  "score": {
+   "pow": 86,
+   "spe": 80,
+   "dur": 84,
+   "enr": 90,
+   "int": 70,
+   "real": 46,
+   "total": 7200,
+   "uncapped": false
+  },
+  "rels": [
+   "堕落金刚 Megatronus Prime"
+  ],
+  "missingRels": [],
+  "story": "领导模块全开态。模块内 Primus 火种能量全解放，可净化腐化、压制宇宙大帝级存在的影响，短暂获得十三天元位格。",
+  "comics": [
+   "变形金刚 G1 动画 / IDW 漫画原作"
+  ],
+  "films": [
+   "变形金刚 G1 动画",
+   "变形金刚真人电影系列"
+  ],
+  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=Optimus%20Prime",
+  "bio": "领导模块全开态。模块内 Primus 火种能量全解放，可净化腐化、压制宇宙大帝级存在的影响，短暂获得十三天元位格。",
+  "powers": [
+   "汽车人最高领袖",
+   "持领导模块 Matrix",
+   "意志与战力兼具",
+   "多次力挽多元危机"
+  ],
+  "moves": [
+   "能量斧/枪",
+   "领导模块"
+  ]
+ },
+ {
+  "tier": "T4",
+  "rank": "8",
   "name": "擎天圣 Optimal Optimus",
   "system": "变形金刚",
   "version": "巨无霸 · Prime 进化态",
@@ -3625,7 +3717,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "7",
+  "rank": "9",
   "name": "Doom 2099",
   "system": "Marvel",
   "version": "称王态",
@@ -3663,7 +3755,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "8",
+  "rank": "10",
   "name": "Professor X",
   "system": "Marvel",
   "version": "心灵巅峰",
@@ -3701,7 +3793,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "9",
+  "rank": "11",
   "name": "Magneto",
   "system": "Marvel",
   "version": "峰值磁力",
@@ -3740,7 +3832,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "10",
+  "rank": "12",
   "name": "Cassandra Nova",
   "system": "Marvel",
   "version": "心灵体",
@@ -3778,7 +3870,53 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "11",
+  "rank": "13",
+  "name": "擎天柱·天火装甲合体",
+  "system": "变形金刚",
+  "version": "Jetpower / 天火合体",
+  "ability": "天火零件合体：重装飞行、双联炮＋推进器，火力与机动双升",
+  "peer": "对位 Megatron",
+  "note": "新增形态行：电影系「天火合体」是擎天柱本体＋天火遗骸的合体态，飞行与重火力使其压过威震天 3000、惊破天 3400，但仍属常规战争机器范畴，故 5400（T4 档2），低于领导模块全开",
+  "av": "avatar/T4_2_擎天柱·天火装甲合体.jpeg",
+  "ty": "",
+  "score": {
+   "pow": 80,
+   "spe": 78,
+   "dur": 78,
+   "enr": 82,
+   "int": 62,
+   "real": 34,
+   "total": 5400,
+   "uncapped": false
+  },
+  "rels": [
+   "堕落金刚 Megatronus Prime"
+  ],
+  "missingRels": [],
+  "story": "天火装甲合体态。天火零件拼装后获得飞行推进与重型双联炮，机动性与火力大幅提升，可与威震天、惊破天正面压制。",
+  "comics": [
+   "变形金刚 G1 动画 / IDW 漫画原作"
+  ],
+  "films": [
+   "变形金刚 G1 动画",
+   "变形金刚真人电影系列"
+  ],
+  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=Optimus%20Prime",
+  "bio": "天火装甲合体态。天火零件拼装后获得飞行推进与重型双联炮，机动性与火力大幅提升，可与威震天、惊破天正面压制。",
+  "powers": [
+   "汽车人最高领袖",
+   "持领导模块 Matrix",
+   "意志与战力兼具",
+   "多次力挽多元危机"
+  ],
+  "moves": [
+   "能量斧/枪",
+   "领导模块"
+  ]
+ },
+ {
+  "tier": "T4",
+  "rank": "14",
   "name": "Grandmaster",
   "system": "Marvel",
   "version": "宇宙长老",
@@ -3815,7 +3953,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "12",
+  "rank": "15",
   "name": "Ultron",
   "system": "Marvel",
   "version": "常态",
@@ -3853,7 +3991,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "13",
+  "rank": "16",
   "name": "Khonshu 孔苏",
   "system": "Marvel",
   "version": "月神",
@@ -3891,7 +4029,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "14",
+  "rank": "17",
   "name": "Strange Supreme",
   "system": "Marvel What If",
   "version": "吸收无限宝石",
@@ -3930,7 +4068,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "15",
+  "rank": "18",
   "name": "High Evolutionary 外挂态",
   "system": "Marvel",
   "version": "外挂进化",
@@ -3967,13 +4105,13 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "16",
+  "rank": "19",
   "name": "擎天柱 Optimus Prime",
   "system": "变形金刚",
   "version": "汽车人 · 领袖·Matrix 持有者",
   "ability": "汽车人最高领袖，持领导模块 Matrix，意志与战力兼具，多次力挽多元危机",
   "peer": "对位 Megatron",
-  "note": "",
+  "note": "重估：常态领袖形态 3900 维持——持领导模块的汽车人最高领袖，与威震天 3000、惊破天 3400 同域略高，但明显低于其自身的天火合体 5400、模块全开 7200、星辰擎天柱 8400；领袖的力量来自模块而非本体，故本体不入 T4 顶段",
   "av": "avatar/T4_2_擎天柱-Optimus-Prime.jpeg",
   "ty": "toy/T4_2_擎天柱-Optimus-Prime-toy.jpeg",
   "score": {
@@ -4013,7 +4151,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "17",
+  "rank": "20",
   "name": "Doctor Doom 常态",
   "system": "Marvel",
   "version": "装甲+黑魔法",
@@ -4052,7 +4190,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "18",
+  "rank": "21",
   "name": "Adam Warlock 常态",
   "system": "Marvel",
   "version": "常态",
@@ -4093,7 +4231,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "19",
+  "rank": "22",
   "name": "惊破天 Galvatron",
   "system": "变形金刚",
   "version": "霸天虎 · 威震天强化/重生态",
@@ -4135,7 +4273,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "20",
+  "rank": "23",
   "name": "Magus",
   "system": "Marvel",
   "version": "未来黑暗 Adam",
@@ -4172,7 +4310,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "21",
+  "rank": "24",
   "name": "补天士 Rodimus Prime",
   "system": "变形金刚",
   "version": "汽车人 · Matrix 继承者",
@@ -4211,7 +4349,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "22",
+  "rank": "25",
   "name": "手套 Adam Warlock",
   "system": "Marvel",
   "version": "短暂戴六宝石",
@@ -4249,7 +4387,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "23",
+  "rank": "26",
   "name": "威震天 Megatron",
   "system": "变形金刚",
   "version": "霸天虎 · 霸天虎领袖",
@@ -4294,7 +4432,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "24",
+  "rank": "27",
   "name": "Darkseid",
   "system": "DC",
   "version": "新神之王",
@@ -4333,7 +4471,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "25",
+  "rank": "28",
   "name": "Eclipso",
   "system": "DC",
   "version": "黑暗复仇灵",
@@ -4418,11 +4556,11 @@ const RANK_DATA=[
    "炎帝",
    "斗帝"
   ],
-  "rank": "26"
+  "rank": "29"
  },
  {
   "tier": "T4",
-  "rank": "27",
+  "rank": "30",
   "name": "王敦",
   "system": "国漫(聚宝仙盆)",
   "version": "九转淬体 / 气运系统",
@@ -4473,7 +4611,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "28",
+  "rank": "31",
   "name": "Neron",
   "system": "DC",
   "version": "地狱领主",
@@ -4510,7 +4648,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "29",
+  "rank": "32",
   "name": "Spectre",
   "system": "DC",
   "version": "上帝之怒",
@@ -4548,7 +4686,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "30",
+  "rank": "33",
   "name": "Beerus 比鲁斯",
   "system": "日漫(龙珠超)",
   "version": "破坏神",
@@ -4588,7 +4726,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "31",
+  "rank": "34",
   "name": "Whis 维斯",
   "system": "日漫(龙珠超)",
   "version": "天使",
@@ -4629,7 +4767,47 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "32",
+  "rank": "35",
+  "name": "Sentry 哨兵 Void 全开态",
+  "system": "Marvel",
+  "version": "Void 全开",
+  "ability": "百万恒星之力全开、分子重写、Void 人格接管，无差别破坏",
+  "peer": "",
+  "note": "新增峰值行：Consent 解除、Void 人格全面接管。输出恒星系级并伴随概念性腐化（Void 可侵蚀他人心智与存在），但完全失控、不可指挥，故定为 2000（T4 档5），高于常态 1500、低于 Pucci 天堂态 1600 的规则类",
+  "av": "avatar/T4_5_Sentry-哨兵-Void全开态.jpeg",
+  "ty": "",
+  "score": {
+   "pow": 92,
+   "spe": 92,
+   "dur": 94,
+   "enr": 96,
+   "int": 40,
+   "real": 66,
+   "total": 2000,
+   "uncapped": false
+  },
+  "rels": [],
+  "missingRels": [],
+  "story": "Void 全开态。百万恒星之力全释放，分子级重写物质与能量；Void 人格可侵入他人意识、侵蚀存在本身。代价是完全失控，无战术可言。",
+  "comics": [
+   "Marvel 漫画原作"
+  ],
+  "films": [],
+  "wiki": "https://marvel.fandom.com/wiki/Special:Search?search=Sentry",
+  "bio": "Void 全开态。百万恒星之力全释放，分子级重写物质与能量；Void 人格可侵入他人意识、侵蚀存在本身。代价是完全失控，无战术可言。",
+  "powers": [
+   "百万恒星之力",
+   "反转人格",
+   "近乎无敌"
+  ],
+  "moves": [
+   "虚无（Void）释放",
+   "百万恒星爆发"
+  ]
+ },
+ {
+  "tier": "T4",
+  "rank": "36",
   "name": "Meruem 峰值",
   "system": "日漫(HxH)",
   "version": "蚁王终局",
@@ -4716,11 +4894,11 @@ const RANK_DATA=[
    "修罗神",
    "海神"
   ],
-  "rank": "33"
+  "rank": "37"
  },
  {
   "tier": "T4",
-  "rank": "34",
+  "rank": "38",
   "name": "Mob 峰值",
   "system": "日漫(Mob Psycho)",
   "version": "100% 释放",
@@ -4759,7 +4937,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "35",
+  "rank": "39",
   "name": "Superboy-Prime",
   "system": "DC",
   "version": "多元宇宙暴走",
@@ -4796,7 +4974,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "36",
+  "rank": "40",
   "name": "Ainz Ooal Gown 终局",
   "system": "日漫(Overlord)",
   "version": "纳萨力克之王",
@@ -4836,7 +5014,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "37",
+  "rank": "41",
   "name": "Made in Heaven Pucci",
   "system": "日漫(JoJo)",
   "version": "天堂进化态",
@@ -4879,7 +5057,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "38",
+  "rank": "42",
   "name": "峰值超人 Superman",
   "system": "DC",
   "version": "黄金时代/峰值",
@@ -4920,7 +5098,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "39",
+  "rank": "43",
   "name": "Sentry 哨兵",
   "system": "Marvel",
   "version": "常态",
@@ -4960,7 +5138,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "40",
+  "rank": "44",
   "name": "The World Over Heaven DIO",
   "system": "日漫(JoJo 游戏)",
   "version": "天堂游戏态",
@@ -5000,7 +5178,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "41",
+  "rank": "45",
   "name": "Star Platinum: The World 承太郎",
   "system": "日漫(JoJo)",
   "version": "峰值",
@@ -5041,7 +5219,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "42",
+  "rank": "46",
   "name": "The World DIO",
   "system": "日漫(JoJo)",
   "version": "吸血鬼+时停",
@@ -5080,7 +5258,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "43",
+  "rank": "47",
   "name": "Tusk Act 4 Johnny",
   "system": "日漫(JoJo)",
   "version": "回旋终极态",
@@ -5121,7 +5299,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "44",
+  "rank": "48",
   "name": "D4C Love Train Valentine",
   "system": "日漫(JoJo)",
   "version": "幸运转移态",
@@ -5161,7 +5339,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "45",
+  "rank": "49",
   "name": "二郎神杨戬",
   "system": "中国神话",
   "version": "峰值",
@@ -5201,7 +5379,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "46",
+  "rank": "50",
   "name": "孙悟空(大闹天宫态)",
   "system": "中国神话(西游)",
   "version": "大闹天宫",
@@ -5243,7 +5421,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "47",
+  "rank": "51",
   "name": "哪吒",
   "system": "中国神话",
   "version": "莲花化身",
@@ -5284,7 +5462,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "48",
+  "rank": "52",
   "name": "牛魔王",
   "system": "中国神话(西游)",
   "version": "妖王",
@@ -5324,7 +5502,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "49",
+  "rank": "53",
   "name": "Spawn 常态 (Al Simmons)",
   "system": "Image Comics",
   "version": "Hellspawn 常态",
@@ -5365,7 +5543,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "50",
+  "rank": "54",
   "name": "常态超人",
   "system": "DC",
   "version": "常态",
@@ -5405,7 +5583,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "51",
+  "rank": "55",
   "name": "九灵元圣",
   "system": "中国神话(西游)",
   "version": "九头狮子",
@@ -5445,7 +5623,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "52",
+  "rank": "56",
   "name": "常态雷神 Thor",
   "system": "Marvel",
   "version": "常态",
@@ -5635,6 +5813,47 @@ const RANK_DATA=[
  {
   "tier": "T5",
   "rank": "5",
+  "name": "冲云霄 Predaking",
+  "system": "变形金刚",
+  "version": "巨狰狞 · 组合金刚",
+  "ability": "六名巨狰狞合体，G1 最强合体之一，力量与凶猛兼备",
+  "peer": "对位其他合体金刚",
+  "note": "合体修正：原分值低于单体钢锁（280）甚至低于红蜘蛛（14 量级错位）。合体金刚是 5–6 名战士的合成体，应稳居单体之上、领袖（威震天 3000／擎天柱 3900）之下，故重锚到 480",
+  "av": "avatar/T5_4_冲云霄-Predaking.jpeg",
+  "ty": "toy/T5_4_冲云霄-Predaking-toy.jpeg",
+  "score": {
+   "pow": 62,
+   "spe": 48,
+   "dur": 60,
+   "enr": 56,
+   "int": 44,
+   "real": 30,
+   "total": 480,
+   "uncapped": false
+  },
+  "rels": [],
+  "missingRels": [
+   "其他合体金刚"
+  ],
+  "story": "巨狰狞 · 组合金刚。六名巨狰狞合体，G1 最强合体之一，力量与凶猛兼备",
+  "comics": [
+   "变形金刚 G1 动画 / IDW 漫画原作"
+  ],
+  "films": [],
+  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=Predaking",
+  "bio": "变形金刚体系，冲云霄 Predaking（巨狰狞 · 组合金刚）。六名巨狰狞合体，G1 最强合体之一，力量与凶猛兼备。在本榜中，对位其他合体金刚。",
+  "powers": [
+   "六名巨狰狞合体",
+   "G1 最强合体之一",
+   "力量与凶猛兼备"
+  ],
+  "moves": [
+   "组合体蛮力与齐射火力"
+  ]
+ },
+ {
+  "tier": "T5",
+  "rank": "6",
   "name": "Collector 收集者",
   "system": "Marvel",
   "version": "宇宙长老",
@@ -5671,7 +5890,46 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "6",
+  "rank": "7",
+  "name": "计算王 Computron",
+  "system": "变形金刚",
+  "version": "神风队 · 组合金刚·智慧型",
+  "ability": "五名神风队合体，高速计算与战术分析，智力型合体",
+  "peer": "",
+  "note": "合体修正：原分值低于单体钢锁（280）甚至低于红蜘蛛（14 量级错位）。合体金刚是 5–6 名战士的合成体，应稳居单体之上、领袖（威震天 3000／擎天柱 3900）之下，故重锚到 460",
+  "av": "avatar/T5_5_计算王-Computron.jpeg",
+  "ty": "toy/T5_5_计算王-Computron-toy.jpeg",
+  "score": {
+   "pow": 60,
+   "spe": 46,
+   "dur": 58,
+   "enr": 54,
+   "int": 52,
+   "real": 30,
+   "total": 460,
+   "uncapped": false
+  },
+  "rels": [],
+  "missingRels": [],
+  "story": "神风队 · 组合金刚·智慧型。五名神风队合体，高速计算与战术分析，智力型合体",
+  "comics": [
+   "变形金刚 G1 动画 / IDW 漫画原作"
+  ],
+  "films": [],
+  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=Computron",
+  "bio": "变形金刚体系，计算王 Computron（神风队 · 组合金刚·智慧型）。五名神风队合体，高速计算与战术分析，智力型合体。",
+  "powers": [
+   "五名神风队合体",
+   "高速计算与战术分析",
+   "智力型合体"
+  ],
+  "moves": [
+   "组合体蛮力与齐射火力"
+  ]
+ },
+ {
+  "tier": "T5",
+  "rank": "8",
   "name": "Binary Carol",
   "system": "Marvel",
   "version": "Binary 态",
@@ -5711,7 +5969,45 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "7",
+  "rank": "9",
+  "name": "大无畏 Superion",
+  "system": "变形金刚",
+  "version": "飞行太保 · 组合金刚·空中型",
+  "ability": "五名飞行太保合体，空战与高速俯冲见长",
+  "peer": "",
+  "note": "合体修正：原分值低于单体钢锁（280）甚至低于红蜘蛛（14 量级错位）。合体金刚是 5–6 名战士的合成体，应稳居单体之上、领袖（威震天 3000／擎天柱 3900）之下，故重锚到 440",
+  "av": "avatar/T5_7_大无畏-Superion.jpeg",
+  "ty": "toy/T5_7_大无畏-Superion-toy.jpeg",
+  "score": {
+   "pow": 56,
+   "spe": 58,
+   "dur": 56,
+   "enr": 50,
+   "int": 42,
+   "real": 30,
+   "total": 440,
+   "uncapped": false
+  },
+  "rels": [],
+  "missingRels": [],
+  "story": "飞行太保 · 组合金刚·空中型。五名飞行太保合体，空战与高速俯冲见长",
+  "comics": [
+   "变形金刚 G1 动画 / IDW 漫画原作"
+  ],
+  "films": [],
+  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=Superion",
+  "bio": "变形金刚体系，大无畏 Superion（飞行太保 · 组合金刚·空中型）。五名飞行太保合体，空战与高速俯冲见长。",
+  "powers": [
+   "五名飞行太保合体",
+   "空战与高速俯冲见长"
+  ],
+  "moves": [
+   "组合体蛮力与齐射火力"
+  ]
+ },
+ {
+  "tier": "T5",
+  "rank": "10",
   "name": "Count Nefaria 离子化",
   "system": "Marvel",
   "version": "离子常态",
@@ -5744,6 +6040,45 @@ const RANK_DATA=[
   ],
   "moves": [
    "离子能量投射"
+  ]
+ },
+ {
+  "tier": "T5",
+  "rank": "11",
+  "name": "守护神 Defensor",
+  "system": "变形金刚",
+  "version": "机器卫兵 · 组合金刚·防御型",
+  "ability": "五名机器卫兵合体，侧重防御与保护，组合稳定性高",
+  "peer": "",
+  "note": "合体修正：原分值低于单体钢锁（280）甚至低于红蜘蛛（14 量级错位）。合体金刚是 5–6 名战士的合成体，应稳居单体之上、领袖（威震天 3000／擎天柱 3900）之下，故重锚到 430",
+  "av": "avatar/T5_6_守护神-Defensor.jpeg",
+  "ty": "toy/T5_6_守护神-Defensor-toy.jpeg",
+  "score": {
+   "pow": 54,
+   "spe": 50,
+   "dur": 62,
+   "enr": 48,
+   "int": 46,
+   "real": 30,
+   "total": 430,
+   "uncapped": false
+  },
+  "rels": [],
+  "missingRels": [],
+  "story": "机器卫兵 · 组合金刚·防御型。五名机器卫兵合体，侧重防御与保护，组合稳定性高",
+  "comics": [
+   "变形金刚 G1 动画 / IDW 漫画原作"
+  ],
+  "films": [],
+  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=Defensor",
+  "bio": "变形金刚体系，守护神 Defensor（机器卫兵 · 组合金刚·防御型）。五名机器卫兵合体，侧重防御与保护，组合稳定性高。",
+  "powers": [
+   "五名机器卫兵合体",
+   "侧重防御与保护",
+   "组合稳定性高"
+  ],
+  "moves": [
+   "组合体蛮力与齐射火力"
   ]
  },
  {
@@ -5794,11 +6129,11 @@ const RANK_DATA=[
    "黑龙·天",
    "天"
   ],
-  "rank": "8"
+  "rank": "12"
  },
  {
   "tier": "T5",
-  "rank": "9",
+  "rank": "13",
   "name": "Ronan the Accuser",
   "system": "Marvel",
   "version": "漫画常态",
@@ -5835,7 +6170,84 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "10",
+  "rank": "14",
+  "name": "飞天虎 Menasor",
+  "system": "变形金刚",
+  "version": "抢劫队 · 组合金刚",
+  "ability": "五名抢劫队合体，攻击性强但意识不稳",
+  "peer": "",
+  "note": "合体修正：原分值低于单体钢锁（280）甚至低于红蜘蛛（14 量级错位）。合体金刚是 5–6 名战士的合成体，应稳居单体之上、领袖（威震天 3000／擎天柱 3900）之下，故重锚到 410",
+  "av": "avatar/T6_1_飞天虎-Menasor.jpeg",
+  "ty": "toy/T6_1_飞天虎-Menasor-toy.jpeg",
+  "score": {
+   "pow": 58,
+   "spe": 54,
+   "dur": 54,
+   "enr": 50,
+   "int": 40,
+   "real": 30,
+   "total": 410,
+   "uncapped": false
+  },
+  "rels": [],
+  "missingRels": [],
+  "story": "抢劫队 · 组合金刚。五名抢劫队合体，攻击性强但意识不稳",
+  "comics": [
+   "变形金刚 G1 动画 / IDW 漫画原作"
+  ],
+  "films": [],
+  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=Menasor",
+  "bio": "变形金刚体系，飞天虎 Menasor（抢劫队 · 组合金刚）。五名抢劫队合体，攻击性强但意识不稳。",
+  "powers": [
+   "五名抢劫队合体",
+   "攻击性强但意识不稳"
+  ],
+  "moves": [
+   "组合体蛮力与齐射火力"
+  ]
+ },
+ {
+  "tier": "T5",
+  "rank": "15",
+  "name": "混天豹 Bruticus",
+  "system": "变形金刚",
+  "version": "战车队 · 组合金刚",
+  "ability": "五名战车队合体，火力厚重，蛮力强但智力偏低",
+  "peer": "",
+  "note": "合体修正：原分值低于单体钢锁（280）甚至低于红蜘蛛（14 量级错位）。合体金刚是 5–6 名战士的合成体，应稳居单体之上、领袖（威震天 3000／擎天柱 3900）之下，故重锚到 405",
+  "av": "avatar/T6_2_混天豹-Bruticus.jpeg",
+  "ty": "toy/T6_2_混天豹-Bruticus-toy.jpeg",
+  "score": {
+   "pow": 60,
+   "spe": 48,
+   "dur": 56,
+   "enr": 52,
+   "int": 40,
+   "real": 30,
+   "total": 405,
+   "uncapped": false
+  },
+  "rels": [],
+  "missingRels": [],
+  "story": "战车队 · 组合金刚。五名战车队合体，火力厚重，蛮力强但智力偏低",
+  "comics": [
+   "变形金刚 G1 动画 / IDW 漫画原作"
+  ],
+  "films": [],
+  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=Bruticus",
+  "bio": "变形金刚体系，混天豹 Bruticus（战车队 · 组合金刚）。五名战车队合体，火力厚重，蛮力强但智力偏低。",
+  "powers": [
+   "五名战车队合体",
+   "火力厚重",
+   "蛮力强但智力偏低"
+  ],
+  "moves": [
+   "组合体蛮力与齐射火力"
+  ]
+ },
+ {
+  "tier": "T5",
+  "rank": "16",
   "name": "究极 Kars",
   "system": "日漫(JoJo)",
   "version": "究极生物",
@@ -5877,7 +6289,85 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "11",
+  "rank": "17",
+  "name": "大力神 Devastator",
+  "system": "变形金刚",
+  "version": "挖地虎 · 组合金刚·首个合体",
+  "ability": "六名挖地虎合体，史上第一个组合金刚，工程改造型，戏份与人气最高",
+  "peer": "",
+  "note": "合体修正：原分值低于单体钢锁（280）甚至低于红蜘蛛（14 量级错位）。合体金刚是 5–6 名战士的合成体，应稳居单体之上、领袖（威震天 3000／擎天柱 3900）之下，故重锚到 400",
+  "av": "avatar/T6_4_大力神-Devastator.jpeg",
+  "ty": "toy/T6_4_大力神-Devastator-toy.jpeg",
+  "score": {
+   "pow": 64,
+   "spe": 38,
+   "dur": 58,
+   "enr": 50,
+   "int": 42,
+   "real": 30,
+   "total": 400,
+   "uncapped": false
+  },
+  "rels": [],
+  "missingRels": [],
+  "story": "挖地虎 · 组合金刚·首个合体。六名挖地虎合体，史上第一个组合金刚，工程改造型，戏份与人气最高",
+  "comics": [
+   "变形金刚 G1 动画 / IDW 漫画原作"
+  ],
+  "films": [],
+  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=Devastator",
+  "bio": "变形金刚体系，大力神 Devastator（挖地虎 · 组合金刚·首个合体）。六名挖地虎合体，史上第一个组合金刚，工程改造型，戏份与人气最高。",
+  "powers": [
+   "六名挖地虎合体",
+   "史上第一个组合金刚",
+   "工程改造型",
+   "戏份与人气最高"
+  ],
+  "moves": [
+   "组合体蛮力与齐射火力"
+  ]
+ },
+ {
+  "tier": "T5",
+  "rank": "18",
+  "name": "求雨鬼 Abominus",
+  "system": "变形金刚",
+  "version": "龙头部队 · 组合金刚",
+  "ability": "五名龙头部队合体，凶悍残忍的野兽型合体",
+  "peer": "",
+  "note": "合体修正：原分值低于单体钢锁（280）甚至低于红蜘蛛（14 量级错位）。合体金刚是 5–6 名战士的合成体，应稳居单体之上、领袖（威震天 3000／擎天柱 3900）之下，故重锚到 395",
+  "av": "avatar/T6_3_求雨鬼-Abominus.jpeg",
+  "ty": "toy/T6_3_求雨鬼-Abominus-toy.jpeg",
+  "score": {
+   "pow": 56,
+   "spe": 52,
+   "dur": 54,
+   "enr": 48,
+   "int": 42,
+   "real": 30,
+   "total": 395,
+   "uncapped": false
+  },
+  "rels": [],
+  "missingRels": [],
+  "story": "龙头部队 · 组合金刚。五名龙头部队合体，凶悍残忍的野兽型合体",
+  "comics": [
+   "变形金刚 G1 动画 / IDW 漫画原作"
+  ],
+  "films": [],
+  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=Abominus",
+  "bio": "变形金刚体系，求雨鬼 Abominus（龙头部队 · 组合金刚）。五名龙头部队合体，凶悍残忍的野兽型合体。",
+  "powers": [
+   "五名龙头部队合体",
+   "凶悍残忍的野兽型合体"
+  ],
+  "moves": [
+   "组合体蛮力与齐射火力"
+  ]
+ },
+ {
+  "tier": "T5",
+  "rank": "19",
   "name": "Xemnu",
   "system": "Marvel",
   "version": "常态",
@@ -5914,7 +6404,45 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "12",
+  "rank": "20",
+  "name": "海底狂魔 King Poseidon",
+  "system": "变形金刚",
+  "version": "水中部队 · 组合金刚·水中型",
+  "ability": "六名海中部队合体，水域作战型合体金刚",
+  "peer": "",
+  "note": "合体修正：原分值低于单体钢锁（280）甚至低于红蜘蛛（14 量级错位）。合体金刚是 5–6 名战士的合成体，应稳居单体之上、领袖（威震天 3000／擎天柱 3900）之下，故重锚到 390",
+  "av": "avatar/T6_5_海底狂魔-King-Poseidon.jpeg",
+  "ty": "toy/T6_5_海底狂魔-King-Poseidon-toy.jpeg",
+  "score": {
+   "pow": 52,
+   "spe": 46,
+   "dur": 56,
+   "enr": 58,
+   "int": 42,
+   "real": 30,
+   "total": 390,
+   "uncapped": false
+  },
+  "rels": [],
+  "missingRels": [],
+  "story": "水中部队 · 组合金刚·水中型。六名海中部队合体，水域作战型合体金刚",
+  "comics": [
+   "变形金刚 G1 动画 / IDW 漫画原作"
+  ],
+  "films": [],
+  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=King%20Poseidon",
+  "bio": "变形金刚体系，海底狂魔 King Poseidon（水中部队 · 组合金刚·水中型）。六名海中部队合体，水域作战型合体金刚。",
+  "powers": [
+   "六名海中部队合体",
+   "水域作战型合体金刚"
+  ],
+  "moves": [
+   "组合体蛮力与齐射火力"
+  ]
+ },
+ {
+  "tier": "T5",
+  "rank": "21",
   "name": "Stryfe",
   "system": "Marvel",
   "version": "常态",
@@ -5952,7 +6480,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "13",
+  "rank": "22",
   "name": "Human Torch Johnny",
   "system": "Marvel",
   "version": "全开火焰",
@@ -5989,7 +6517,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "14",
+  "rank": "23",
   "name": "Ikaris",
   "system": "Marvel 永恒族",
   "version": "常态",
@@ -6028,7 +6556,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "15",
+  "rank": "24",
   "name": "Gilgamesh",
   "system": "Marvel 永恒族",
   "version": "常态",
@@ -6068,7 +6596,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "16",
+  "rank": "25",
   "name": "Iceman 全开",
   "system": "Marvel",
   "version": "Omega 全开",
@@ -6105,7 +6633,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "17",
+  "rank": "26",
   "name": "High Evolutionary 常态",
   "system": "Marvel",
   "version": "常态",
@@ -6142,7 +6670,100 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "18",
+  "rank": "27",
+  "name": "Gojo Satoru 六眼全开",
+  "system": "日漫(咒术回战)",
+  "version": "六眼全开·领域全解",
+  "ability": "无下限「无限」全开、领域伏魔御厨子＋无量空处双领域、反转术式",
+  "peer": "",
+  "note": "新增峰值行：六眼无间断运转＋双领域展开、咒力效率拉满。输出仍止于城市级，但领域内规则压制强，故 300（T5 档2），比常态 220 高约 1.4 倍，仍明显低于神话侧 1050+",
+  "av": "avatar/T5_2_Gojo-Satoru-六眼全开.jpeg",
+  "ty": "",
+  "score": {
+   "pow": 52,
+   "spe": 58,
+   "dur": 46,
+   "enr": 62,
+   "int": 68,
+   "real": 56,
+   "total": 300,
+   "uncapped": false
+  },
+  "rels": [],
+  "missingRels": [],
+  "story": "六眼全开态。无下限术式全开使近身攻击「永远到不了」，领域伏魔御厨子与无量空处可连开，反转术式自愈；咒力总量与效率达个人极限。",
+  "comics": [
+   "漫画 / 电视动画原作"
+  ],
+  "films": [
+   "《咒术回战》TV 动画"
+  ],
+  "wiki": "https://jujutsu-kaisen.fandom.com/wiki/Special:Search?search=Gojo%20Satoru",
+  "bio": "六眼全开态。无下限术式全开使近身攻击「永远到不了」，领域伏魔御厨子与无量空处可连开，反转术式自愈；咒力总量与效率达个人极限。",
+  "powers": [
+   "无下限·无限（近身不可触及）",
+   "六眼（术式解析与咒力精算）",
+   "反转术式自愈",
+   "领域展开·无量空处",
+   "虚式·茈"
+  ],
+  "moves": [
+   "虚式·茈",
+   "茈·爆",
+   "领域展开·无量空处",
+   "黑闪"
+  ],
+  "aka": [
+   "Gojo Satoru",
+   "五条悟",
+   "Gojo",
+   "最强咒术师"
+  ]
+ },
+ {
+  "tier": "T5",
+  "rank": "28",
+  "name": "Ryomen Sukuna 真身·领域全解",
+  "system": "日漫(咒术回战)",
+  "version": "真身·领域全解",
+  "ability": "解／捌连发、世界斩（空间切断）、真身咒力全开",
+  "peer": "",
+  "note": "新增峰值行：取回真身与全部手指后的满状态，世界斩可直接切开空间与无下限。300（T5 档2），与五条悟峰值并列，符合原著「两人同规格对峙」",
+  "av": "avatar/T5_2_Ryomen-Sukuna-宿傩-真身.jpeg",
+  "ty": "",
+  "score": {
+   "pow": 58,
+   "spe": 56,
+   "dur": 52,
+   "enr": 62,
+   "int": 64,
+   "real": 54,
+   "total": 300,
+   "uncapped": false
+  },
+  "rels": [],
+  "missingRels": [],
+  "story": "真身·领域全解。解与捌可连发切割，世界斩直接切断空间（可无视无下限类防御），咒力总量与恢复速度均为咒术界顶点。",
+  "comics": [
+   "漫画 / 电视动画原作"
+  ],
+  "films": [
+   "《咒术回战》TV 动画"
+  ],
+  "wiki": "https://jujutsu-kaisen.fandom.com/wiki/Special:Search?search=Ryomen%20Sukuna",
+  "bio": "真身·领域全解。解与捌可连发切割，世界斩直接切断空间（可无视无下限类防御），咒力总量与恢复速度均为咒术界顶点。",
+  "powers": [
+   "斩击/火焰/拆神级咒力"
+  ],
+  "moves": [
+   "解（斩击）",
+   "捌（火焰）",
+   "拆神级咒力"
+  ]
+ },
+ {
+  "tier": "T5",
+  "rank": "29",
   "name": "大筒木辉夜",
   "system": "日漫(Naruto)",
   "version": "始祖女神",
@@ -6182,7 +6803,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "19",
+  "rank": "30",
   "name": "钢锁 Grimlock",
   "system": "变形金刚",
   "version": "机器恐龙 · 恐龙首领",
@@ -6225,7 +6846,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "20",
+  "rank": "31",
   "name": "Doomsday",
   "system": "DC",
   "version": "常态",
@@ -6265,7 +6886,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "21",
+  "rank": "32",
   "name": "Shazam",
   "system": "DC",
   "version": "常态",
@@ -6305,7 +6926,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "22",
+  "rank": "33",
   "name": "MUI Goku",
   "system": "日漫(龙珠超)",
   "version": "自在极意",
@@ -6347,7 +6968,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "23",
+  "rank": "34",
   "name": "Gojo Satoru",
   "system": "日漫(咒术回战)",
   "version": "巅峰",
@@ -6399,7 +7020,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "24",
+  "rank": "35",
   "name": "Ryomen Sukuna 宿傩",
   "system": "日漫(咒术回战)",
   "version": "咒王",
@@ -6440,7 +7061,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "25",
+  "rank": "36",
   "name": "Vegeta ego",
   "system": "日漫(龙珠超)",
   "version": "自我极意",
@@ -6481,7 +7102,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "26",
+  "rank": "37",
   "name": "Monkey D. Luffy Gear 5",
   "aka": [
    "路飞",
@@ -6528,7 +7149,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "27",
+  "rank": "38",
   "name": "Naruto/Sasuke 峰值",
   "system": "日漫(Naruto)",
   "version": "终局",
@@ -6568,7 +7189,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "28",
+  "rank": "39",
   "name": "Gon Freecss",
   "aka": [
    "小杰",
@@ -6618,7 +7239,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "29",
+  "rank": "40",
   "name": "Ichigo 终解",
   "system": "日漫(Bleach)",
   "version": "终态",
@@ -6658,48 +7279,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "30",
-  "name": "冲云霄 Predaking",
-  "system": "变形金刚",
-  "version": "巨狰狞 · 组合金刚",
-  "ability": "六名巨狰狞合体，G1 最强合体之一，力量与凶猛兼备",
-  "peer": "对位其他合体金刚",
-  "note": "",
-  "av": "avatar/T5_4_冲云霄-Predaking.jpeg",
-  "ty": "toy/T5_4_冲云霄-Predaking-toy.jpeg",
-  "score": {
-   "pow": 56,
-   "spe": 44,
-   "dur": 44,
-   "enr": 44,
-   "int": 44,
-   "real": 44,
-   "total": 180,
-   "uncapped": false
-  },
-  "rels": [],
-  "missingRels": [
-   "其他合体金刚"
-  ],
-  "story": "巨狰狞 · 组合金刚。六名巨狰狞合体，G1 最强合体之一，力量与凶猛兼备",
-  "comics": [
-   "变形金刚 G1 动画 / IDW 漫画原作"
-  ],
-  "films": [],
-  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=Predaking",
-  "bio": "变形金刚体系，冲云霄 Predaking（巨狰狞 · 组合金刚）。六名巨狰狞合体，G1 最强合体之一，力量与凶猛兼备。在本榜中，对位其他合体金刚。",
-  "powers": [
-   "六名巨狰狞合体",
-   "G1 最强合体之一",
-   "力量与凶猛兼备"
-  ],
-  "moves": [
-   "组合体蛮力与齐射火力"
-  ]
- },
- {
-  "tier": "T5",
-  "rank": "31",
+  "rank": "41",
   "name": "Wonder of U 透龙",
   "system": "日漫(JoJo)",
   "version": "替身常态",
@@ -6739,7 +7319,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "32",
+  "rank": "42",
   "name": "Weather Report",
   "system": "日漫(JoJo)",
   "version": "替身常态",
@@ -6778,7 +7358,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "33",
+  "rank": "43",
   "name": "猪八戒",
   "system": "中国神话(西游)",
   "version": "常态",
@@ -6818,7 +7398,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "34",
+  "rank": "44",
   "name": "Killer Queen / BtD",
   "system": "日漫(JoJo)",
   "version": "Kira 态",
@@ -6858,7 +7438,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "35",
+  "rank": "45",
   "name": "沙僧",
   "system": "中国神话(西游)",
   "version": "常态",
@@ -6898,7 +7478,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "36",
+  "rank": "46",
   "name": "King Crimson Diavolo",
   "system": "日漫(JoJo)",
   "version": "替身常态",
@@ -6938,46 +7518,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "37",
-  "name": "计算王 Computron",
-  "system": "变形金刚",
-  "version": "神风队 · 组合金刚·智慧型",
-  "ability": "五名神风队合体，高速计算与战术分析，智力型合体",
-  "peer": "",
-  "note": "",
-  "av": "avatar/T5_5_计算王-Computron.jpeg",
-  "ty": "toy/T5_5_计算王-Computron-toy.jpeg",
-  "score": {
-   "pow": 44,
-   "spe": 54,
-   "dur": 44,
-   "enr": 44,
-   "int": 56,
-   "real": 44,
-   "total": 150,
-   "uncapped": false
-  },
-  "rels": [],
-  "missingRels": [],
-  "story": "神风队 · 组合金刚·智慧型。五名神风队合体，高速计算与战术分析，智力型合体",
-  "comics": [
-   "变形金刚 G1 动画 / IDW 漫画原作"
-  ],
-  "films": [],
-  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=Computron",
-  "bio": "变形金刚体系，计算王 Computron（神风队 · 组合金刚·智慧型）。五名神风队合体，高速计算与战术分析，智力型合体。",
-  "powers": [
-   "五名神风队合体",
-   "高速计算与战术分析",
-   "智力型合体"
-  ],
-  "moves": [
-   "组合体蛮力与齐射火力"
-  ]
- },
- {
-  "tier": "T5",
-  "rank": "38",
+  "rank": "47",
   "name": "钢铁侠 Tony Stark 峰值",
   "system": "Marvel",
   "version": "巅峰·纳米战甲",
@@ -7025,7 +7566,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "39",
+  "rank": "48",
   "name": "反浩克装甲 Hulkbuster",
   "system": "Marvel",
   "version": "重装·反浩克机甲",
@@ -7070,7 +7611,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "40",
+  "rank": "49",
   "name": "满大人 Mandarin（漫画峰值）",
   "system": "Marvel",
   "version": "反派·十环秘术",
@@ -7112,7 +7653,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "41",
+  "rank": "50",
   "name": "非凡龙 Fin Fang Foom",
   "system": "Marvel",
   "version": "巨型龙族·外星",
@@ -7150,83 +7691,6 @@ const RANK_DATA=[
   ],
   "moves": [
    "火焰吐息·蛮力"
-  ]
- },
- {
-  "tier": "T5",
-  "rank": "42",
-  "name": "守护神 Defensor",
-  "system": "变形金刚",
-  "version": "机器卫兵 · 组合金刚·防御型",
-  "ability": "五名机器卫兵合体，侧重防御与保护，组合稳定性高",
-  "peer": "",
-  "note": "",
-  "av": "avatar/T5_6_守护神-Defensor.jpeg",
-  "ty": "toy/T5_6_守护神-Defensor-toy.jpeg",
-  "score": {
-   "pow": 44,
-   "spe": 44,
-   "dur": 54,
-   "enr": 44,
-   "int": 44,
-   "real": 44,
-   "total": 100,
-   "uncapped": false
-  },
-  "rels": [],
-  "missingRels": [],
-  "story": "机器卫兵 · 组合金刚·防御型。五名机器卫兵合体，侧重防御与保护，组合稳定性高",
-  "comics": [
-   "变形金刚 G1 动画 / IDW 漫画原作"
-  ],
-  "films": [],
-  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=Defensor",
-  "bio": "变形金刚体系，守护神 Defensor（机器卫兵 · 组合金刚·防御型）。五名机器卫兵合体，侧重防御与保护，组合稳定性高。",
-  "powers": [
-   "五名机器卫兵合体",
-   "侧重防御与保护",
-   "组合稳定性高"
-  ],
-  "moves": [
-   "组合体蛮力与齐射火力"
-  ]
- },
- {
-  "tier": "T5",
-  "rank": "43",
-  "name": "大无畏 Superion",
-  "system": "变形金刚",
-  "version": "飞行太保 · 组合金刚·空中型",
-  "ability": "五名飞行太保合体，空战与高速俯冲见长",
-  "peer": "",
-  "note": "",
-  "av": "avatar/T5_7_大无畏-Superion.jpeg",
-  "ty": "toy/T5_7_大无畏-Superion-toy.jpeg",
-  "score": {
-   "pow": 44,
-   "spe": 54,
-   "dur": 44,
-   "enr": 44,
-   "int": 44,
-   "real": 44,
-   "total": 100,
-   "uncapped": false
-  },
-  "rels": [],
-  "missingRels": [],
-  "story": "飞行太保 · 组合金刚·空中型。五名飞行太保合体，空战与高速俯冲见长",
-  "comics": [
-   "变形金刚 G1 动画 / IDW 漫画原作"
-  ],
-  "films": [],
-  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=Superion",
-  "bio": "变形金刚体系，大无畏 Superion（飞行太保 · 组合金刚·空中型）。五名飞行太保合体，空战与高速俯冲见长。",
-  "powers": [
-   "五名飞行太保合体",
-   "空战与高速俯冲见长"
-  ],
-  "moves": [
-   "组合体蛮力与齐射火力"
   ]
  },
  {
@@ -8411,44 +8875,6 @@ const RANK_DATA=[
  {
   "tier": "T6",
   "rank": "32",
-  "name": "飞天虎 Menasor",
-  "system": "变形金刚",
-  "version": "抢劫队 · 组合金刚",
-  "ability": "五名抢劫队合体，攻击性强但意识不稳",
-  "peer": "",
-  "note": "",
-  "av": "avatar/T6_1_飞天虎-Menasor.jpeg",
-  "ty": "toy/T6_1_飞天虎-Menasor-toy.jpeg",
-  "score": {
-   "pow": 32,
-   "spe": 26,
-   "dur": 32,
-   "enr": 30,
-   "int": 22,
-   "real": 20,
-   "total": 33,
-   "uncapped": false
-  },
-  "rels": [],
-  "missingRels": [],
-  "story": "抢劫队 · 组合金刚。五名抢劫队合体，攻击性强但意识不稳",
-  "comics": [
-   "变形金刚 G1 动画 / IDW 漫画原作"
-  ],
-  "films": [],
-  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=Menasor",
-  "bio": "变形金刚体系，飞天虎 Menasor（抢劫队 · 组合金刚）。五名抢劫队合体，攻击性强但意识不稳。",
-  "powers": [
-   "五名抢劫队合体",
-   "攻击性强但意识不稳"
-  ],
-  "moves": [
-   "组合体蛮力与齐射火力"
-  ]
- },
- {
-  "tier": "T6",
-  "rank": "33",
   "name": "Vindicator James Hudson",
   "system": "Marvel",
   "version": "装甲 cyborg",
@@ -8484,7 +8910,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "34",
+  "rank": "33",
   "name": "Vindicator Heather Hudson",
   "system": "Marvel",
   "version": "地热装甲",
@@ -8519,7 +8945,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "35",
+  "rank": "34",
   "name": "Prowler",
   "system": "Marvel",
   "version": "常态",
@@ -8554,7 +8980,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "36",
+  "rank": "35",
   "name": "Squirrel Girl",
   "system": "Marvel",
   "version": "常态",
@@ -8592,7 +9018,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "37",
+  "rank": "36",
   "name": "Jake Lockley",
   "system": "Marvel",
   "version": "月光骑士人格",
@@ -8632,7 +9058,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "38",
+  "rank": "37",
   "name": "Steven / Mr. Knight",
   "system": "Marvel",
   "version": "月光骑士人格",
@@ -8672,46 +9098,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "39",
-  "name": "混天豹 Bruticus",
-  "system": "变形金刚",
-  "version": "战车队 · 组合金刚",
-  "ability": "五名战车队合体，火力厚重，蛮力强但智力偏低",
-  "peer": "",
-  "note": "",
-  "av": "avatar/T6_2_混天豹-Bruticus.jpeg",
-  "ty": "toy/T6_2_混天豹-Bruticus-toy.jpeg",
-  "score": {
-   "pow": 42,
-   "spe": 30,
-   "dur": 30,
-   "enr": 30,
-   "int": 42,
-   "real": 30,
-   "total": 27,
-   "uncapped": false
-  },
-  "rels": [],
-  "missingRels": [],
-  "story": "战车队 · 组合金刚。五名战车队合体，火力厚重，蛮力强但智力偏低",
-  "comics": [
-   "变形金刚 G1 动画 / IDW 漫画原作"
-  ],
-  "films": [],
-  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=Bruticus",
-  "bio": "变形金刚体系，混天豹 Bruticus（战车队 · 组合金刚）。五名战车队合体，火力厚重，蛮力强但智力偏低。",
-  "powers": [
-   "五名战车队合体",
-   "火力厚重",
-   "蛮力强但智力偏低"
-  ],
-  "moves": [
-   "组合体蛮力与齐射火力"
-  ]
- },
- {
-  "tier": "T6",
-  "rank": "40",
+  "rank": "38",
   "name": "Aquaman 海王",
   "system": "DC",
   "version": "常态",
@@ -8750,7 +9137,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "41",
+  "rank": "39",
   "name": "Martian Manhunter",
   "system": "DC",
   "version": "常态",
@@ -8789,7 +9176,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "42",
+  "rank": "40",
   "name": "绿灯侠",
   "system": "DC",
   "version": "常态",
@@ -8828,7 +9215,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "43",
+  "rank": "41",
   "name": "Flash 常态",
   "system": "DC",
   "version": "常态",
@@ -8867,7 +9254,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "44",
+  "rank": "42",
   "name": "Supergirl",
   "system": "DC",
   "version": "常态",
@@ -8906,7 +9293,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "45",
+  "rank": "43",
   "name": "蝙蝠侠(凡人峰值)",
   "system": "DC",
   "version": "装备巅峰",
@@ -8946,7 +9333,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "46",
+  "rank": "44",
   "name": "Wally West（沃利·韦斯特）",
   "system": "DC",
   "version": "峰值 Flash（Speed Metal 造型）",
@@ -8988,7 +9375,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "47",
+  "rank": "45",
   "name": "Jay Garrick（杰伊·加里克）",
   "system": "DC",
   "version": "初代闪电侠（Speed Metal 造型）",
@@ -9030,45 +9417,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "48",
-  "name": "求雨鬼 Abominus",
-  "system": "变形金刚",
-  "version": "龙头部队 · 组合金刚",
-  "ability": "五名龙头部队合体，凶悍残忍的野兽型合体",
-  "peer": "",
-  "note": "",
-  "av": "avatar/T6_3_求雨鬼-Abominus.jpeg",
-  "ty": "toy/T6_3_求雨鬼-Abominus-toy.jpeg",
-  "score": {
-   "pow": 32,
-   "spe": 28,
-   "dur": 30,
-   "enr": 28,
-   "int": 22,
-   "real": 20,
-   "total": 20,
-   "uncapped": false
-  },
-  "rels": [],
-  "missingRels": [],
-  "story": "龙头部队 · 组合金刚。五名龙头部队合体，凶悍残忍的野兽型合体",
-  "comics": [
-   "变形金刚 G1 动画 / IDW 漫画原作"
-  ],
-  "films": [],
-  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=Abominus",
-  "bio": "变形金刚体系，求雨鬼 Abominus（龙头部队 · 组合金刚）。五名龙头部队合体，凶悍残忍的野兽型合体。",
-  "powers": [
-   "五名龙头部队合体",
-   "凶悍残忍的野兽型合体"
-  ],
-  "moves": [
-   "组合体蛮力与齐射火力"
-  ]
- },
- {
-  "tier": "T6",
-  "rank": "49",
+  "rank": "46",
   "name": "常态 Goku/Vegeta",
   "system": "日漫(龙珠)",
   "version": "常态",
@@ -9108,7 +9457,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "50",
+  "rank": "47",
   "name": "青年 Naruto/Sasuke",
   "system": "日漫(Naruto)",
   "version": "青年态",
@@ -9148,7 +9497,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "51",
+  "rank": "48",
   "name": "Luffy 常态",
   "aka": [
    "路飞",
@@ -9192,7 +9541,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "52",
+  "rank": "49",
   "name": "Ichigo 常态",
   "system": "日漫(Bleach)",
   "version": "常态",
@@ -9232,7 +9581,49 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "53",
+  "rank": "50",
+  "name": "Kid Flash（Wallace West）",
+  "system": "DC",
+  "version": "青年神速力（Speed Metal 造型）",
+  "ability": "神速力高速，辈分与成熟度低于成年闪电侠",
+  "peer": "与 Deathstroke 同级",
+  "note": "口径修正：原 1.7（T7）低于「弱 JoJo 替身/普通人 1.3」之上仅 0.4，与同系 Wally 21、Jay 20 差 10 倍以上；神速力持有者应同域，重锚 18（T6 档5）",
+  "av": "avatar/T7_1_Kid-FlashWallace-West.jpeg",
+  "ty": "toy/T7_1_Kid-FlashWallace-West-toy.jpeg",
+  "score": {
+   "pow": 26,
+   "spe": 60,
+   "dur": 22,
+   "enr": 30,
+   "int": 40,
+   "real": 20,
+   "total": 18,
+   "uncapped": false
+  },
+  "rels": [
+   "Deathstroke"
+  ],
+  "missingRels": [],
+  "story": "青年神速力（Speed Metal 造型）。神速力高速，辈分与成熟度低于成年闪电侠",
+  "comics": [
+   "DC 漫画原作"
+  ],
+  "films": [
+   "DC 闪电侠动画"
+  ],
+  "wiki": "https://dc.fandom.com/wiki/Special:Search?search=Kid%20Flash%20Wallace%20West",
+  "bio": "DC体系，Kid Flash（Wallace West）（青年神速力（Speed Metal 造型））。神速力高速，辈分与成熟度低于成年闪电侠。在本榜中，与 Deathstroke 同级。备注：新一代 Kid Flash（Wallace West）。",
+  "powers": [
+   "神速力高速",
+   "辈分与成熟度低于成年闪电侠"
+  ],
+  "moves": [
+   "神速力奔跑·超级速度"
+  ]
+ },
+ {
+  "tier": "T6",
+  "rank": "51",
   "name": "鬼灭柱级",
   "system": "日漫(鬼灭)",
   "version": "柱",
@@ -9271,7 +9662,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "54",
+  "rank": "52",
   "name": "Deku 峰值",
   "system": "日漫(我的英雄学院)",
   "version": "峰值",
@@ -9311,7 +9702,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "55",
+  "rank": "53",
   "name": "Natsu",
   "system": "日漫(妖尾)",
   "version": "常态",
@@ -9350,47 +9741,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "56",
-  "name": "大力神 Devastator",
-  "system": "变形金刚",
-  "version": "挖地虎 · 组合金刚·首个合体",
-  "ability": "六名挖地虎合体，史上第一个组合金刚，工程改造型，戏份与人气最高",
-  "peer": "",
-  "note": "",
-  "av": "avatar/T6_4_大力神-Devastator.jpeg",
-  "ty": "toy/T6_4_大力神-Devastator-toy.jpeg",
-  "score": {
-   "pow": 32,
-   "spe": 24,
-   "dur": 32,
-   "enr": 28,
-   "int": 26,
-   "real": 20,
-   "total": 16,
-   "uncapped": false
-  },
-  "rels": [],
-  "missingRels": [],
-  "story": "挖地虎 · 组合金刚·首个合体。六名挖地虎合体，史上第一个组合金刚，工程改造型，戏份与人气最高",
-  "comics": [
-   "变形金刚 G1 动画 / IDW 漫画原作"
-  ],
-  "films": [],
-  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=Devastator",
-  "bio": "变形金刚体系，大力神 Devastator（挖地虎 · 组合金刚·首个合体）。六名挖地虎合体，史上第一个组合金刚，工程改造型，戏份与人气最高。",
-  "powers": [
-   "六名挖地虎合体",
-   "史上第一个组合金刚",
-   "工程改造型",
-   "戏份与人气最高"
-  ],
-  "moves": [
-   "组合体蛮力与齐射火力"
-  ]
- },
- {
-  "tier": "T6",
-  "rank": "57",
+  "rank": "54",
   "name": "晓美焰(常态) Homura",
   "system": "日漫(小圆)",
   "version": "魔法少女常态",
@@ -9434,45 +9785,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "58",
-  "name": "海底狂魔 King Poseidon",
-  "system": "变形金刚",
-  "version": "水中部队 · 组合金刚·水中型",
-  "ability": "六名海中部队合体，水域作战型合体金刚",
-  "peer": "",
-  "note": "",
-  "av": "avatar/T6_5_海底狂魔-King-Poseidon.jpeg",
-  "ty": "toy/T6_5_海底狂魔-King-Poseidon-toy.jpeg",
-  "score": {
-   "pow": 30,
-   "spe": 28,
-   "dur": 30,
-   "enr": 28,
-   "int": 24,
-   "real": 20,
-   "total": 15,
-   "uncapped": false
-  },
-  "rels": [],
-  "missingRels": [],
-  "story": "水中部队 · 组合金刚·水中型。六名海中部队合体，水域作战型合体金刚",
-  "comics": [
-   "变形金刚 G1 动画 / IDW 漫画原作"
-  ],
-  "films": [],
-  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=King%20Poseidon",
-  "bio": "变形金刚体系，海底狂魔 King Poseidon（水中部队 · 组合金刚·水中型）。六名海中部队合体，水域作战型合体金刚。",
-  "powers": [
-   "六名海中部队合体",
-   "水域作战型合体金刚"
-  ],
-  "moves": [
-   "组合体蛮力与齐射火力"
-  ]
- },
- {
-  "tier": "T6",
-  "rank": "59",
+  "rank": "55",
   "name": "主流 JoJo 替身主力",
   "system": "日漫(JoJo)",
   "version": "替身常态",
@@ -9509,7 +9822,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "60",
+  "rank": "56",
   "name": "红蜘蛛 Starscream",
   "system": "变形金刚",
   "version": "霸天虎 · 空战指挥官",
@@ -9552,7 +9865,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "61",
+  "rank": "57",
   "name": "战争机器 War Machine（Rhodey）",
   "system": "Marvel",
   "version": "重火力军用装甲",
@@ -9597,7 +9910,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "62",
+  "rank": "58",
   "name": "杰诺斯 Genos",
   "system": "日漫(一拳超人)",
   "version": "改造人·生化机械身躯",
@@ -9644,7 +9957,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "63",
+  "rank": "59",
   "name": "救援装甲 Rescue（Pepper Potts）",
   "system": "Marvel",
   "version": "救援型装甲",
@@ -9688,7 +10001,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "64",
+  "rank": "60",
   "name": "铁心 Ironheart（Riri Williams）",
   "system": "Marvel",
   "version": "二代钢铁侠",
@@ -9732,7 +10045,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "65",
+  "rank": "61",
   "name": "铁霸王 Iron Monger（Obadiah Stane）",
   "system": "Marvel",
   "version": "初代反派装甲",
@@ -9775,7 +10088,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "66",
+  "rank": "62",
   "name": "钢铁爱国者 Iron Patriot（Norman Osborn）",
   "system": "Marvel",
   "version": "美队配色重型装甲",
@@ -9818,7 +10131,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "67",
+  "rank": "63",
   "name": "绯红机甲 Crimson Dynamo",
   "system": "Marvel",
   "version": "苏联能量装甲",
@@ -9859,7 +10172,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "68",
+  "rank": "64",
   "name": "钛甲人 Titanium Man",
   "system": "Marvel",
   "version": "苏联重装装甲",
@@ -9900,7 +10213,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "69",
+  "rank": "65",
   "name": "天庭天兵头领",
   "system": "中国神话",
   "version": "常规",
@@ -9937,7 +10250,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "70",
+  "rank": "66",
   "name": "声波 Soundwave",
   "system": "变形金刚",
   "version": "霸天虎 · 情报官",
@@ -10550,48 +10863,6 @@ const RANK_DATA=[
  {
   "tier": "T7",
   "rank": "16",
-  "name": "Kid Flash（Wallace West）",
-  "system": "DC",
-  "version": "青年神速力（Speed Metal 造型）",
-  "ability": "神速力高速，辈分与成熟度低于成年闪电侠",
-  "peer": "与 Deathstroke 同级",
-  "note": "新一代 Kid Flash（Wallace West）",
-  "av": "avatar/T7_1_Kid-FlashWallace-West.jpeg",
-  "ty": "toy/T7_1_Kid-FlashWallace-West-toy.jpeg",
-  "score": {
-   "pow": 18,
-   "spe": 28,
-   "dur": 18,
-   "enr": 18,
-   "int": 18,
-   "real": 18,
-   "total": 1.7000000000000002,
-   "uncapped": false
-  },
-  "rels": [
-   "Deathstroke"
-  ],
-  "missingRels": [],
-  "story": "青年神速力（Speed Metal 造型）。神速力高速，辈分与成熟度低于成年闪电侠",
-  "comics": [
-   "DC 漫画原作"
-  ],
-  "films": [
-   "DC 闪电侠动画"
-  ],
-  "wiki": "https://dc.fandom.com/wiki/Special:Search?search=Kid%20Flash%20Wallace%20West",
-  "bio": "DC体系，Kid Flash（Wallace West）（青年神速力（Speed Metal 造型））。神速力高速，辈分与成熟度低于成年闪电侠。在本榜中，与 Deathstroke 同级。备注：新一代 Kid Flash（Wallace West）。",
-  "powers": [
-   "神速力高速",
-   "辈分与成熟度低于成年闪电侠"
-  ],
-  "moves": [
-   "神速力奔跑·超级速度"
-  ]
- },
- {
-  "tier": "T7",
-  "rank": "17",
   "name": "Jimmy Woo",
   "system": "Marvel MCU",
   "version": "电影态",
@@ -10629,7 +10900,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T7",
-  "rank": "18",
+  "rank": "17",
   "name": "Moloids",
   "system": "Marvel",
   "version": "种族",
@@ -10664,7 +10935,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T7",
-  "rank": "19",
+  "rank": "18",
   "name": "普通忍者/武士/猎人/咒术师",
   "system": "日漫",
   "version": "路人",
@@ -10699,7 +10970,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T7",
-  "rank": "20",
+  "rank": "19",
   "name": "弱 JoJo 替身/普通人",
   "system": "日漫(JoJo)",
   "version": "弱替身",
@@ -10736,7 +11007,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T7",
-  "rank": "21",
+  "rank": "20",
   "name": "小妖/山精/地仙/凡人武将",
   "system": "中国神话",
   "version": "常规",
@@ -10771,7 +11042,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T7",
-  "rank": "22",
+  "rank": "21",
   "name": "Baxter Stockman",
   "system": "TMNT",
   "version": "苍蝇突变体",
@@ -10809,7 +11080,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T7",
-  "rank": "23",
+  "rank": "22",
   "name": "霍华德·斯塔克 Howard Stark",
   "system": "Marvel",
   "version": "凡人·天才发明家",

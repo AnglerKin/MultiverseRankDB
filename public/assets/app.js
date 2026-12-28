@@ -8,7 +8,7 @@ const count = document.getElementById('count');
 const modal = document.getElementById('modal');
 const modalBody = document.getElementById('modalBody');
 const toast = document.getElementById('toast');
-const VERSION = 'v1.8.6';
+const VERSION = 'v1.8.7';
 const homeBtn = document.getElementById('homeBtn');
 const backTop = document.getElementById('backTop');
 
@@ -298,6 +298,13 @@ const I18N = {
 
 let lang = localStorage.getItem('mr_lang') || 'zh';
 if (!I18N[lang]) lang = 'zh';
+const SYSTEM_EN={"中国神话": "Chinese Mythology", "中国神话(儒教/封神)": "Chinese Mythology (Confucianism / Fengshen)", "中国神话(封神)": "Chinese Mythology (Fengshen)", "中国神话(封神小说)": "Chinese Mythology (Fengshen novel)", "中国神话(小说)": "Chinese Mythology (novel)", "中国神话(西游)": "Chinese Mythology (Journey to the West)", "中国神话(西游/佛教)": "Chinese Mythology (Journey to the West / Buddhism)", "中国神话(西游/道教)": "Chinese Mythology (Journey to the West / Daoism)", "中国神话(道教)": "Chinese Mythology (Daoism)", "国漫(仙逆)": "Chinese Manhua (Xian Ni)", "国漫(凡人修仙传)": "Chinese Manhua (A Record of a Mortal's Journey)", "国漫(吞噬星空)": "Chinese Manhua (Swallowed Star)", "国漫(完美世界)": "Chinese Manhua (Perfect World)", "国漫(斗破苍穹)": "Chinese Manhua (Battle Through the Heavens)", "国漫(斗罗大陆)": "Chinese Manhua (Soul Land)", "国漫(星辰变)": "Chinese Manhua (Stellar Transformations)", "国漫(武庚纪)": "Chinese Manhua (Wu Geng Ji)", "国漫(聚宝仙盆)": "Chinese Manhua (Treasure Basin)", "国漫(遮天)": "Chinese Manhua (Shrouding the Heavens)", "日漫": "Japanese Manga", "日漫(Bleach)": "Japanese Manga (Bleach)", "日漫(HxH)": "Japanese Manga (Hunter x Hunter)", "日漫(H×H)": "Japanese Manga (Hunter x Hunter)", "日漫(JoJo)": "Japanese Manga (JoJo)", "日漫(JoJo 游戏)": "Japanese Manga (JoJo game)", "日漫(Mob Psycho)": "Japanese Manga (Mob Psycho 100)", "日漫(Naruto)": "Japanese Manga (Naruto)", "日漫(Overlord)": "Japanese Manga (Overlord)", "日漫(一拳超人)": "Japanese Manga (One Punch Man)", "日漫(史莱姆)": "Japanese Manga (Slime)", "日漫(咒术回战)": "Japanese Manga (Jujutsu Kaisen)", "日漫(天元突破)": "Japanese Manga (Gurren Lagann)", "日漫(妖尾)": "Japanese Manga (Fairy Tail)", "日漫(小圆)": "Japanese Manga (Madoka)", "日漫(小圆叛逆)": "Japanese Manga (Madoka: Rebellion)", "日漫(恶魔高校)": "Japanese Manga (High School DxD)", "日漫(我的英雄学院)": "Japanese Manga (My Hero Academia)", "日漫(海猫)": "Japanese Manga (Umineko)", "日漫(海贼王)": "Japanese Manga (One Piece)", "日漫(鬼灭)": "Japanese Manga (Demon Slayer)", "日漫(魔王学院)": "Japanese Manga (Misfit of Demon King Academy)", "日漫(龙珠)": "Japanese Manga (Dragon Ball)", "日漫(龙珠超)": "Japanese Manga (Dragon Ball Super)", "变形金刚": "Transformers", "原创概念": "Original Concept"};
+function sysName(v){
+  if(lang!=='en'||!v) return v;
+  if(SYSTEM_EN[v]) return SYSTEM_EN[v];
+  return v.replace(/^中国神话/, 'Chinese Mythology').replace(/^国漫/, 'Chinese Manhua')
+          .replace(/^日漫/, 'Japanese Manga').replace(/^变形金刚/, 'Transformers').replace(/^原创概念/, 'Original Concept');
+}
 function t(key, vars) {
   let s = (I18N[lang][key] || I18N.zh[key] || key);
   if (vars) Object.keys(vars).forEach(k => { s = s.replace('{' + k + '}', vars[k]); });
@@ -416,7 +423,7 @@ function fmtPower(r){const sc=r.score||r;return sc.uncapped?'∞':'×'+Number(sc
 function fmtAxis(v){return v==null?'–':Number(v).toFixed(1);}
 let HIDDEN = loadHidden();
 function isHidden(name){ return HIDDEN.includes(name); }
-function bust(src){return src?src+(src.includes('?')?'&':'?')+'v=20261229j':src;}
+function bust(src){return src?src+(src.includes('?')?'&':'?')+'v=20261229k':src;}
 function avatarHtml(r, cls){
   const src=bust(r.av||'');
   const eager=/cmp-av|modal-av/.test(cls);
@@ -558,7 +565,7 @@ function render(){
       card.innerHTML=`${av}
         <div class="body">
           <div class="name">${esc(dispName(r))}</div>
-          <div class="badges"><span class="badge sys">${esc(r.system)}</span><span class="badge seq">#${seqMap[r.name]}</span><span class="badge">${esc(r.version)}</span></div>
+          <div class="badges"><span class="badge sys">${esc(sysName(r.system))}</span><span class="badge seq">#${seqMap[r.name]}</span><span class="badge">${esc(r.version)}</span></div>
           ${scoreLine(r)}
           <p class="ability">${esc(r.ability)}</p>
           ${ty}
@@ -611,7 +618,7 @@ function renderGenCard(term, r){
       <div>
         <div class="modal-name">${esc(dispName(r))}</div>
         <div class="badges">
-          <span class="badge sys">${esc(r.system)}</span>
+          <span class="badge sys">${esc(sysName(r.system))}</span>
           <span class="badge">${esc(r.version)}</span>
           <span class="badge seq">${esc(r.tier)}</span>
           <span class="badge">${esc(kindBadge)}</span>
@@ -690,13 +697,43 @@ function relChip(name, matched){
   return el;
 }
 
+const enPending={};
+let curDetail=null;
+function enCacheRead(){ try{ return JSON.parse(localStorage.getItem('mr_en_cache')||'{}'); }catch(e){ return {}; } }
+async function ensureEn(r){
+  if(lang!=='en' || typeof EN_TEXT==='undefined') return;
+  if(EN_TEXT[r.name] || enPending[r.name]) return;
+  const cache=enCacheRead();
+  if(cache[r.name]){ EN_TEXT[r.name]=cache[r.name]; if(curDetail===r.name) openDetail(r.name); return; }
+  enPending[r.name]=1;
+  try{
+    const g=await fetch('/api/translate',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({items:[{name:r.name,version:r.version||'',ability:r.ability||'',note:r.note||'',bio:r.bio||r.story||''}]})});
+    if(g.ok){
+      const j=await g.json().catch(()=>({}));
+      const tr=(j.items||[])[0];
+      if(tr && (tr.ability||tr.bio)){
+        EN_TEXT[r.name]=tr; const c=enCacheRead(); c[r.name]=tr;
+        try{ localStorage.setItem('mr_en_cache',JSON.stringify(c)); }catch(e){}
+        if(curDetail===r.name) openDetail(r.name);
+      }
+    }
+  }catch(e){}
+  delete enPending[r.name];
+}
+function enText(r){
+  return (lang==='en' && typeof EN_TEXT!=='undefined' && EN_TEXT[r.name]) ? EN_TEXT[r.name] : null;
+}
 function bioParagraphs(r){
-  const bio=r.bio||r.story||r.ability||'';
+  const _et=enText(r);
+  const bio=_et?( _et.bio||_et.ability||'' ):(r.bio||r.story||r.ability||'');
   return bio.split(/(?<=。)/).map(x=>x.trim()).filter(Boolean).map(x=>`<p>${esc(x)}</p>`).join('');
 }
 
 function openDetail(name){
   const r=findByName(name); if(!r) return;
+  curDetail=name;
+  ensureEn(r);
   const seq=seqMap[name]||'-';
   const av=avatarHtml(r,'modal-av');
   const ty=r.ty?`<div class="meta"><b>${t('figure')}：</b><img class="toy-mini" src="${r.ty}" alt="figure"></div>`:'';
@@ -704,14 +741,17 @@ function openDetail(name){
   const miss=(r.missingRels||[]).map(n=>relChip(n,false));
   const comics=(r.comics||[]).length?`<div class="modal-section"><b>${t('source')}</b><ul class="media-list">${r.comics.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:'';
   const films=(r.films||[]).length?`<div class="modal-section"><b>${t('media')}</b><ul class="media-list">${r.films.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:'';
-  const powers=(r.powers&&r.powers.length)?`<ul class="media-list">${r.powers.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:(r.ability?`<p>${esc(r.ability)}</p>`:'—');
+  const _en=enText(r);
+  const _abil=(_en&&_en.ability)?_en.ability:r.ability;
+  const powers=(r.powers&&r.powers.length)?`<ul class="media-list">${r.powers.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:(_abil?`<p>${esc(_abil)}</p>`:'—');
   const moves=(r.moves&&r.moves.length)?`<ul class="media-list moves-list">${r.moves.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
   const ownTag=isBuiltin(r.name)?t('builtinTag'):t('customBadge');
+  const _noteTxt=(lang==='en')?((_en&&_en.note)||''):r.note;
   modalBody.innerHTML=`
     <div class="modal-head">${av}
       <div>
         <div class="modal-name">${esc(dispName(r))}</div>
-        <div class="badges"><span class="badge sys">${esc(r.system)}</span><span class="badge">${esc(r.version)}</span><span class="badge">${r.tier} · #${seq} · ${t('rank')} ${esc(r.rank)}</span><span class="badge tag-own">${ownTag}</span></div>
+        <div class="badges"><span class="badge sys">${esc(sysName(r.system))}</span><span class="badge">${esc((_en&&_en.version)||r.version)}</span><span class="badge">${r.tier} · #${seq} · ${t('rank')} ${esc(r.rank)}</span><span class="badge tag-own">${ownTag}</span></div>
         <div class="score-line big"><span class="score-total">${t('totalPower')} <b>${fmtPower(r)}</b></span><span class="score-sub">${r.score.uncapped?t('uncapped'):t('powerCivilian',{n:Number(r.score.total).toLocaleString('en-US')})}</span></div>
         <div class="modal-actions row">
           ${r.wiki?`<a class="btn wiki-btn" href="${esc(r.wiki)}" target="_blank" rel="noopener">${t('wiki')}</a>`:''}
@@ -722,13 +762,14 @@ function openDetail(name){
       </div>
     </div>
     <div class="modal-score">${axisBars(r.score)}</div>
+    ${(lang==='en'&&!_en)?`<div class="gen-conf">Original Chinese setting text — English translation pending for this entry.</div>`:''}
     <div class="modal-section"><b>${t('background')}</b><div class="bio">${bioParagraphs(r)}</div></div>
     <div class="modal-section"><b>${t('abilities')}</b>${powers}</div>
     ${moves?`<div class="modal-section"><b>${t('moves')}</b>${moves}</div>`:''}
     ${comics}
     ${films}
     ${r.peer?`<div class="modal-section"><b>${t('peer')}</b><p>${esc(r.peer)}</p></div>`:''}
-    ${r.note?`<div class="modal-section"><b>${t('note')}</b><p>${esc(r.note)}</p></div>`:''}
+    ${(_noteTxt)?`<div class="modal-section"><b>${t('note')}</b><p>${esc(_noteTxt)}</p></div>`:''}
     ${ty}
     ${rels.length||miss.length?`<div class="modal-section"><b>${t('related')}</b><div class="chips">${rels.map(c=>c.outerHTML).join('')}${miss.map(c=>c.outerHTML).join('')}</div></div>`:''}
   `;
@@ -1051,7 +1092,7 @@ function cmpCard(r, side){
   return `<div class="cmp-card ${side}">
     ${av}
     <div class="cmp-name">${esc(dispName(r))}</div>
-    <div class="badges"><span class="badge sys">${esc(r.system)}</span><span class="badge">${esc(r.tier)}${seqMap[r.name]?` · #${seqMap[r.name]}`:''}</span></div>
+    <div class="badges"><span class="badge sys">${esc(sysName(r.system))}</span><span class="badge">${esc(r.tier)}${seqMap[r.name]?` · #${seqMap[r.name]}`:''}</span></div>
     <div class="cmp-total">${fmtPower(r)}</div>
     <div class="cmp-bars">${axisBars(r.score)}</div>
     <p class="cmp-ability">${esc(r.ability)}</p>

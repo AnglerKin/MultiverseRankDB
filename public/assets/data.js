@@ -1183,7 +1183,111 @@ const RANK_DATA=[
  },
  {
   "tier": "T2",
-  "rank": "15",
+  "name": "石昊",
+  "system": "国漫(完美世界)",
+  "version": "荒天帝 / 祭道之上",
+  "ability": "独断万古、仙帝法则、斩断时间长河、化诸天为己身",
+  "peer": "对位 Anti-Spiral / 盘古",
+  "note": "祭道之上，可隔绝整条时间长河、改写诸天因果；真身横渡上苍之上。",
+  "av": "avatar/T2_19_石昊.jpeg",
+  "ty": "toy/T2_19_石昊-toy.jpeg",
+  "score": {
+   "pow": 88,
+   "spe": 86,
+   "dur": 88,
+   "enr": 90,
+   "int": 82,
+   "real": 94,
+   "total": 2750000000,
+   "uncapped": false
+  },
+  "rels": [
+   "叶凡",
+   "狠人大帝"
+  ],
+  "missingRels": [],
+  "story": "荒天帝。独断万古，把一个时代从时间长河里整个斩出去；仙帝之上再进一步，成就祭道之上，真身可横渡上苍之上，被视作诸天万界最高一档的存在。",
+  "comics": [
+   "《完美世界》小说（辰东）"
+  ],
+  "films": [
+   "《完美世界》动画（腾讯视频 / 福煦影视）"
+  ],
+  "wiki": "https://baike.baidu.com/search?word=%E7%9F%B3%E6%98%8A",
+  "bio": "国漫(完美世界)体系，石昊（荒天帝 / 祭道之上）。独断万古、仙帝法则、斩断时间长河、化诸天为己身。备注：祭道之上，可改写诸天因果。",
+  "powers": [
+   "独断万古",
+   "仙帝法则",
+   "时间/因果改写",
+   "化诸天为己身"
+  ],
+  "moves": [
+   "独断万古",
+   "岁月之刀",
+   "以身化道"
+  ],
+  "aka": [
+   "石昊",
+   "荒天帝",
+   "小石头"
+  ],
+  "rank": "15"
+ },
+ {
+  "tier": "T2",
+  "name": "叶凡",
+  "system": "国漫(遮天)",
+  "version": "叶天帝 / 红尘仙→祭道之上",
+  "ability": "圣体大成、源天书、天帝权柄、诸天共鸣",
+  "peer": "对位 石昊 同代",
+  "note": "与石昊同处祭道之上，红尘中证道，可镇压诸天。",
+  "av": "avatar/T2_20_叶凡.jpeg",
+  "ty": "toy/T2_20_叶凡-toy.jpeg",
+  "score": {
+   "pow": 87,
+   "spe": 84,
+   "dur": 86,
+   "enr": 85,
+   "int": 84,
+   "real": 90,
+   "total": 2400000000,
+   "uncapped": false
+  },
+  "rels": [
+   "狠人大帝",
+   "石昊"
+  ],
+  "missingRels": [],
+  "story": "叶天帝。地球上来的普通大学生，被九龙拉棺带到北斗，靠荒古圣体一路证道，终成天庭之主、人族天帝；末法年代仍在红尘中成仙，最终站到祭道之上。",
+  "comics": [
+   "《遮天》小说（辰东）"
+  ],
+  "films": [
+   "《遮天》动画（腾讯视频 / 中影年年）"
+  ],
+  "wiki": "https://baike.baidu.com/search?word=%E5%8F%B6%E5%87%A1",
+  "bio": "国漫(遮天)体系，叶凡（叶天帝 / 红尘仙→祭道之上）。圣体大成、源天书、天帝权柄、诸天共鸣。备注：与石昊同处祭道之上。",
+  "powers": [
+   "荒古圣体",
+   "源天书",
+   "天帝权柄",
+   "诸天共鸣"
+  ],
+  "moves": [
+   "六道轮回拳",
+   "一气化三清",
+   "天帝镇诸天"
+  ],
+  "aka": [
+   "叶凡",
+   "叶天帝",
+   "叶黑"
+  ],
+  "rank": "16"
+ },
+ {
+  "tier": "T2",
+  "rank": "17",
   "name": "盘古",
   "system": "中国神话",
   "version": "开天化身",
@@ -1224,7 +1328,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T2",
-  "rank": "16",
+  "rank": "18",
   "name": "女娲",
   "system": "中国神话",
   "version": "造物神",
@@ -1263,7 +1367,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T2",
-  "rank": "17",
+  "rank": "19",
   "name": "昊天上帝",
   "system": "中国神话(儒教/封神)",
   "version": "天庭最高权柄",
@@ -1298,7 +1402,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T2",
-  "rank": "18",
+  "rank": "20",
   "name": "通天教主",
   "system": "中国神话(封神)",
   "version": "截教圣人",
@@ -1649,7 +1753,58 @@ const RANK_DATA=[
  },
  {
   "tier": "T2.5",
-  "rank": "9",
+  "name": "罗峰",
+  "system": "国漫(吞噬星空)",
+  "version": "永恒真神 / 宇宙篇",
+  "ability": "体内自成一个千亿光年宇宙、一念星辰生灭、意志化道、不朽真身",
+  "peer": "对位 Zeno 全王 一档",
+  "note": "体内宇宙独立演化，可借宇宙之力碾压同级；本体仍受限肉身。",
+  "av": "avatar/T2.5_14_罗峰.jpeg",
+  "ty": "",
+  "score": {
+   "pow": 78,
+   "spe": 78,
+   "dur": 78,
+   "enr": 80,
+   "int": 76,
+   "real": 86,
+   "total": 24000000,
+   "uncapped": false
+  },
+  "rels": [],
+  "missingRels": [
+   "巴巴塔"
+  ],
+  "story": "从地球高中武馆生到宇宙人类巅峰，经历宇宙篇、原始星、不朽真身，最终成为永恒真神：体内自成一方千亿光年宇宙，一念之间星辰生灭。",
+  "comics": [
+   "《吞噬星空》小说（我吃西红柿）"
+  ],
+  "films": [
+   "《吞噬星空》动画（腾讯视频 / 玄机科技）"
+  ],
+  "wiki": "https://baike.baidu.com/search?word=%E5%90%9E%E5%99%AC%E6%98%9F%E7%A9%BA%20%E7%BD%97%E5%B3%B0",
+  "bio": "国漫(吞噬星空)体系，罗峰（永恒真神 / 宇宙篇）。体内自成一个千亿光年宇宙、一念星辰生灭、意志化道、不朽真身。备注：体内宇宙独立演化。",
+  "powers": [
+   "体内宇宙",
+   "意志化道",
+   "不朽真身",
+   "星辰生灭"
+  ],
+  "moves": [
+   "宇宙之力",
+   "一念星河灭",
+   "不朽真身"
+  ],
+  "aka": [
+   "罗峰",
+   "战神罗峰",
+   "地球领主"
+  ],
+  "rank": "9"
+ },
+ {
+  "tier": "T2.5",
+  "rank": "10",
   "name": "Zeno 全王",
   "system": "日漫(龙珠超)",
   "version": "常态",
@@ -1692,7 +1847,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T2.5",
-  "rank": "10",
+  "rank": "11",
   "name": "Ultimate Madoka 终极圆神",
   "system": "日漫(小圆)",
   "version": "概念化形态",
@@ -1734,7 +1889,58 @@ const RANK_DATA=[
  },
  {
   "tier": "T2.5",
-  "rank": "11",
+  "name": "秦羽",
+  "system": "国漫(星辰变)",
+  "version": "鸿蒙掌控者 / 秦蒙宇宙",
+  "ability": "自创宇宙、掌鸿蒙之气、掌控一方世界生灭、星辰变神通",
+  "peer": "对位 罗峰 略低",
+  "note": "自开一界自立为掌控者，量级低于石昊/叶凡的“诸天万界”。",
+  "av": "avatar/T2.5_15_秦羽.jpeg",
+  "ty": "",
+  "score": {
+   "pow": 74,
+   "spe": 72,
+   "dur": 74,
+   "enr": 76,
+   "int": 74,
+   "real": 88,
+   "total": 15000000,
+   "uncapped": false
+  },
+  "rels": [
+   "罗峰"
+  ],
+  "missingRels": [],
+  "story": "丹田先天不足，被安置云雾山庄，靠外功入道；一路从潜龙大陆到仙魔界、神界、鸿蒙，最终自创宇宙成为鸿蒙掌控者。",
+  "comics": [
+   "《星辰变》小说（我吃西红柿）"
+  ],
+  "films": [
+   "《星辰变》动画（腾讯视频 / 万维猫动画）"
+  ],
+  "wiki": "https://baike.baidu.com/search?word=%E7%A7%A6%E7%BE%BD",
+  "bio": "国漫(星辰变)体系，秦羽（鸿蒙掌控者 / 秦蒙宇宙）。自创宇宙、掌鸿蒙之气、掌控一方世界生灭、星辰变神通。",
+  "powers": [
+   "自创宇宙",
+   "鸿蒙之气",
+   "星辰变",
+   "世界生灭"
+  ],
+  "moves": [
+   "星辰变",
+   "鸿蒙一击",
+   "开天辟地"
+  ],
+  "aka": [
+   "秦羽",
+   "秦蒙",
+   "流星"
+  ],
+  "rank": "12"
+ },
+ {
+  "tier": "T2.5",
+  "rank": "13",
   "name": "Haruhi Suzumiya 凉宫春日",
   "system": "日漫",
   "version": "无意识现实重塑",
@@ -1774,7 +1980,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T2.5",
-  "rank": "12",
+  "rank": "14",
   "name": "鸿钧(造化玉蝶态)",
   "system": "中国神话(小说)",
   "version": "造化圣人",
@@ -1812,7 +2018,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T2.5",
-  "rank": "13",
+  "rank": "15",
   "name": "恶魔焰 Akuma Homura",
   "system": "日漫(小圆叛逆)",
   "version": "恶魔态",
@@ -2174,7 +2380,58 @@ const RANK_DATA=[
  },
  {
   "tier": "T3",
-  "rank": "9",
+  "name": "王林",
+  "system": "国漫(仙逆)",
+  "version": "仙逆主宰 / 仙罡→主宰",
+  "ability": "掌轮回、以念化道、逆天改命、化虚无为己身",
+  "peer": "对位 引天行 Vector Prime",
+  "note": "逆天改命的极致，可把“不可能”变成结果；量级上仍是单一大界主宰。",
+  "av": "avatar/T3_32_王林.jpeg",
+  "ty": "toy/T3_32_王林-toy.jpeg",
+  "score": {
+   "pow": 72,
+   "spe": 74,
+   "dur": 68,
+   "enr": 76,
+   "int": 74,
+   "real": 84,
+   "total": 520000,
+   "uncapped": false
+  },
+  "rels": [
+   "韩立"
+  ],
+  "missingRels": [],
+  "story": "大青山下的少年，靠一枚天逆珠起步，经历恒岳派、朱雀星、罗天星域、仙罡大陆，一路以“顺为凡，逆则仙”证道，终成主宰，携李慕婉踏入虚无。",
+  "comics": [
+   "《仙逆》小说（耳根）"
+  ],
+  "films": [
+   "《仙逆》动画 / 剧场版（腾讯视频）"
+  ],
+  "wiki": "https://baike.baidu.com/search?word=%E7%8E%8B%E6%9E%97%20%E4%BB%99%E9%80%86",
+  "bio": "国漫(仙逆)体系，王林（仙逆主宰 / 仙罡→主宰）。掌轮回、以念化道、逆天改命、化虚无为己身。",
+  "powers": [
+   "天逆珠",
+   "以念化道",
+   "掌轮回",
+   "逆天改命"
+  ],
+  "moves": [
+   "天逆",
+   "虚无化",
+   "轮回一指"
+  ],
+  "aka": [
+   "王林",
+   "王麻子",
+   "天逆珠"
+  ],
+  "rank": "9"
+ },
+ {
+  "tier": "T3",
+  "rank": "10",
   "name": "Captain Universe 附身蜘蛛侠",
   "system": "Marvel",
   "version": "Uni-Power 附身",
@@ -2212,7 +2469,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T3",
-  "rank": "10",
+  "rank": "11",
   "name": "引天行 Vector Prime",
   "system": "变形金刚",
   "version": "十三天元 · 时空守护者",
@@ -2249,7 +2506,56 @@ const RANK_DATA=[
  },
  {
   "tier": "T3",
-  "rank": "11",
+  "name": "狠人大帝",
+  "system": "国漫(遮天)",
+  "version": "万古无双 / 大成圣体→红尘仙",
+  "ability": "以凡体证道、蜕变神胎、镇压诸天、万古无双",
+  "peer": "对位 友哈巴赫",
+  "note": "凡体靠自己逆天改命，天赋与执念拉满；设定上略低于叶凡/石昊的祭道之上。",
+  "av": "avatar/T3_34_狠人大帝.jpeg",
+  "ty": "",
+  "score": {
+   "pow": 72,
+   "spe": 70,
+   "dur": 72,
+   "enr": 72,
+   "int": 74,
+   "real": 80,
+   "total": 440000,
+   "uncapped": false
+  },
+  "rels": [
+   "叶凡"
+  ],
+  "missingRels": [],
+  "story": "人族史上最惊艳的大帝，一介凡体却证道称帝，被称作“狠人”；面具之后是一段跨越万古的执念，最终蜕变神胎、红尘成仙。",
+  "comics": [
+   "《遮天》小说（辰东）"
+  ],
+  "films": [
+   "《遮天》动画（腾讯视频 / 中影年年）"
+  ],
+  "wiki": "https://baike.baidu.com/search?word=%E7%8B%A0%E4%BA%BA%E5%A4%A7%E5%B8%9D",
+  "bio": "国漫(遮天)体系，狠人大帝（万古无双 / 大成圣体→红尘仙）。以凡体证道、蜕变神胎、镇压诸天、万古无双。",
+  "powers": [
+   "凡体证道",
+   "蜕变神胎",
+   "万古无双"
+  ],
+  "moves": [
+   "神胎蜕变",
+   "万古一击",
+   "面具之下的执念"
+  ],
+  "aka": [
+   "狠人大帝",
+   "狠人"
+  ],
+  "rank": "12"
+ },
+ {
+  "tier": "T3",
+  "rank": "13",
   "name": "索拉斯天元 Solus Prime",
   "system": "变形金刚",
   "version": "十三天元 · 锻造者",
@@ -2286,7 +2592,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T3",
-  "rank": "12",
+  "rank": "14",
   "name": "Watcher Uatu",
   "system": "Marvel",
   "version": "常态",
@@ -2326,7 +2632,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T3",
-  "rank": "13",
+  "rank": "15",
   "name": "奈克萨斯天元 Nexus Prime",
   "system": "变形金刚",
   "version": "十三天元 · 组合联结者",
@@ -2364,7 +2670,58 @@ const RANK_DATA=[
  },
  {
   "tier": "T3",
-  "rank": "14",
+  "name": "韩立",
+  "system": "国漫(凡人修仙传)",
+  "version": "时间道祖",
+  "ability": "掌时间长河、法则之力、青竹蜂云剑、万年苦修",
+  "peer": "对位 如来佛祖 一档",
+  "note": "谋定而后动的极致，靠算计与底牌打同级；正面硬刚未必最强。",
+  "av": "avatar/T3_33_韩立.jpeg",
+  "ty": "toy/T3_33_韩立-toy.jpeg",
+  "score": {
+   "pow": 66,
+   "spe": 70,
+   "dur": 66,
+   "enr": 72,
+   "int": 82,
+   "real": 86,
+   "total": 360000,
+   "uncapped": false
+  },
+  "rels": [
+   "王林"
+  ],
+  "missingRels": [],
+  "story": "从七玄门到黄枫谷，历经乱星海、灵界、仙界，一步步苦修到时间道祖，执掌时间长河；风格是先算后打，能跑能苟能翻盘。",
+  "comics": [
+   "《凡人修仙传》小说（忘语）"
+  ],
+  "films": [
+   "《凡人修仙传》动画（B 站 / 万维猫动画）"
+  ],
+  "wiki": "https://baike.baidu.com/search?word=%E9%9F%A9%E7%AB%8B",
+  "bio": "国漫(凡人修仙传)体系，韩立（时间道祖）。掌时间长河、法则之力、青竹蜂云剑、万年苦修。备注：谋定而后动的极致。",
+  "powers": [
+   "时间长河",
+   "法则之力",
+   "青竹蜂云剑",
+   "傀儡/法宝海"
+  ],
+  "moves": [
+   "时间法则",
+   "青竹蜂云剑阵",
+   "大衍决"
+  ],
+  "aka": [
+   "韩立",
+   "韩跑跑",
+   "韩老魔"
+  ],
+  "rank": "16"
+ },
+ {
+  "tier": "T3",
+  "rank": "17",
   "name": "Anti-Monitor",
   "system": "DC",
   "version": "常态",
@@ -2404,7 +2761,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T3",
-  "rank": "15",
+  "rank": "18",
   "name": "Doctor Manhattan",
   "system": "DC(守望者)",
   "version": "峰值",
@@ -2445,7 +2802,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T3",
-  "rank": "16",
+  "rank": "19",
   "name": "Yhwach 友哈巴赫",
   "system": "日漫(Bleach)",
   "version": "巅峰",
@@ -2486,7 +2843,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T3",
-  "rank": "17",
+  "rank": "20",
   "name": "大筒木辉夜",
   "system": "日漫(Naruto)",
   "version": "始祖女神",
@@ -2526,7 +2883,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T3",
-  "rank": "18",
+  "rank": "21",
   "name": "百变天元 Amalgamous Prime",
   "system": "变形金刚",
   "version": "十三天元 · 变形形态始祖",
@@ -2564,7 +2921,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T3",
-  "rank": "19",
+  "rank": "22",
   "name": "SI Simon 西蒙",
   "system": "日漫(天元突破)",
   "version": "宇宙级螺旋力",
@@ -2603,7 +2960,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T3",
-  "rank": "20",
+  "rank": "23",
   "name": "Rimuru 终局",
   "system": "日漫(史莱姆)",
   "version": "小说终局",
@@ -2643,7 +3000,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T3",
-  "rank": "21",
+  "rank": "24",
   "name": "微天元 Micronus Prime",
   "system": "变形金刚",
   "version": "十三天元 · 火种守护者",
@@ -2679,7 +3036,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T3",
-  "rank": "22",
+  "rank": "25",
   "name": "GER 黄金体验镇魂曲",
   "system": "日漫(JoJo)",
   "version": "Giorno 镇魂曲态",
@@ -2724,7 +3081,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T3",
-  "rank": "23",
+  "rank": "26",
   "name": "炼金天元 Alchemist Prime",
   "system": "变形金刚",
   "version": "十三天元 · 炼金学者",
@@ -2759,7 +3116,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T3",
-  "rank": "24",
+  "rank": "27",
   "name": "如来佛祖",
   "system": "中国神话(西游/佛教)",
   "version": "峰值",
@@ -2798,7 +3155,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T3",
-  "rank": "25",
+  "rank": "28",
   "name": "太上老君",
   "system": "中国神话(西游/道教)",
   "version": "道祖",
@@ -2835,7 +3192,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T3",
-  "rank": "26",
+  "rank": "29",
   "name": "究极 Kars",
   "system": "日漫(JoJo)",
   "version": "究极生物",
@@ -2877,7 +3234,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T3",
-  "rank": "27",
+  "rank": "30",
   "name": "黑曜天元 Onyx Prime",
   "system": "变形金刚",
   "version": "十三天元 · 野兽形态始祖",
@@ -2912,7 +3269,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T3",
-  "rank": "28",
+  "rank": "31",
   "name": "Divine / God Spawn 峰值",
   "system": "Image Comics",
   "version": "Greenworld + Mother 外挂态",
@@ -2953,7 +3310,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T3",
-  "rank": "29",
+  "rank": "32",
   "name": "智慧天元 Quintus Prime",
   "system": "变形金刚",
   "version": "十三天元 · 智慧创造者",
@@ -2989,7 +3346,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T3",
-  "rank": "30",
+  "rank": "33",
   "name": "首领天元 Liege Maximo",
   "system": "变形金刚",
   "version": "十三天元 · 权谋者",
@@ -3024,7 +3381,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T3",
-  "rank": "31",
+  "rank": "34",
   "name": "第十三天元 Thirteenth Prime",
   "system": "变形金刚",
   "version": "十三天元 · 无名第十三员",
@@ -3960,7 +4317,58 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "24",
+  "name": "萧炎",
+  "system": "国漫(斗破苍穹)",
+  "version": "斗帝（炎帝）",
+  "ability": "异火融合、焚决、斗气化翼、斗帝权柄",
+  "peer": "对位 比鲁斯 / Gojo",
+  "note": "斗气大陆的顶点，斗帝可焚尽一界；跨到更高维宇宙体系则力有不及。",
+  "av": "avatar/T4_42_萧炎.jpeg",
+  "ty": "toy/T4_42_萧炎-toy.jpeg",
+  "score": {
+   "pow": 58,
+   "spe": 56,
+   "dur": 54,
+   "enr": 62,
+   "int": 50,
+   "real": 56,
+   "total": 2600,
+   "uncapped": false
+  },
+  "rels": [],
+  "missingRels": [
+   "药老"
+  ],
+  "story": "乌坦城的天才少年，斗气被废后靠药老与焚决重起，收集异火、闯中州、摧毁魂殿，最终登临斗帝之位，被尊为炎帝。",
+  "comics": [
+   "《斗破苍穹》小说（天蚕土豆）"
+  ],
+  "films": [
+   "《斗破苍穹》动画（腾讯视频 / 幻维数码）"
+  ],
+  "wiki": "https://baike.baidu.com/search?word=%E8%90%A7%E7%82%8E",
+  "bio": "国漫(斗破苍穹)体系，萧炎（斗帝 / 炎帝）。异火融合、焚决、斗气化翼、斗帝权柄。备注：斗气大陆的顶点。",
+  "powers": [
+   "异火融合",
+   "焚决",
+   "斗气化翼",
+   "斗帝权柄"
+  ],
+  "moves": [
+   "焰分噬浪尺",
+   "佛怒火莲",
+   "八段焰决"
+  ],
+  "aka": [
+   "萧炎",
+   "炎帝",
+   "斗帝"
+  ],
+  "rank": "24"
+ },
+ {
+  "tier": "T4",
+  "rank": "25",
   "name": "Neron",
   "system": "DC",
   "version": "地狱领主",
@@ -3997,7 +4405,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "25",
+  "rank": "26",
   "name": "Spectre",
   "system": "DC",
   "version": "上帝之怒",
@@ -4035,7 +4443,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "26",
+  "rank": "27",
   "name": "Beerus 比鲁斯",
   "system": "日漫(龙珠超)",
   "version": "破坏神",
@@ -4075,7 +4483,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "27",
+  "rank": "28",
   "name": "Whis 维斯",
   "system": "日漫(龙珠超)",
   "version": "天使",
@@ -4116,7 +4524,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "28",
+  "rank": "29",
   "name": "Gojo Satoru",
   "system": "日漫(咒术回战)",
   "version": "巅峰",
@@ -4156,7 +4564,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "29",
+  "rank": "30",
   "name": "Ryomen Sukuna 宿傩",
   "system": "日漫(咒术回战)",
   "version": "咒王",
@@ -4197,7 +4605,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "30",
+  "rank": "31",
   "name": "Meruem 峰值",
   "system": "日漫(HxH)",
   "version": "蚁王终局",
@@ -4237,7 +4645,58 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "31",
+  "name": "唐三",
+  "system": "国漫(斗罗大陆)",
+  "version": "修罗神 / 海神双神位",
+  "ability": "双神位、修罗剑、昊天锤、蓝银皇",
+  "peer": "对位 Meruem 峰值 一档",
+  "note": "神界执掌者之一，双神位叠加；斗罗宇宙体量偏小，跨体系上限受限。",
+  "av": "avatar/T4_43_唐三.jpeg",
+  "ty": "toy/T4_43_唐三-toy.jpeg",
+  "score": {
+   "pow": 52,
+   "spe": 54,
+   "dur": 50,
+   "enr": 54,
+   "int": 56,
+   "real": 54,
+   "total": 1750,
+   "uncapped": false
+  },
+  "rels": [],
+  "missingRels": [
+   "小舞"
+  ],
+  "story": "唐门外门弟子转生斗罗大陆，双生武魂蓝银皇与昊天锤，从史莱克七怪一路打到海神岛，最终承海神、修罗神双神位。",
+  "comics": [
+   "《斗罗大陆》小说（唐家三少）"
+  ],
+  "films": [
+   "《斗罗大陆》动画（腾讯视频 / 玄机科技）"
+  ],
+  "wiki": "https://baike.baidu.com/search?word=%E5%94%90%E4%B8%89",
+  "bio": "国漫(斗罗大陆)体系，唐三（修罗神 / 海神双神位）。双神位、修罗剑、昊天锤、蓝银皇。",
+  "powers": [
+   "双神位",
+   "修罗剑",
+   "昊天锤",
+   "蓝银皇"
+  ],
+  "moves": [
+   "修罗血剑",
+   "海神三叉戟",
+   "昊天九绝"
+  ],
+  "aka": [
+   "唐三",
+   "修罗神",
+   "海神"
+  ],
+  "rank": "32"
+ },
+ {
+  "tier": "T4",
+  "rank": "33",
   "name": "Mob 峰值",
   "system": "日漫(Mob Psycho)",
   "version": "100% 释放",
@@ -4276,7 +4735,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "32",
+  "rank": "34",
   "name": "Ainz Ooal Gown 终局",
   "system": "日漫(Overlord)",
   "version": "纳萨力克之王",
@@ -4316,7 +4775,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "33",
+  "rank": "35",
   "name": "Made in Heaven Pucci",
   "system": "日漫(JoJo)",
   "version": "天堂进化态",
@@ -4359,7 +4818,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "34",
+  "rank": "36",
   "name": "The World Over Heaven DIO",
   "system": "日漫(JoJo 游戏)",
   "version": "天堂游戏态",
@@ -4399,7 +4858,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "35",
+  "rank": "37",
   "name": "Star Platinum: The World 承太郎",
   "system": "日漫(JoJo)",
   "version": "峰值",
@@ -4440,7 +4899,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "36",
+  "rank": "38",
   "name": "The World DIO",
   "system": "日漫(JoJo)",
   "version": "吸血鬼+时停",
@@ -4479,7 +4938,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "37",
+  "rank": "39",
   "name": "Tusk Act 4 Johnny",
   "system": "日漫(JoJo)",
   "version": "回旋终极态",
@@ -4520,7 +4979,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "38",
+  "rank": "40",
   "name": "D4C Love Train Valentine",
   "system": "日漫(JoJo)",
   "version": "幸运转移态",
@@ -4560,7 +5019,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "39",
+  "rank": "41",
   "name": "二郎神杨戬",
   "system": "中国神话",
   "version": "峰值",
@@ -4600,7 +5059,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "40",
+  "rank": "42",
   "name": "哪吒",
   "system": "中国神话",
   "version": "莲花化身",
@@ -4641,7 +5100,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "41",
+  "rank": "43",
   "name": "Spawn 常态 (Al Simmons)",
   "system": "Image Comics",
   "version": "Hellspawn 常态",
@@ -5029,7 +5488,57 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "10",
+  "name": "黑龙·天",
+  "system": "国漫(武庚纪)",
+  "version": "三界至尊 / 无色界神力",
+  "ability": "无色界神力、压制一切法术神魂、血矛、远古五大古龙之首",
+  "peer": "对位 惊破天 一档",
+  "note": "单体世界内的绝对天花板，人海战术无效；跨体系时只算一方三界。",
+  "av": "avatar/T5_44_黑龙天.jpeg",
+  "ty": "",
+  "score": {
+   "pow": 50,
+   "spe": 50,
+   "dur": 52,
+   "enr": 56,
+   "int": 44,
+   "real": 50,
+   "total": 420,
+   "uncapped": false
+  },
+  "rels": [],
+  "missingRels": [
+   "武庚"
+  ],
+  "story": "远古五大古龙之首，十万年前一怒屠尽远古神族、重塑三界秩序，从此高坐神族之巅。无色界神力可压制世间一切力量、法术与神魂，正面无人能胜，最终败给的是自己的执念。",
+  "comics": [
+   "《武庚纪》漫画（郑健和 / 邓志辉）"
+  ],
+  "films": [
+   "《武庚纪》动画（腾讯视频 / 玄机科技）"
+  ],
+  "wiki": "https://baike.baidu.com/search?word=%E9%BB%91%E9%BE%99%E5%A4%A9",
+  "bio": "国漫(武庚纪)体系，黑龙·天（三界至尊 / 无色界神力）。无色界神力、压制一切法术神魂、血矛、远古五大古龙之首。",
+  "powers": [
+   "无色界神力",
+   "血矛",
+   "古龙之躯"
+  ],
+  "moves": [
+   "无色界神力",
+   "血矛贯天",
+   "古龙形态"
+  ],
+  "aka": [
+   "黑龙天",
+   "黑龙·天",
+   "天"
+  ],
+  "rank": "10"
+ },
+ {
+  "tier": "T5",
+  "rank": "11",
   "name": "Ronan the Accuser",
   "system": "Marvel",
   "version": "漫画常态",
@@ -5066,7 +5575,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "11",
+  "rank": "12",
   "name": "Xemnu",
   "system": "Marvel",
   "version": "常态",
@@ -5103,7 +5612,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "12",
+  "rank": "13",
   "name": "Stryfe",
   "system": "Marvel",
   "version": "常态",
@@ -5141,7 +5650,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "13",
+  "rank": "14",
   "name": "Human Torch Johnny",
   "system": "Marvel",
   "version": "全开火焰",
@@ -5178,7 +5687,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "14",
+  "rank": "15",
   "name": "Ikaris",
   "system": "Marvel 永恒族",
   "version": "常态",
@@ -5217,7 +5726,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "15",
+  "rank": "16",
   "name": "Gilgamesh",
   "system": "Marvel 永恒族",
   "version": "常态",
@@ -5257,7 +5766,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "16",
+  "rank": "17",
   "name": "Iceman 全开",
   "system": "Marvel",
   "version": "Omega 全开",
@@ -5294,7 +5803,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "17",
+  "rank": "18",
   "name": "High Evolutionary 常态",
   "system": "Marvel",
   "version": "常态",
@@ -5331,7 +5840,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "18",
+  "rank": "19",
   "name": "补天士 Rodimus Prime",
   "system": "变形金刚",
   "version": "汽车人 · Matrix 继承者",
@@ -5370,7 +5879,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "19",
+  "rank": "20",
   "name": "钢锁 Grimlock",
   "system": "变形金刚",
   "version": "机器恐龙 · 恐龙首领",
@@ -5413,7 +5922,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "20",
+  "rank": "21",
   "name": "峰值超人 Superman",
   "system": "DC",
   "version": "黄金时代/峰值",
@@ -5454,7 +5963,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "21",
+  "rank": "22",
   "name": "Doomsday",
   "system": "DC",
   "version": "常态",
@@ -5494,7 +6003,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "22",
+  "rank": "23",
   "name": "Shazam",
   "system": "DC",
   "version": "常态",
@@ -5534,7 +6043,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "23",
+  "rank": "24",
   "name": "MUI Goku",
   "system": "日漫(龙珠超)",
   "version": "自在极意",
@@ -5576,7 +6085,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "24",
+  "rank": "25",
   "name": "Vegeta ego",
   "system": "日漫(龙珠超)",
   "version": "自我极意",
@@ -5617,9 +6126,14 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "25",
+  "rank": "26",
   "name": "Monkey D. Luffy Gear 5",
-  "aka": ["路飞","蒙奇·D·路飞","鲁夫","Luffy"],
+  "aka": [
+   "路飞",
+   "蒙奇·D·路飞",
+   "鲁夫",
+   "Luffy"
+  ],
   "system": "日漫(海贼王)",
   "version": "尼卡态",
   "ability": "橡胶意志自由扭曲，自由战斗",
@@ -5659,7 +6173,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "26",
+  "rank": "27",
   "name": "Naruto/Sasuke 峰值",
   "system": "日漫(Naruto)",
   "version": "终局",
@@ -5699,7 +6213,57 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "27",
+  "rank": "28",
+  "name": "Gon Freecss",
+  "aka": [
+   "小杰",
+   "小杰·富力士",
+   "富力士",
+   "Gon"
+  ],
+  "system": "日漫(H×H)",
+  "version": "常态",
+  "ability": "强化系念能力者，纯真好战，成长爆发力极强；Jajanken 三态攻击",
+  "peer": "对位 Meruem 峰值 / Mob 峰值（成长型）",
+  "note": "常态少年态；爆发长大形态为剧情峰值，未单列。档位依据保守推断。",
+  "av": "avatar/T5_Gon-Freecss.jpeg",
+  "ty": "",
+  "score": {
+   "pow": 72,
+   "spe": 78,
+   "dur": 60,
+   "enr": 55,
+   "int": 62,
+   "real": 30,
+   "total": 200,
+   "uncapped": false
+  },
+  "rels": [
+   "Killua Zoldyck",
+   "Meruem 峰值"
+  ],
+  "missingRels": [],
+  "story": "鲸鱼岛出身的少年，为寻找父亲金成为猎人；师从凯特，在贪婪岛与蚂蚁篇中磨炼念能力，具备随情绪爆发的成长性。",
+  "comics": [
+   "Hunter × Hunter（富坚义博）"
+  ],
+  "films": [],
+  "wiki": "https://hunterxhunter.fandom.com/wiki/Gon_Freecss",
+  "bio": "H×H 体系，Gon Freecss（小杰·富力士）。强化系念能力者，性格纯真好战，近战与爆发力见长，情绪驱动下成长速度惊人。在本榜中按常态对位 T5 成长型中坚；与庞姆、凯特等同篇。",
+  "powers": [
+   "强化系念能力·身体强化",
+   "成长型爆发潜力",
+   "近战肉搏与侦察"
+  ],
+  "moves": [
+   "Jajanken（石头·剪刀·拳头三态）",
+   "绝（Zetsu）压制气息",
+   "猜猜拳·石头重击"
+  ]
+ },
+ {
+  "tier": "T5",
+  "rank": "29",
   "name": "Ichigo 终解",
   "system": "日漫(Bleach)",
   "version": "终态",
@@ -5739,7 +6303,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "28",
+  "rank": "30",
   "name": "冲云霄 Predaking",
   "system": "变形金刚",
   "version": "巨狰狞 · 组合金刚",
@@ -5780,7 +6344,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "29",
+  "rank": "31",
   "name": "Wonder of U 透龙",
   "system": "日漫(JoJo)",
   "version": "替身常态",
@@ -5820,7 +6384,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "30",
+  "rank": "32",
   "name": "Weather Report",
   "system": "日漫(JoJo)",
   "version": "替身常态",
@@ -5859,7 +6423,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "31",
+  "rank": "33",
   "name": "Killer Queen / BtD",
   "system": "日漫(JoJo)",
   "version": "Kira 态",
@@ -5899,7 +6463,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "32",
+  "rank": "34",
   "name": "King Crimson Diavolo",
   "system": "日漫(JoJo)",
   "version": "替身常态",
@@ -5939,7 +6503,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "33",
+  "rank": "35",
   "name": "计算王 Computron",
   "system": "变形金刚",
   "version": "神风队 · 组合金刚·智慧型",
@@ -5978,7 +6542,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "34",
+  "rank": "36",
   "name": "孙悟空(大闹天宫态)",
   "system": "中国神话(西游)",
   "version": "大闹天宫",
@@ -6020,7 +6584,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "35",
+  "rank": "37",
   "name": "牛魔王",
   "system": "中国神话(西游)",
   "version": "妖王",
@@ -6060,7 +6624,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "36",
+  "rank": "38",
   "name": "九灵元圣",
   "system": "中国神话(西游)",
   "version": "九头狮子",
@@ -6100,7 +6664,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "37",
+  "rank": "39",
   "name": "钢铁侠 Tony Stark 峰值",
   "system": "Marvel",
   "version": "巅峰·纳米战甲",
@@ -6148,7 +6712,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "38",
+  "rank": "40",
   "name": "反浩克装甲 Hulkbuster",
   "system": "Marvel",
   "version": "重装·反浩克机甲",
@@ -6193,7 +6757,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "39",
+  "rank": "41",
   "name": "满大人 Mandarin（漫画峰值）",
   "system": "Marvel",
   "version": "反派·十环秘术",
@@ -6235,7 +6799,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "40",
+  "rank": "42",
   "name": "非凡龙 Fin Fang Foom",
   "system": "Marvel",
   "version": "巨型龙族·外星",
@@ -6277,7 +6841,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "41",
+  "rank": "43",
   "name": "守护神 Defensor",
   "system": "变形金刚",
   "version": "机器卫兵 · 组合金刚·防御型",
@@ -6316,7 +6880,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "42",
+  "rank": "44",
   "name": "大无畏 Superion",
   "system": "变形金刚",
   "version": "飞行太保 · 组合金刚·空中型",
@@ -8348,7 +8912,11 @@ const RANK_DATA=[
   "tier": "T6",
   "rank": "53",
   "name": "Luffy 常态",
-  "aka": ["路飞","蒙奇·D·路飞","鲁夫"],
+  "aka": [
+   "路飞",
+   "蒙奇·D·路飞",
+   "鲁夫"
+  ],
   "system": "日漫(海贼王)",
   "version": "常态",
   "ability": "橡胶身体+格斗",
@@ -9558,6 +10126,44 @@ const RANK_DATA=[
  {
   "tier": "T7",
   "rank": "8",
+  "name": "会飞的桌子",
+  "system": "原创概念",
+  "version": "创意设定",
+  "ability": "拟人化悬浮木桌，靠气流滑翔与桌面撞击，无主动攻击体系",
+  "peer": "对位杂兵/低层创意角色",
+  "note": "由抽象词条 AI 创意生成的角色概念，无正史出处，档位为参考推断。",
+  "av": "avatar/T7_Flying-Table.jpeg",
+  "ty": "",
+  "score": {
+   "pow": 25,
+   "spe": 40,
+   "dur": 35,
+   "enr": 10,
+   "int": 20,
+   "real": 5,
+   "total": 3,
+   "uncapped": false
+  },
+  "rels": [],
+  "missingRels": [],
+  "story": "云海之上被赋予生命的老木桌，四条桌腿化作小短腿，靠着桌面积存的气流悬浮滑翔，遇到敌人便横身撞去。",
+  "comics": [],
+  "films": [],
+  "wiki": "",
+  "bio": "原创概念角色：一张会飞的拟人木桌。设定上能低空悬浮滑翔，以桌面冲撞为主要手段，耐久与力量均为低层，无能量投射与规则权能。",
+  "powers": [
+   "低空悬浮滑翔",
+   "桌面横撞",
+   "木质躯体承受磕碰"
+  ],
+  "moves": [
+   "悬浮滑翔",
+   "桌面撞击"
+  ]
+ },
+ {
+  "tier": "T7",
+  "rank": "9",
   "name": "Chameleon",
   "system": "Marvel",
   "version": "常态",
@@ -9595,7 +10201,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T7",
-  "rank": "9",
+  "rank": "10",
   "name": "Moira MacTaggert",
   "system": "Marvel",
   "version": "轮回命",
@@ -9631,7 +10237,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T7",
-  "rank": "10",
+  "rank": "11",
   "name": "Sharon Carter",
   "system": "Marvel",
   "version": "常态",
@@ -9670,7 +10276,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T7",
-  "rank": "11",
+  "rank": "12",
   "name": "MCU MODOK",
   "system": "Marvel MCU",
   "version": "电影态",
@@ -9709,7 +10315,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T7",
-  "rank": "12",
+  "rank": "13",
   "name": "Korg MCU",
   "system": "Marvel MCU",
   "version": "电影态",
@@ -9750,7 +10356,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T7",
-  "rank": "13",
+  "rank": "14",
   "name": "Howard the Duck",
   "system": "Marvel",
   "version": "常态",
@@ -9788,7 +10394,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T7",
-  "rank": "14",
+  "rank": "15",
   "name": "Deathstroke",
   "system": "DC",
   "version": "常态",
@@ -9825,7 +10431,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T7",
-  "rank": "15",
+  "rank": "16",
   "name": "Kid Flash（Wallace West）",
   "system": "DC",
   "version": "青年神速力（Speed Metal 造型）",
@@ -9867,7 +10473,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T7",
-  "rank": "16",
+  "rank": "17",
   "name": "Jimmy Woo",
   "system": "Marvel MCU",
   "version": "电影态",
@@ -9905,7 +10511,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T7",
-  "rank": "17",
+  "rank": "18",
   "name": "Moloids",
   "system": "Marvel",
   "version": "种族",
@@ -9940,7 +10546,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T7",
-  "rank": "18",
+  "rank": "19",
   "name": "普通忍者/武士/猎人/咒术师",
   "system": "日漫",
   "version": "路人",
@@ -9975,7 +10581,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T7",
-  "rank": "19",
+  "rank": "20",
   "name": "弱 JoJo 替身/普通人",
   "system": "日漫(JoJo)",
   "version": "弱替身",
@@ -10012,7 +10618,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T7",
-  "rank": "20",
+  "rank": "21",
   "name": "小妖/山精/地仙/凡人武将",
   "system": "中国神话",
   "version": "常规",
@@ -10047,7 +10653,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T7",
-  "rank": "21",
+  "rank": "22",
   "name": "Baxter Stockman",
   "system": "TMNT",
   "version": "苍蝇突变体",
@@ -10085,7 +10691,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T7",
-  "rank": "22",
+  "rank": "23",
   "name": "霍华德·斯塔克 Howard Stark",
   "system": "Marvel",
   "version": "凡人·天才发明家",
@@ -10123,88 +10729,5 @@ const RANK_DATA=[
    "奠定斯塔克工业与神盾局科技基础"
   ],
   "moves": []
- },
- {
-  "tier": "T5",
-  "rank": "",
-  "name": "Gon Freecss",
-  "aka": ["小杰","小杰·富力士","富力士","Gon"],
-  "system": "日漫(H×H)",
-  "version": "常态",
-  "ability": "强化系念能力者，纯真好战，成长爆发力极强；Jajanken 三态攻击",
-  "peer": "对位 Meruem 峰值 / Mob 峰值（成长型）",
-  "note": "常态少年态；爆发长大形态为剧情峰值，未单列。档位依据保守推断。",
-  "av": "avatar/T5_Gon-Freecss.jpeg",
-  "ty": "",
-  "score": {
-   "pow": 72,
-   "spe": 78,
-   "dur": 60,
-   "enr": 55,
-   "int": 62,
-   "real": 30,
-   "total": 200,
-   "uncapped": false
-  },
-  "rels": [
-   "Killua Zoldyck",
-   "Meruem 峰值"
-  ],
-  "missingRels": [],
-  "story": "鲸鱼岛出身的少年，为寻找父亲金成为猎人；师从凯特，在贪婪岛与蚂蚁篇中磨炼念能力，具备随情绪爆发的成长性。",
-  "comics": [
-   "Hunter × Hunter（富坚义博）"
-  ],
-  "films": [],
-  "wiki": "https://hunterxhunter.fandom.com/wiki/Gon_Freecss",
-  "bio": "H×H 体系，Gon Freecss（小杰·富力士）。强化系念能力者，性格纯真好战，近战与爆发力见长，情绪驱动下成长速度惊人。在本榜中按常态对位 T5 成长型中坚；与庞姆、凯特等同篇。",
-  "powers": [
-   "强化系念能力·身体强化",
-   "成长型爆发潜力",
-   "近战肉搏与侦察"
-  ],
-  "moves": [
-   "Jajanken（石头·剪刀·拳头三态）",
-   "绝（Zetsu）压制气息",
-   "猜猜拳·石头重击"
-  ]
- },
- {
-  "tier": "T7",
-  "rank": "",
-  "name": "会飞的桌子",
-  "system": "原创概念",
-  "version": "创意设定",
-  "ability": "拟人化悬浮木桌，靠气流滑翔与桌面撞击，无主动攻击体系",
-  "peer": "对位杂兵/低层创意角色",
-  "note": "由抽象词条 AI 创意生成的角色概念，无正史出处，档位为参考推断。",
-  "av": "avatar/T7_Flying-Table.jpeg",
-  "ty": "",
-  "score": {
-   "pow": 25,
-   "spe": 40,
-   "dur": 35,
-   "enr": 10,
-   "int": 20,
-   "real": 5,
-   "total": 3,
-   "uncapped": false
-  },
-  "rels": [],
-  "missingRels": [],
-  "story": "云海之上被赋予生命的老木桌，四条桌腿化作小短腿，靠着桌面积存的气流悬浮滑翔，遇到敌人便横身撞去。",
-  "comics": [],
-  "films": [],
-  "wiki": "",
-  "bio": "原创概念角色：一张会飞的拟人木桌。设定上能低空悬浮滑翔，以桌面冲撞为主要手段，耐久与力量均为低层，无能量投射与规则权能。",
-  "powers": [
-   "低空悬浮滑翔",
-   "桌面横撞",
-   "木质躯体承受磕碰"
-  ],
-  "moves": [
-   "悬浮滑翔",
-   "桌面撞击"
-  ]
  }
 ];

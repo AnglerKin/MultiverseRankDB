@@ -194,49 +194,6 @@ const RANK_DATA=[
   "moves": []
  },
  {
-  "tier": "T0",
-  "rank": "6",
-  "name": "Saitama 埼玉",
-  "system": "日漫(一拳超人)",
-  "version": "gag 例外·作者钦定无限",
-  "ability": "作者宣言无限力量，正史上限未揭示；一拳结束战斗，表现从未受挫",
-  "peer": "不封顶组（gag 例外）",
-  "note": "gag 作品例外口径：按作者钦定无限力量记不封顶；非正史已展现的宇宙级战绩",
-  "av": "avatar/T5_4_Saitama-埼玉.jpeg",
-  "ty": "toy/T5_4_Saitama-埼玉-toy.jpeg",
-  "score": {
-   "pow": 100,
-   "spe": 100,
-   "dur": 100,
-   "enr": 100,
-   "int": 100,
-   "real": 100,
-   "total": null,
-   "uncapped": true
-  },
-  "rels": [],
-  "missingRels": [],
-  "story": "gag 例外。作者宣言无限力量，正史上限未揭示；一拳结束战斗，表现从未受挫。",
-  "comics": [
-   "漫画 / 电视动画原作"
-  ],
-  "films": [
-   "《一拳超人》TV 动画"
-  ],
-  "wiki": "https://onepunchman.fandom.com/wiki/Special:Search?search=Saitama",
-  "bio": "日漫(一拳超人)体系，Saitama 埼玉（gag 例外·作者钦定无限）。作者宣言无限力量，正史上限未揭示；一拳结束战斗，表现从未受挫。备注：gag 作品例外口径，按作者钦定无限力量记不封顶，非正史已展现的宇宙级战绩。",
-  "powers": [
-   "作者宣言无限力量",
-   "一拳结束战斗",
-   "表现从未受挫",
-   "正史上限未揭示"
-  ],
-  "moves": [
-   "认真一拳",
-   "连续普通拳"
-  ]
- },
- {
   "tier": "T1",
   "rank": "1",
   "name": "生命法庭 Living Tribunal",
@@ -2267,6 +2224,51 @@ const RANK_DATA=[
  {
   "tier": "T3",
   "rank": "6",
+  "name": "Saitama 埼玉",
+  "system": "日漫(一拳超人)",
+  "version": "正史峰值（作者宣言无限）",
+  "ability": "星系级正史峰值：喷嚏吹散木星大气、击碎卫星、战斗中指数级变强；作者口头宣言力量无限",
+  "peer": "对位 黑凤凰 / 宇宙大帝 下缘",
+  "note": "作者口头宣言无限力量，正史最高表现止于星系级；按可验证峰值定档 T3，不再占用不可度量本源层席位。",
+  "av": "avatar/T5_4_Saitama-埼玉.jpeg",
+  "ty": "toy/T5_4_Saitama-埼玉-toy.jpeg",
+  "score": {
+   "pow": 97,
+   "spe": 98,
+   "dur": 95,
+   "enr": 88,
+   "int": 58,
+   "real": 52,
+   "total": 630000,
+   "uncapped": false
+  },
+  "rels": [],
+  "missingRels": [],
+  "story": "埼玉原是求职失败的普通人，靠每天一百个俯卧撑、一百个仰卧起坐、一百个深蹲和十公里跑练到无敌。作者口头宣言其力量无限，但正史可验证的最高表现是星系级：挡住崩星咆哮炮、喷嚏吹散木星大气、打碎卫星、与宇宙饿狼交战时力量呈指数级上升。",
+  "comics": [
+   "漫画 / 电视动画原作"
+  ],
+  "films": [
+   "《一拳超人》TV 动画"
+  ],
+  "wiki": "https://onepunchman.fandom.com/wiki/Special:Search?search=Saitama",
+  "bio": "日漫(一拳超人)体系，Saitama 埼玉（正史峰值（作者宣言无限））。星系级正史峰值：喷嚏吹散木星大气、击碎卫星、战斗中指数级变强；作者口头宣言力量无限。备注：按可验证峰值定档 T3，不列入不可度量本源层。",
+  "powers": [
+   "一拳终结",
+   "指数级战中成长",
+   "物理抗性极高",
+   "行星级破坏余波"
+  ],
+  "moves": [
+   "普通拳",
+   "连续普通拳",
+   "认真一拳",
+   "认真喷嚏"
+  ]
+ },
+ {
+  "tier": "T3",
+  "rank": "7",
   "name": "Onslaught",
   "system": "Marvel",
   "version": "X 教授+万磁王意识融合",
@@ -2304,7 +2306,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T3",
-  "rank": "7",
+  "rank": "8",
   "name": "黑凤凰 Phoenix Force",
   "system": "Marvel",
   "version": "全开凤凰",
@@ -2342,7 +2344,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T3",
-  "rank": "8",
+  "rank": "9",
   "name": "Knull",
   "system": "Marvel",
   "version": "共生体之神",
@@ -2427,11 +2429,64 @@ const RANK_DATA=[
    "王麻子",
    "天逆珠"
   ],
-  "rank": "9"
+  "rank": "10"
  },
  {
   "tier": "T3",
-  "rank": "10",
+  "rank": "11",
+  "name": "贺平生",
+  "system": "国漫(聚宝仙盆)",
+  "version": "封号神帝 / 鸿蒙道体",
+  "ability": "聚宝盆复制强化万物、五行杂灵根即混沌道基、鸿蒙神格与道体；融合混沌秩序逼天道臣服，可衍化一方小世界",
+  "peer": "对位 王林 / 韩立（一界天道级）",
+  "note": "凡人界—仙界—神界三级飞升，量级为一界天道与规则掌控；未跨至多元宇宙创造或裁决，故不列 T2。",
+  "av": "avatar/T3_11_贺平生.jpeg",
+  "ty": "",
+  "score": {
+   "pow": 74,
+   "spe": 70,
+   "dur": 76,
+   "enr": 84,
+   "int": 86,
+   "real": 86,
+   "total": 510000,
+   "uncapped": false
+  },
+  "rels": [
+   "王敦"
+  ],
+  "missingRels": [],
+  "story": "太虚门秀竹峰挑水杂役出身，捡到一只破盆后走上修行路：丹药、功法、法器入盆即可复制强化。五行杂灵根被世人当作废根，实为能容纳金木水火土全法则、没有修行上限的至尊道基。此后他一路从凡人界苟到仙界、神界：修成混元、凝鸿蒙神格、开启七十二神窍，融合三十六枚混沌秩序逼天道臣服，可衍化一方小世界、炼化破损神格，终成神界封号神帝级存在。",
+  "comics": [
+   "小说《仙界闭关小能手》（香果味奶茶）",
+   "漫剧《聚宝仙盆之杂灵根才是真BOSS》全季"
+  ],
+  "films": [
+   "漫剧《聚宝仙盆》神界篇"
+  ],
+  "wiki": "https://jubaoxianpen.com/characters/hepingsheng/",
+  "bio": "国漫(聚宝仙盆)体系，贺平生（封号神帝 / 鸿蒙道体）。聚宝盆复制强化万物、五行杂灵根即混沌道基、鸿蒙神格与道体；融合混沌秩序逼天道臣服，可衍化一方小世界。备注：一界天道级，非多元宇宙级。",
+  "powers": [
+   "聚宝盆复制与强化",
+   "五行全法则道基",
+   "鸿蒙神格 / 鸿蒙道体",
+   "逼天道臣服",
+   "衍化小世界"
+  ],
+  "moves": [
+   "丹火神枪",
+   "混沌秩序镇压",
+   "鸿蒙气化界"
+  ],
+  "aka": [
+   "贺平生",
+   "贺师弟",
+   "聚宝盆主"
+  ]
+ },
+ {
+  "tier": "T3",
+  "rank": "12",
   "name": "Captain Universe 附身蜘蛛侠",
   "system": "Marvel",
   "version": "Uni-Power 附身",
@@ -2469,7 +2524,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T3",
-  "rank": "11",
+  "rank": "13",
   "name": "引天行 Vector Prime",
   "system": "变形金刚",
   "version": "十三天元 · 时空守护者",
@@ -2551,11 +2606,11 @@ const RANK_DATA=[
    "狠人大帝",
    "狠人"
   ],
-  "rank": "12"
+  "rank": "14"
  },
  {
   "tier": "T3",
-  "rank": "13",
+  "rank": "15",
   "name": "索拉斯天元 Solus Prime",
   "system": "变形金刚",
   "version": "十三天元 · 锻造者",
@@ -2592,7 +2647,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T3",
-  "rank": "14",
+  "rank": "16",
   "name": "Watcher Uatu",
   "system": "Marvel",
   "version": "常态",
@@ -2632,7 +2687,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T3",
-  "rank": "15",
+  "rank": "17",
   "name": "奈克萨斯天元 Nexus Prime",
   "system": "变形金刚",
   "version": "十三天元 · 组合联结者",
@@ -2717,11 +2772,11 @@ const RANK_DATA=[
    "韩跑跑",
    "韩老魔"
   ],
-  "rank": "16"
+  "rank": "18"
  },
  {
   "tier": "T3",
-  "rank": "17",
+  "rank": "19",
   "name": "Anti-Monitor",
   "system": "DC",
   "version": "常态",
@@ -2761,7 +2816,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T3",
-  "rank": "18",
+  "rank": "20",
   "name": "Doctor Manhattan",
   "system": "DC(守望者)",
   "version": "峰值",
@@ -2802,7 +2857,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T3",
-  "rank": "19",
+  "rank": "21",
   "name": "Yhwach 友哈巴赫",
   "system": "日漫(Bleach)",
   "version": "巅峰",
@@ -2843,7 +2898,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T3",
-  "rank": "20",
+  "rank": "22",
   "name": "大筒木辉夜",
   "system": "日漫(Naruto)",
   "version": "始祖女神",
@@ -2883,7 +2938,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T3",
-  "rank": "21",
+  "rank": "23",
   "name": "百变天元 Amalgamous Prime",
   "system": "变形金刚",
   "version": "十三天元 · 变形形态始祖",
@@ -2921,7 +2976,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T3",
-  "rank": "22",
+  "rank": "24",
   "name": "SI Simon 西蒙",
   "system": "日漫(天元突破)",
   "version": "宇宙级螺旋力",
@@ -2960,7 +3015,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T3",
-  "rank": "23",
+  "rank": "25",
   "name": "Rimuru 终局",
   "system": "日漫(史莱姆)",
   "version": "小说终局",
@@ -3000,7 +3055,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T3",
-  "rank": "24",
+  "rank": "26",
   "name": "微天元 Micronus Prime",
   "system": "变形金刚",
   "version": "十三天元 · 火种守护者",
@@ -3036,7 +3091,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T3",
-  "rank": "25",
+  "rank": "27",
   "name": "GER 黄金体验镇魂曲",
   "system": "日漫(JoJo)",
   "version": "Giorno 镇魂曲态",
@@ -3081,7 +3136,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T3",
-  "rank": "26",
+  "rank": "28",
   "name": "炼金天元 Alchemist Prime",
   "system": "变形金刚",
   "version": "十三天元 · 炼金学者",
@@ -3116,7 +3171,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T3",
-  "rank": "27",
+  "rank": "29",
   "name": "如来佛祖",
   "system": "中国神话(西游/佛教)",
   "version": "峰值",
@@ -3155,7 +3210,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T3",
-  "rank": "28",
+  "rank": "30",
   "name": "太上老君",
   "system": "中国神话(西游/道教)",
   "version": "道祖",
@@ -3192,7 +3247,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T3",
-  "rank": "29",
+  "rank": "31",
   "name": "究极 Kars",
   "system": "日漫(JoJo)",
   "version": "究极生物",
@@ -3234,7 +3289,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T3",
-  "rank": "30",
+  "rank": "32",
   "name": "黑曜天元 Onyx Prime",
   "system": "变形金刚",
   "version": "十三天元 · 野兽形态始祖",
@@ -3269,7 +3324,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T3",
-  "rank": "31",
+  "rank": "33",
   "name": "Divine / God Spawn 峰值",
   "system": "Image Comics",
   "version": "Greenworld + Mother 外挂态",
@@ -3310,7 +3365,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T3",
-  "rank": "32",
+  "rank": "34",
   "name": "智慧天元 Quintus Prime",
   "system": "变形金刚",
   "version": "十三天元 · 智慧创造者",
@@ -3346,7 +3401,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T3",
-  "rank": "33",
+  "rank": "35",
   "name": "首领天元 Liege Maximo",
   "system": "变形金刚",
   "version": "十三天元 · 权谋者",
@@ -3381,7 +3436,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T3",
-  "rank": "34",
+  "rank": "36",
   "name": "第十三天元 Thirteenth Prime",
   "system": "变形金刚",
   "version": "十三天元 · 无名第十三员",
@@ -4369,6 +4424,57 @@ const RANK_DATA=[
  {
   "tier": "T4",
   "rank": "25",
+  "name": "王敦",
+  "system": "国漫(聚宝仙盆)",
+  "version": "九转淬体 / 气运系统",
+  "ability": "九转淬体肉身无敌、阵道宗师、替死符与瞬移符三重保命；气运系统与贺平生互通，一人得机缘两人共享",
+  "peer": "对位 萧炎 斗帝（下界天花板）",
+  "note": "作用域为下界一界顶尖：一拳碾压齐国天骄、修复室女国千年护城大阵、一掌惊退乌蒙圣主；未达宇宙级。",
+  "av": "avatar/T4_25_王敦.jpeg",
+  "ty": "",
+  "score": {
+   "pow": 82,
+   "spe": 72,
+   "dur": 84,
+   "enr": 70,
+   "int": 78,
+   "real": 58,
+   "total": 2550,
+   "uncapped": false
+  },
+  "rels": [
+   "贺平生"
+  ],
+  "missingRels": [],
+  "story": "穿越者王敦在太虚门做不起眼杂役，觉醒气运系统，核心任务绑定天命之子贺平生——给贺平生送机缘，自己就能爆赚灵石与保命底牌。他修九转淬体诀走肉身路线，兼修阵道，随身带替死符、瞬移符、天机遮运符三张底牌：靠假死脱身、靠阵盘在定襄城立足，修复室女国千年护城大阵、一拳碾压齐国天骄、一掌惊退乌蒙圣主，多次替贺平生引开追兵全身而退。表面吊儿郎当，实则一路替贺平生铺路。",
+  "comics": [
+   "小说《仙盆之外：王敦修仙录》",
+   "漫剧《王敦的修仙系统》第 1—4 季"
+  ],
+  "films": [
+   "漫剧《聚宝仙盆》系列（王敦配角线）"
+  ],
+  "wiki": "https://fanqienovel.com/t/9eryKaOXVmU/",
+  "bio": "国漫(聚宝仙盆)体系，王敦（九转淬体 / 气运系统）。九转淬体肉身无敌、阵道宗师、替死符与瞬移符三重保命；气运系统与贺平生互通。备注：下界一界顶尖，未达宇宙级。",
+  "powers": [
+   "九转淬体·肉身无敌",
+   "阵道宗师",
+   "气运系统（与贺平生互通）",
+   "替死符 / 瞬移符 / 天机遮运符"
+  ],
+  "moves": [
+   "肉身冲阵",
+   "阵盘镇压",
+   "借运改命"
+  ],
+  "aka": [
+   "王敦",
+   "统子哥"
+  ]
+ },
+ {
+  "tier": "T4",
+  "rank": "26",
   "name": "Neron",
   "system": "DC",
   "version": "地狱领主",
@@ -4405,7 +4511,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "26",
+  "rank": "27",
   "name": "Spectre",
   "system": "DC",
   "version": "上帝之怒",
@@ -4443,7 +4549,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "27",
+  "rank": "28",
   "name": "Beerus 比鲁斯",
   "system": "日漫(龙珠超)",
   "version": "破坏神",
@@ -4483,7 +4589,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "28",
+  "rank": "29",
   "name": "Whis 维斯",
   "system": "日漫(龙珠超)",
   "version": "天使",
@@ -4524,7 +4630,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "29",
+  "rank": "30",
   "name": "Gojo Satoru",
   "system": "日漫(咒术回战)",
   "version": "巅峰",
@@ -4564,7 +4670,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "30",
+  "rank": "31",
   "name": "Ryomen Sukuna 宿傩",
   "system": "日漫(咒术回战)",
   "version": "咒王",
@@ -4605,7 +4711,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "31",
+  "rank": "32",
   "name": "Meruem 峰值",
   "system": "日漫(HxH)",
   "version": "蚁王终局",
@@ -4692,11 +4798,11 @@ const RANK_DATA=[
    "修罗神",
    "海神"
   ],
-  "rank": "32"
+  "rank": "33"
  },
  {
   "tier": "T4",
-  "rank": "33",
+  "rank": "34",
   "name": "Mob 峰值",
   "system": "日漫(Mob Psycho)",
   "version": "100% 释放",
@@ -4735,7 +4841,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "34",
+  "rank": "35",
   "name": "Ainz Ooal Gown 终局",
   "system": "日漫(Overlord)",
   "version": "纳萨力克之王",
@@ -4775,7 +4881,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "35",
+  "rank": "36",
   "name": "Made in Heaven Pucci",
   "system": "日漫(JoJo)",
   "version": "天堂进化态",
@@ -4818,7 +4924,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "36",
+  "rank": "37",
   "name": "The World Over Heaven DIO",
   "system": "日漫(JoJo 游戏)",
   "version": "天堂游戏态",
@@ -4858,7 +4964,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "37",
+  "rank": "38",
   "name": "Star Platinum: The World 承太郎",
   "system": "日漫(JoJo)",
   "version": "峰值",
@@ -4899,7 +5005,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "38",
+  "rank": "39",
   "name": "The World DIO",
   "system": "日漫(JoJo)",
   "version": "吸血鬼+时停",
@@ -4938,7 +5044,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "39",
+  "rank": "40",
   "name": "Tusk Act 4 Johnny",
   "system": "日漫(JoJo)",
   "version": "回旋终极态",
@@ -4979,7 +5085,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "40",
+  "rank": "41",
   "name": "D4C Love Train Valentine",
   "system": "日漫(JoJo)",
   "version": "幸运转移态",
@@ -5019,7 +5125,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "41",
+  "rank": "42",
   "name": "二郎神杨戬",
   "system": "中国神话",
   "version": "峰值",
@@ -5059,7 +5165,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "42",
+  "rank": "43",
   "name": "哪吒",
   "system": "中国神话",
   "version": "莲花化身",
@@ -5100,7 +5206,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "43",
+  "rank": "44",
   "name": "Spawn 常态 (Al Simmons)",
   "system": "Image Comics",
   "version": "Hellspawn 常态",

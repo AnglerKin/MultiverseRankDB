@@ -3,11 +3,12 @@ const board = document.getElementById('board');
 const search = document.getElementById('search');
 const tierFilter = document.getElementById('tierFilter');
 const sysFilter = document.getElementById('sysFilter');
+const countryFilter = document.getElementById('countryFilter');
 const count = document.getElementById('count');
 const modal = document.getElementById('modal');
 const modalBody = document.getElementById('modalBody');
 const toast = document.getElementById('toast');
-const VERSION = 'v1.7.0';
+const VERSION = 'v1.8.0';
 const homeBtn = document.getElementById('homeBtn');
 const backTop = document.getElementById('backTop');
 
@@ -395,7 +396,7 @@ function fmtPower(r){const sc=r.score||r;return sc.uncapped?'∞':'×'+Number(sc
 function fmtAxis(v){return v==null?'–':Number(v).toFixed(1);}
 let HIDDEN = loadHidden();
 function isHidden(name){ return HIDDEN.includes(name); }
-function bust(src){return src?src+(src.includes('?')?'&':'?')+'v=20261229a':src;}
+function bust(src){return src?src+(src.includes('?')?'&':'?')+'v=20261229c':src;}
 function avatarHtml(r, cls){
   const src=bust(r.av||'');
   const eager=/cmp-av|modal-av/.test(cls);
@@ -413,15 +414,45 @@ function fallbackAvatar(img){
 }
 document.addEventListener('error',e=>{const img=e.target;if(img&&img.tagName==='IMG'&&img.dataset.av!=='skip'){fallbackAvatar(img);img.dataset.av='skip';}},true);
 
+// ---------- 国家 / 出处分组 ----------
+const COUNTRY_ORDER = ['中国','美国','日本','原创'];
+const COUNTRY_LABEL = {
+  zh: { 中国:'中国', 美国:'美国', 日本:'日本', 原创:'原创概念' },
+  en: { 中国:'China', 美国:'US', 日本:'Japan', 原创:'Original' }
+};
+function countryOf(system){
+  const v = String(system||'');
+  if(/^(国漫|中国神话)/.test(v)) return '中国';
+  if(/^(Marvel|DC|变形金刚|Image|TMNT)/.test(v)) return '美国';
+  if(/^日漫/.test(v)) return '日本';
+  return '原创';
+}
+function countryLabel(c){ return (COUNTRY_LABEL[lang]||COUNTRY_LABEL.zh)[c] || c; }
+function buildCountryOptions(prev){
+  while(countryFilter.options.length>1) countryFilter.remove(1);
+  COUNTRY_ORDER.filter(c=>RANK_DATA.some(r=>countryOf(r.system)===c)).forEach(c=>{
+    const o=document.createElement('option'); o.value=c; o.textContent=countryLabel(c); countryFilter.appendChild(o);
+  });
+  countryFilter.options[0].textContent = lang==='en' ? 'All origins' : '全部国家';
+  if(prev && [...countryFilter.options].some(o=>o.value===prev)) countryFilter.value = prev;
+}
+function buildSystemOptions(prev){
+  const cf = countryFilter.value;
+  while(sysFilter.options.length>1) sysFilter.remove(1);
+  const systems = uniq(RANK_DATA.filter(r=>!cf||countryOf(r.system)===cf).map(r=>r.system));
+  systems.forEach(x=>{const o=document.createElement('option');o.value=x;o.textContent=x;sysFilter.appendChild(o);});
+  if(prev && systems.includes(prev)) sysFilter.value = prev;
+  else if(cf) sysFilter.value = '';
+}
 TIER_ORDER.forEach(t=>{const o=document.createElement('option');o.value=t;o.textContent=t;tierFilter.appendChild(o);});
 
 // ordered list for comparison dropdowns / 梯队内序号
 let ordered = [];
 const seqMap = {};
 function rebuildIndex(){
-  // 体系下拉：保留首项「全部体系」
-  while(sysFilter.options.length>1) sysFilter.remove(1);
-  uniq(RANK_DATA.map(r=>r.system)).forEach(s=>{const o=document.createElement('option');o.value=s;o.textContent=s;sysFilter.appendChild(o);});
+  const prevC = countryFilter.value, prevS = sysFilter.value;
+  buildCountryOptions(prevC);
+  buildSystemOptions(prevS);
   ordered = RANK_DATA.slice().sort((a,b)=>{
     const ta=TIER_ORDER.indexOf(a.tier), tb=TIER_ORDER.indexOf(b.tier);
     if(ta!==tb) return ta-tb;
@@ -479,10 +510,11 @@ function scoreLine(r){
 }
 
 function render(){
-  const q=search.value.trim().toLowerCase(), tf=tierFilter.value, sf=sysFilter.value;
+  const q=search.value.trim().toLowerCase(), tf=tierFilter.value, sf=sysFilter.value, cf=countryFilter.value;
   const rows=RANK_DATA.filter(r=>{
     if(isHidden(r.name)) return false;
     if(tf && r.tier!==tf) return false;
+    if(cf && countryOf(r.system)!==cf) return false;
     if(sf && r.system!==sf) return false;
     if(q){const hay=(r.name+' '+(r.aka||[]).join(' ')+' '+r.system+' '+r.version+' '+r.ability).toLowerCase();if(!hay.includes(q))return false;}
     return true;
@@ -1396,6 +1428,8 @@ function applyLang(){
   document.getElementById('search').placeholder=t('searchPh');
   tierFilter.options[0].textContent=t('allTiers');
   sysFilter.options[0].textContent=t('allSystems');
+  buildCountryOptions(countryFilter.value);
+  buildSystemOptions(sysFilter.value);
   if(cmpA.options[0]) cmpA.options[0].textContent=t('pickChar');
   if(cmpB.options[0]) cmpB.options[0].textContent=t('pickChar');
   const cmpTitle=document.getElementById('cmpTitle');
@@ -1431,6 +1465,7 @@ function showToast(msg){
 search.addEventListener('input',render);
 tierFilter.addEventListener('change',render);
 sysFilter.addEventListener('change',render);
+countryFilter.addEventListener('change',()=>{buildSystemOptions('');render();});
 applyLang();
 
 

@@ -4631,99 +4631,6 @@ const RANK_DATA=[
  {
   "tier": "T4",
   "rank": "30",
-  "name": "Gojo Satoru",
-  "system": "日漫(咒术回战)",
-  "version": "巅峰",
-  "ability": "无下限「无限」近身不可触及、反转术式自愈、领域展开「无量空处」、虚式「茈」与「茈·爆」",
-  "peer": "",
-  "note": "对位 奇异博士峰值尾。六眼＋无下限使其近身无法被触及，规则维度极高；但输出上限止于城市—国家级，故停在 T4。",
-  "av": "avatar/T4_5_Gojo-Satoru.jpeg",
-  "ty": "toy/T4_5_Gojo-Satoru-toy.jpeg",
-  "score": {
-   "pow": 62,
-   "spe": 84,
-   "dur": 74,
-   "enr": 82,
-   "int": 88,
-   "real": 92,
-   "total": 2000,
-   "uncapped": false
-  },
-  "rels": [],
-  "missingRels": [],
-  "story": "咒术界「最强」。天生六眼，术式为无下限：把「无限」具现为层层不可抵达的间隔，任何攻击在接近他之前就被无限减速，近身物理接触几乎无法成立。配合反转术式自愈、领域展开「无量空处」（对手被强制灌入无限信息而瘫痪）、虚式「茈」的虚构质量冲击，正传内几乎没有对手。上限在于破坏规模：他的输出可以夷平城区，但达不到行星或宇宙级，所以在跨体系口径里归入行星·强者段。",
-  "comics": [
-   "漫画 / 电视动画原作"
-  ],
-  "films": [
-   "《咒术回战》TV 动画"
-  ],
-  "wiki": "https://jujutsu-kaisen.fandom.com/wiki/Special:Search?search=Gojo%20Satoru",
-  "bio": "日漫(咒术回战)体系，Gojo Satoru（巅峰）。无下限「无限」近身不可触及、反转术式自愈、领域展开「无量空处」、虚式「茈」。备注：规则维度极高但输出止于城市—国家级，T4 段。",
-  "powers": [
-   "无下限·无限（近身不可触及）",
-   "六眼（术式解析与咒力精算）",
-   "反转术式自愈",
-   "领域展开·无量空处",
-   "虚式·茈"
-  ],
-  "moves": [
-   "虚式·茈",
-   "茈·爆",
-   "领域展开·无量空处",
-   "黑闪"
-  ],
-  "aka": [
-   "Gojo Satoru",
-   "五条悟",
-   "Gojo",
-   "最强咒术师"
-  ]
- },
- {
-  "tier": "T4",
-  "rank": "31",
-  "name": "Ryomen Sukuna 宿傩",
-  "system": "日漫(咒术回战)",
-  "version": "咒王",
-  "ability": "斩击/火焰/拆神级咒力",
-  "peer": "",
-  "note": "对位多玛姆尾",
-  "av": "avatar/T4_5_Ryomen-Sukuna-宿傩.jpeg",
-  "ty": "toy/T4_5_Ryomen-Sukuna-宿傩-toy.jpeg",
-  "score": {
-   "pow": 54,
-   "spe": 54,
-   "dur": 54,
-   "enr": 64,
-   "int": 54,
-   "real": 54,
-   "total": 1900,
-   "uncapped": false
-  },
-  "rels": [],
-  "missingRels": [],
-  "story": "咒王。斩击/火焰/拆神级咒力",
-  "comics": [
-   "漫画 / 电视动画原作"
-  ],
-  "films": [
-   "《咒术回战》TV 动画"
-  ],
-  "wiki": "https://jujutsu-kaisen.fandom.com/wiki/Special:Search?search=Ryomen%20Sukuna",
-  "bio": "日漫(咒术回战)体系，Ryomen Sukuna 宿傩（咒王）。斩击/火焰/拆神级咒力。备注：对位多玛姆尾。",
-  "powers": [
-   "斩击/火焰/拆神级咒力"
-  ],
-  "moves": [
-   "解（斩击）",
-   "捌（火焰）",
-   "拆神级咒力"
-  ]
- },
- {
-  "tier": "T4",
-  "rank": "32",
   "name": "Meruem 峰值",
   "system": "日漫(HxH)",
   "version": "蚁王终局",
@@ -4810,11 +4717,11 @@ const RANK_DATA=[
    "修罗神",
    "海神"
   ],
-  "rank": "33"
+  "rank": "31"
  },
  {
   "tier": "T4",
-  "rank": "34",
+  "rank": "32",
   "name": "Mob 峰值",
   "system": "日漫(Mob Psycho)",
   "version": "100% 释放",
@@ -4853,7 +4760,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "35",
+  "rank": "33",
   "name": "Ainz Ooal Gown 终局",
   "system": "日漫(Overlord)",
   "version": "纳萨力克之王",
@@ -4893,7 +4800,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "36",
+  "rank": "34",
   "name": "Made in Heaven Pucci",
   "system": "日漫(JoJo)",
   "version": "天堂进化态",
@@ -4936,7 +4843,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "37",
+  "rank": "35",
   "name": "The World Over Heaven DIO",
   "system": "日漫(JoJo 游戏)",
   "version": "天堂游戏态",
@@ -4976,7 +4883,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "38",
+  "rank": "36",
   "name": "Star Platinum: The World 承太郎",
   "system": "日漫(JoJo)",
   "version": "峰值",
@@ -5017,7 +4924,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "39",
+  "rank": "37",
   "name": "The World DIO",
   "system": "日漫(JoJo)",
   "version": "吸血鬼+时停",
@@ -5056,7 +4963,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "40",
+  "rank": "38",
   "name": "Tusk Act 4 Johnny",
   "system": "日漫(JoJo)",
   "version": "回旋终极态",
@@ -5097,7 +5004,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "41",
+  "rank": "39",
   "name": "D4C Love Train Valentine",
   "system": "日漫(JoJo)",
   "version": "幸运转移态",
@@ -5137,7 +5044,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "42",
+  "rank": "40",
   "name": "二郎神杨戬",
   "system": "中国神话",
   "version": "峰值",
@@ -5177,7 +5084,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "43",
+  "rank": "41",
   "name": "孙悟空(大闹天宫态)",
   "system": "中国神话(西游)",
   "version": "大闹天宫",
@@ -5219,7 +5126,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "44",
+  "rank": "42",
   "name": "哪吒",
   "system": "中国神话",
   "version": "莲花化身",
@@ -5260,7 +5167,47 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "45",
+  "rank": "43",
+  "name": "牛魔王",
+  "system": "中国神话(西游)",
+  "version": "妖王",
+  "ability": "大力牛魔王、七十二变（不全）、混铁棍、辟水金睛兽、芭蕉扇（妻室持有）",
+  "peer": "",
+  "note": "与孙悟空赌斗一日不分胜负；最终需悟空+八戒+哪吒+李靖+四大金刚+佛兵合力方擒（变化赌斗处下风）",
+  "av": "avatar/T4_7_牛魔王.jpeg",
+  "ty": "",
+  "score": {
+   "pow": 62,
+   "spe": 52,
+   "dur": 64,
+   "enr": 40,
+   "int": 48,
+   "real": 34,
+   "total": 1050,
+   "uncapped": false
+  },
+  "rels": [],
+  "missingRels": [],
+  "story": "妖王。大力牛魔王，火焰山之主，与孙悟空结拜；赌斗变化一日不分胜负，最终被哪吒、李靖与四大金刚、佛兵合力围擒。",
+  "comics": [
+   "神话典籍 / 民间传说"
+  ],
+  "films": [
+   "《西游记》影视 / 动画改编"
+  ],
+  "wiki": "https://baike.baidu.com/search?word=%E7%89%9B%E9%AD%94%E7%8E%8B",
+  "bio": "中国神话(西游)体系，牛魔王（妖王·火焰山）。混铁棍、辟水金睛兽、七十二变（不及悟空圆满）。正史交手：与孙悟空单挑赌斗一日不分胜负，纯战力同档；变化赌斗被悟空反骗（变作八戒骗扇）处下风。结局：需孙悟空＋猪八戒＋哪吒＋李靖＋四大金刚与佛兵合力围擒，说明单体已达\"须多方合力\"的天庭战将级。",
+  "powers": [
+   "大力妖王",
+   "可战孙悟空"
+  ],
+  "moves": [
+   "蛮力·火焰"
+  ]
+ },
+ {
+  "tier": "T4",
+  "rank": "44",
   "name": "Spawn 常态 (Al Simmons)",
   "system": "Image Comics",
   "version": "Hellspawn 常态",
@@ -5297,6 +5244,46 @@ const RANK_DATA=[
   "moves": [
    "地狱链斧",
    "死灵魔法"
+  ]
+ },
+ {
+  "tier": "T4",
+  "rank": "45",
+  "name": "九灵元圣",
+  "system": "中国神话(西游)",
+  "version": "九头狮子",
+  "ability": "九头狮子、一口摄拿（九头各衔一人）、元圣神通、洞府妖兵",
+  "peer": "",
+  "note": "一口九头摄拿悟空/八戒/沙僧；但本体战力有限，被主人太乙救苦天尊一喝即伏",
+  "av": "avatar/T4_9_九灵元圣.jpeg",
+  "ty": "",
+  "score": {
+   "pow": 56,
+   "spe": 46,
+   "dur": 56,
+   "enr": 42,
+   "int": 46,
+   "real": 50,
+   "total": 900,
+   "uncapped": false
+  },
+  "rels": [],
+  "missingRels": [],
+  "story": "九灵元圣（九头狮子）。太乙救苦天尊坐骑，神通摄拿——一口九头齐出，将孙悟空、猪八戒、沙僧一并擒回洞中；后被天尊一喝即伏。",
+  "comics": [
+   "神话典籍 / 民间传说"
+  ],
+  "films": [
+   "《西游记》影视 / 动画改编"
+  ],
+  "wiki": "https://baike.baidu.com/search?word=%E4%B9%9D%E7%81%B5%E5%85%83%E5%9C%A3",
+  "bio": "中国神话(西游)体系，九灵元圣（九头狮子）。战绩：不费交手，一口九头摄拿孙悟空、猪八戒、沙僧三人回洞，属神通型压制；但本体肉搏与变化不如悟空，且被主人太乙救苦天尊一声喝破即伏。定位：神通强、本体受限，故低于孙悟空/牛魔王一档，高于一般妖王。",
+  "powers": [
+   "太乙坐骑",
+   "擒拿群妖"
+  ],
+  "moves": [
+   "九头擒拿"
   ]
  },
  {
@@ -6246,6 +6233,99 @@ const RANK_DATA=[
  {
   "tier": "T5",
   "rank": "25",
+  "name": "Gojo Satoru",
+  "system": "日漫(咒术回战)",
+  "version": "巅峰",
+  "ability": "无下限「无限」近身不可触及、反转术式自愈、领域展开「无量空处」、虚式「茈」与「茈·爆」",
+  "peer": "",
+  "note": "对位 路飞五档/Vegeta ego。无下限使其近身不可触及、领域与概念操控精密，但输出上限城市—国级、肉身凡胎依赖反转术式；遇神级不死/变化/法宝系无解，故落 T5。宿傩终局靠魔虚罗适应＋世界斩破解无下限（对位克制，非绝对强度）",
+  "av": "avatar/T5_4_Gojo-Satoru.jpeg",
+  "ty": "toy/T5_4_Gojo-Satoru-toy.jpeg",
+  "score": {
+   "pow": 40,
+   "spe": 78,
+   "dur": 62,
+   "enr": 76,
+   "int": 88,
+   "real": 86,
+   "total": 220,
+   "uncapped": false
+  },
+  "rels": [],
+  "missingRels": [],
+  "story": "巅峰。六眼＋无下限术式（停止接触、不可被触碰）、苍/赫/虚式茈、领域展开·无量空处、反转术式自愈。现代咒术界最强，单体战力可平推特级咒灵与咒术师集团；但领域半径约 200 米、输出止于城市—国家级，本体仍是凡人身。",
+  "comics": [
+   "漫画 / 电视动画原作"
+  ],
+  "films": [
+   "《咒术回战》TV 动画"
+  ],
+  "wiki": "https://jujutsu-kaisen.fandom.com/wiki/Special:Search?search=Gojo%20Satoru",
+  "bio": "日漫(咒术回战)体系，五条悟（巅峰）。六眼＋无下限术式、苍/赫/虚式茈、领域·无量空处、反转术式。定位：现代日本咒术界的天花板——无下限让物理与咒力攻击无法进入其周身，领域内可强制灌入无限信息。上限：领域半径约 200 米，最强输出虚式茈仅切开街区；无不死性、无变化神通，靠反转术式维持肉身。跨体系：对纯物理/纯咒力对手近乎无解，但对具备不死性、法宝封锁、空间/规则直伤或超光速压制的神级角色缺乏回应手段。宿傩终局取胜依赖魔虚罗适应＋世界斩绕过无下限，属特定克制。",
+  "powers": [
+   "无下限·无限（近身不可触及）",
+   "六眼（术式解析与咒力精算）",
+   "反转术式自愈",
+   "领域展开·无量空处",
+   "虚式·茈"
+  ],
+  "moves": [
+   "虚式·茈",
+   "茈·爆",
+   "领域展开·无量空处",
+   "黑闪"
+  ],
+  "aka": [
+   "Gojo Satoru",
+   "五条悟",
+   "Gojo",
+   "最强咒术师"
+  ]
+ },
+ {
+  "tier": "T5",
+  "rank": "26",
+  "name": "Ryomen Sukuna 宿傩",
+  "system": "日漫(咒术回战)",
+  "version": "咒王",
+  "ability": "斩击/火焰/拆神级咒力",
+  "peer": "",
+  "note": "对位 MUI悟空尾/Naruto峰值。领域·伏魔御厨子覆盖数公里＋空间斩＋火焰，终局破解无下限，与五条悟同档",
+  "av": "avatar/T5_4_Ryomen-Sukuna-宿傩.jpeg",
+  "ty": "toy/T5_4_Ryomen-Sukuna-宿傩-toy.jpeg",
+  "score": {
+   "pow": 46,
+   "spe": 70,
+   "dur": 66,
+   "enr": 72,
+   "int": 80,
+   "real": 78,
+   "total": 220,
+   "uncapped": false
+  },
+  "rels": [],
+  "missingRels": [],
+  "story": "咒王。领域展开·伏魔御厨子（捌/解/灶开）、空间斩（世界斩）、十种影法术·魔虚罗适应、反转术式。千年前的最强咒术师，20 指完全体可覆压现代咒术界；但破坏规模仍限于城市—国级，本体为咒物肉身、无不死性。",
+  "comics": [
+   "漫画 / 电视动画原作"
+  ],
+  "films": [
+   "《咒术回战》TV 动画"
+  ],
+  "wiki": "https://jujutsu-kaisen.fandom.com/wiki/Special:Search?search=Ryomen%20Sukuna",
+  "bio": "日漫(咒术回战)体系，两面宿傩（咒王·20 指完全体）。领域·伏魔御厨子、空间斩、火焰「灶开」、魔虚罗适应、反转术式。定位：咒术回战侧的最高输出者之一，领域覆盖数公里、斩击无视常规防御；终局以世界斩绕过无下限击败五条悟。上限：破坏规模城市—国级，肉体仍受创可杀，缺不死性与规则级改写。",
+  "powers": [
+   "斩击/火焰/拆神级咒力"
+  ],
+  "moves": [
+   "解（斩击）",
+   "捌（火焰）",
+   "拆神级咒力"
+  ]
+ },
+ {
+  "tier": "T5",
+  "rank": "27",
   "name": "Vegeta ego",
   "system": "日漫(龙珠超)",
   "version": "自我极意",
@@ -6286,7 +6366,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "26",
+  "rank": "28",
   "name": "Monkey D. Luffy Gear 5",
   "aka": [
    "路飞",
@@ -6333,7 +6413,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "27",
+  "rank": "29",
   "name": "Naruto/Sasuke 峰值",
   "system": "日漫(Naruto)",
   "version": "终局",
@@ -6373,7 +6453,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "28",
+  "rank": "30",
   "name": "Gon Freecss",
   "aka": [
    "小杰",
@@ -6423,7 +6503,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "29",
+  "rank": "31",
   "name": "Ichigo 终解",
   "system": "日漫(Bleach)",
   "version": "终态",
@@ -6463,7 +6543,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "30",
+  "rank": "32",
   "name": "冲云霄 Predaking",
   "system": "变形金刚",
   "version": "巨狰狞 · 组合金刚",
@@ -6504,7 +6584,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "31",
+  "rank": "33",
   "name": "Wonder of U 透龙",
   "system": "日漫(JoJo)",
   "version": "替身常态",
@@ -6544,7 +6624,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "32",
+  "rank": "34",
   "name": "Weather Report",
   "system": "日漫(JoJo)",
   "version": "替身常态",
@@ -6583,7 +6663,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "33",
+  "rank": "35",
   "name": "Killer Queen / BtD",
   "system": "日漫(JoJo)",
   "version": "Kira 态",
@@ -6623,7 +6703,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "34",
+  "rank": "36",
   "name": "King Crimson Diavolo",
   "system": "日漫(JoJo)",
   "version": "替身常态",
@@ -6663,7 +6743,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "35",
+  "rank": "37",
   "name": "计算王 Computron",
   "system": "变形金刚",
   "version": "神风队 · 组合金刚·智慧型",
@@ -6698,86 +6778,6 @@ const RANK_DATA=[
   ],
   "moves": [
    "组合体蛮力与齐射火力"
-  ]
- },
- {
-  "tier": "T5",
-  "rank": "36",
-  "name": "牛魔王",
-  "system": "中国神话(西游)",
-  "version": "妖王",
-  "ability": "大力妖王，可战孙悟空",
-  "peer": "",
-  "note": "",
-  "av": "avatar/T5_6_牛魔王.jpeg",
-  "ty": "",
-  "score": {
-   "pow": 46,
-   "spe": 40,
-   "dur": 44,
-   "enr": 40,
-   "int": 38,
-   "real": 36,
-   "total": 130,
-   "uncapped": false
-  },
-  "rels": [],
-  "missingRels": [],
-  "story": "妖王。大力妖王，可战孙悟空",
-  "comics": [
-   "神话典籍 / 民间传说"
-  ],
-  "films": [
-   "《西游记》影视 / 动画改编"
-  ],
-  "wiki": "https://baike.baidu.com/search?word=%E7%89%9B%E9%AD%94%E7%8E%8B",
-  "bio": "中国神话(西游)体系，牛魔王（妖王）。大力妖王，可战孙悟空。",
-  "powers": [
-   "大力妖王",
-   "可战孙悟空"
-  ],
-  "moves": [
-   "蛮力·火焰"
-  ]
- },
- {
-  "tier": "T5",
-  "rank": "37",
-  "name": "九灵元圣",
-  "system": "中国神话(西游)",
-  "version": "九头狮子",
-  "ability": "太乙坐骑，擒拿群妖",
-  "peer": "",
-  "note": "",
-  "av": "avatar/T5_6_九灵元圣.jpeg",
-  "ty": "",
-  "score": {
-   "pow": 44,
-   "spe": 42,
-   "dur": 42,
-   "enr": 38,
-   "int": 42,
-   "real": 38,
-   "total": 130,
-   "uncapped": false
-  },
-  "rels": [],
-  "missingRels": [],
-  "story": "九头狮子。太乙坐骑，擒拿群妖",
-  "comics": [
-   "神话典籍 / 民间传说"
-  ],
-  "films": [
-   "《西游记》影视 / 动画改编"
-  ],
-  "wiki": "https://baike.baidu.com/search?word=%E4%B9%9D%E7%81%B5%E5%85%83%E5%9C%A3",
-  "bio": "中国神话(西游)体系，九灵元圣（九头狮子）。太乙坐骑，擒拿群妖。",
-  "powers": [
-   "太乙坐骑",
-   "擒拿群妖"
-  ],
-  "moves": [
-   "九头擒拿"
   ]
  },
  {

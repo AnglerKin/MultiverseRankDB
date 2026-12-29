@@ -8,7 +8,7 @@ const count = document.getElementById('count');
 const modal = document.getElementById('modal');
 const modalBody = document.getElementById('modalBody');
 const toast = document.getElementById('toast');
-const VERSION = 'v1.9.0';
+const VERSION = 'v1.9.1';
 const homeBtn = document.getElementById('homeBtn');
 const backTop = document.getElementById('backTop');
 
@@ -425,7 +425,7 @@ function fmtPower(r){const sc=r.score||r;return sc.uncapped?'∞':'×'+Number(sc
 function fmtAxis(v){return v==null?'–':Number(v).toFixed(1);}
 let HIDDEN = loadHidden();
 function isHidden(name){ return HIDDEN.includes(name); }
-function bust(src){return src?src+(src.includes('?')?'&':'?')+'v=20261229ze':src;}
+function bust(src){return src?src+(src.includes('?')?'&':'?')+'v=20261229zf':src;}
 function avatarHtml(r, cls){
   const src=bust(r.av||'');
   const eager=/cmp-av|modal-av/.test(cls);
@@ -1857,14 +1857,27 @@ function boardAIRequest(b, list, done){
   const key = b.key + '|' + lang;
   if (BOARD_AI_BUSY[key]) return;
   BOARD_AI_BUSY[key] = true;
-  fetch('/api/board', {
+  const size = 4;
+  const chunks = [];
+  for (let i = 0; i < list.length; i += size) chunks.push(list.slice(i, i + size).map((x, j)=>({ x: x, at: i + j })));
+  const ask = (group)=>fetch('/api/board', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(boardPayload(b, list))
-  }).then(r=>r.ok ? r.json() : Promise.reject(r.status))
-    .then(j=>{
-      if (!j || !Array.isArray(j.items) || !j.items.length) throw 0;
-      boardAISet(b, list, { items: j.items, model: j.model || 'Groq' });
+    body: JSON.stringify((function(){
+      const payload = boardPayload(b, list);
+      payload.items = payload.items.filter(o => group.some(g => String(dispName(g.x.r)).trim() === o.name));
+      return payload;
+    })())
+  }).then(r=>r.ok ? r.json() : Promise.reject(r.status)).then(j=>{
+    if (!j || !Array.isArray(j.items) || !j.items.length) throw 0;
+    return j;
+  });
+  Promise.all(chunks.map(ask))
+    .then(list2=>{
+      const merged = [];
+      let model = '';
+      list2.forEach(j=>{ merged.push.apply(merged, j.items); if (!model && j.model) model = j.model; });
+      boardAISet(b, list, { items: merged, model: model || 'Groq' });
       done(true);
     })
     .catch(()=>done(false))

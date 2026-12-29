@@ -3,6 +3,7 @@
 
 const GROQ_URL = 'https://api.groq.com/openai/v1/chat/completions';
 const TIMEOUT_MS = 20000;
+export const config = { maxDuration: 60 };
 const AXIS_ZH = { pow: '力量', spe: '速度', dur: '耐久', enr: '能量', int: '技巧/智谋', real: '规则现实' };
 const AXIS_EN = { pow: 'Strength', spe: 'Speed', dur: 'Durability', enr: 'Energy', int: 'Skill', real: 'Reality' };
 
@@ -75,7 +76,8 @@ async function callGroq(prompt, key, model){
       model,
       messages: [{ role: 'system', content: prompt.sys }, { role: 'user', content: prompt.user }],
       temperature: 0.8,
-      max_tokens: 3000,
+      max_tokens: 2200,
+      response_format: { type: 'json_object' },
       ...(useReasoning ? { reasoning_effort: 'medium', reasoning_format: 'hidden' } : {})
     }),
     signal: AbortSignal.timeout(TIMEOUT_MS)
@@ -89,12 +91,31 @@ async function callGroq(prompt, key, model){
 
 function parseItems(text){
   const s = String(text || '');
-  const m = s.match(/\{[\s\S]*\}/);
-  if (!m) return null;
-  try {
-    const obj = JSON.parse(m[0]);
-    if (obj && Array.isArray(obj.items)) return obj.items;
-  } catch (e) { /* ignore */ }
+  const grab = (raw)=>{
+    const m = raw.match(/\{[\s\S]*\}/);
+    if (!m) return null;
+    try {
+      const obj = JSON.parse(m[0]);
+      if (obj && Array.isArray(obj.items)) return obj.items;
+    } catch (e) { /* try repair below */ }
+    return null;
+  };
+  let out = grab(s);
+  if (out) return out;
+  // 截断修复：去掉最后半条，补齐 ]}
+  const i = s.lastIndexOf('},{');
+  if (i > 0) {
+    const head = s.slice(0, i + 1);
+    out = grab(head.replace(/[\s,]*$/, '') + ']}') || grab(head + '}]}');
+    if (out) return out;
+  }
+  // 逐对象兜底
+  const objs = s.match(/\{[^{}]*(?:"capability"|"reason")[\s\S]*?\}(?=\s*[,}]|$)/g);
+  if (objs && objs.length) {
+    const arr = [];
+    objs.forEach(t => { try { const o = JSON.parse(t); if (o && o.name) arr.push(o); } catch (e) { /* skip */ } });
+    if (arr.length) return arr;
+  }
   return null;
 }
 

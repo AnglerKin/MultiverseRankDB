@@ -8,7 +8,7 @@ const count = document.getElementById('count');
 const modal = document.getElementById('modal');
 const modalBody = document.getElementById('modalBody');
 const toast = document.getElementById('toast');
-const VERSION = 'v1.8.25';
+const VERSION = 'v1.8.26';
 const homeBtn = document.getElementById('homeBtn');
 const backTop = document.getElementById('backTop');
 
@@ -425,7 +425,7 @@ function fmtPower(r){const sc=r.score||r;return sc.uncapped?'∞':'×'+Number(sc
 function fmtAxis(v){return v==null?'–':Number(v).toFixed(1);}
 let HIDDEN = loadHidden();
 function isHidden(name){ return HIDDEN.includes(name); }
-function bust(src){return src?src+(src.includes('?')?'&':'?')+'v=20261229zc':src;}
+function bust(src){return src?src+(src.includes('?')?'&':'?')+'v=20261229zd':src;}
 function avatarHtml(r, cls){
   const src=bust(r.av||'');
   const eager=/cmp-av|modal-av/.test(cls);
@@ -1649,13 +1649,13 @@ function boardScenario(b, r, list, idx){
         + ' This is what ' + L[main.k] + ' ' + mv + ' vs ' + ov + ' (weighted gap ' + dd + ') measures.';
     }
     const nm = (x)=>String(dispName(x)).trim();
-    return '【对位 ' + nm(o) + '（' + o.tier + ' #' + o.rank + '）】场景：' + sc.scene + '。第一步 ' + nm(r) + ' 用「' + A + '」'
-      + (B ? '，第二步接「' + B + '」' : '（只有单层手段）') + '；' + nm(o) + ' 的应对是「' + U + '」' + (V ? '，再接「' + V + '」' : '') + '。'
+    return '【对位 ' + nm(o) + '（' + o.tier + ' #' + o.rank + '）】场景：' + sc.scene + '。第一步 ' + nm(r) + '用「' + A + '」'
+      + (B ? '，第二步接「' + B + '」' : '（只有单层手段）') + '；' + nm(o) + '的应对是「' + U + '」' + (V ? '，再接「' + V + '」' : '') + '。'
       + (winMe
-        ? '两步合起来看，' + nm(r) + ' 的手段链能落到「' + sc.win + '」这一环节，' + nm(o) + ' 的把戏停在「' + U + '」这一层'
-          + (V ? '（另一层「' + V + '」不覆盖该环节）' : '，没有第二层') + '，所以这一关判给 ' + nm(r) + '。'
-        : nm(o) + ' 用「' + U + '」→「' + V + '」两步闭环完成「' + sc.win + '」；' + nm(r) + ' 虽然也摆出「' + A + '」→「' + B + '」，'
-          + '但这两步都压在' + L[main.k] + '较弱的一端（' + mv + ' vs ' + ov + '），够不到对方「' + V + '」那一层，所以这一关判给 ' + nm(o) + '。')
+        ? '两步合起来看，' + nm(r) + '的手段链能落到「' + sc.win + '」这一环节，' + nm(o) + '的把戏停在「' + U + '」这一层'
+          + (V ? '（另一层「' + V + '」不覆盖该环节）' : '，没有第二层') + '，所以这一关判给' + nm(r) + '。'
+        : nm(o) + ' 用「' + U + '」→「' + V + '」两步闭环完成「' + sc.win + '」；' + nm(r) + '虽然也摆出「' + A + '」→「' + B + '」，'
+          + '但这两步都压在' + L[main.k] + '较弱的一端（' + mv + ' vs ' + ov + '），够不到对方「' + V + '」那一层，所以这一关判给' + nm(o) + '。')
       + '对应 ' + L[main.k] + ' ' + mv + ' vs ' + ov + '（加权差 ' + dd + '）。';
   };
   const segs = [];

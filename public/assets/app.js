@@ -8,7 +8,7 @@ const count = document.getElementById('count');
 const modal = document.getElementById('modal');
 const modalBody = document.getElementById('modalBody');
 const toast = document.getElementById('toast');
-const VERSION = 'v1.8.18';
+const VERSION = 'v1.8.19';
 const homeBtn = document.getElementById('homeBtn');
 const backTop = document.getElementById('backTop');
 
@@ -425,7 +425,7 @@ function fmtPower(r){const sc=r.score||r;return sc.uncapped?'∞':'×'+Number(sc
 function fmtAxis(v){return v==null?'–':Number(v).toFixed(1);}
 let HIDDEN = loadHidden();
 function isHidden(name){ return HIDDEN.includes(name); }
-function bust(src){return src?src+(src.includes('?')?'&':'?')+'v=20261229v':src;}
+function bust(src){return src?src+(src.includes('?')?'&':'?')+'v=20261229w':src;}
 function avatarHtml(r, cls){
   const src=bust(r.av||'');
   const eager=/cmp-av|modal-av/.test(cls);
@@ -1645,10 +1645,15 @@ function compareWith(b, me, other, idxGap, ahead, L, l){
       dispName(other) + ' as「' + digestOf(other) + '」, so on this board the ' + L[main.k] + ' axis goes ' + (main.d > 0 ? 'to ' + dispName(me) : 'to ' + dispName(other)) + '.';
     if (other_) t += ' On ' + L[other_.k] + ' the reverse (' + Number(me.score[other_.k]).toFixed(1) + ' vs ' + Number(other.score[other_.k]).toFixed(1) + '), worth only ' + Math.abs(other_.d).toFixed(1) + ' weighted — not enough to flip the order.';
   } else {
-    t = (ahead ? '领先' : '落后') + who + ' ' + gapv + ' 分：差值主要落在' + L[main.k] + '（' + meV + ' vs ' + otV + '，加权差 ' + Math.abs(main.d).toFixed(1) + '），' +
+    t = (ahead ? '领先' : '落后') + who + gapv + ' 分：差值主要落在' + L[main.k] + '（' + meV + ' vs ' + otV + '，加权差 ' + Math.abs(main.d).toFixed(1) + '），' +
       '本角色设定「' + digestOf(me) + '」，对方设定「' + digestOf(other) + '」，在该榜的' + L[main.k] + '维度上' + (main.d > 0 ? '本角色占优' : '对方占优') + '；';
-    if (other_) t += '反向看' + L[other_.k] + '（' + Number(me.score[other_.k]).toFixed(1) + ' vs ' + Number(other.score[other_.k]).toFixed(1) + '）本角色' +
-      (other_.d > 0 ? '更强' : '偏弱') + '，但加权仅 ' + Math.abs(other_.d).toFixed(1) + '，不足以' + (ahead ? '被翻位' : '反超') + '。';
+    if (other_){
+      const mv = Number(me.score[other_.k]).toFixed(1), ov = Number(other.score[other_.k]).toFixed(1), dd = Math.abs(other_.d).toFixed(1);
+      let verdict;
+      if (other_.d > 0) verdict = ahead ? ('加权差 ' + dd + '，进一步拉开差距') : ('但加权差仅 ' + dd + '，不足以反超');
+      else verdict = ahead ? ('但对方加权差仅 ' + dd + '，不足以翻位') : ('差距因此进一步扩大');
+      t += '另一方面，' + L[other_.k] + '（' + mv + ' vs ' + ov + '）本角色' + (other_.d > 0 ? '更强' : '更弱') + '，' + verdict + '。';
+    }
   }
   return t;
 }
@@ -1676,9 +1681,9 @@ function boardReason(b, r, list, idx){
   const parts = [];
   parts.push((l === 'en' ? 'Formula: ' : '算式：') + formula);
   if (prev) parts.push(compareWith(b, r, prev.r, idx, false, L, l));
-  else parts.push(l === 'en' ? 'Rank 1 of this board — nobody above to compare with.' : '本榜第 1 名，上方无对位者，理由即算式本身与下方比较。');
+  else parts.push(l === 'en' ? 'Rank 1 of this board — no one above; the formula itself is the reason it tops the list.' : '本榜第 1 名，上方无对位者，登顶理由即算式本身满分项。');
   if (next) parts.push(compareWith(b, r, next.r, idx, true, L, l));
-  else parts.push(l === 'en' ? 'Tail of the top-12 list, nobody below cut in.' : '位于本榜第 12 位，后方无入选者可比。');
+  else parts.push(l === 'en' ? 'Tail of the top-12 list — no one below, so this is the cut line.' : '本榜第 12 位（榜尾），下方无入选者，理由为算式与上方差距。');
 
   const axisOnly = RANK_DATA.filter(x=>x && x.score && !isHidden(x.name)).map(x=>x.score[b.axis]);
   const top = Math.max.apply(null, axisOnly);

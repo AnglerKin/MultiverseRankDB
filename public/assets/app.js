@@ -8,7 +8,7 @@ const count = document.getElementById('count');
 const modal = document.getElementById('modal');
 const modalBody = document.getElementById('modalBody');
 const toast = document.getElementById('toast');
-const VERSION = 'v1.8.15';
+const VERSION = 'v1.8.16';
 const homeBtn = document.getElementById('homeBtn');
 const backTop = document.getElementById('backTop');
 
@@ -328,7 +328,7 @@ const AXES = [
 ];
 
 function uniq(arr){return [...new Set(arr)].filter(Boolean).sort();}
-function esc(s){return (s||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
 const tempChars=new Map();   // 未生成档案时的中立基准临时角色
 const genChars=new Map();    // AI 已生成、尚未加入排行榜的档案
 let genPending=null;         // { term, reqId } 当前正在生成的检索词
@@ -425,7 +425,7 @@ function fmtPower(r){const sc=r.score||r;return sc.uncapped?'∞':'×'+Number(sc
 function fmtAxis(v){return v==null?'–':Number(v).toFixed(1);}
 let HIDDEN = loadHidden();
 function isHidden(name){ return HIDDEN.includes(name); }
-function bust(src){return src?src+(src.includes('?')?'&':'?')+'v=20261229s':src;}
+function bust(src){return src?src+(src.includes('?')?'&':'?')+'v=20261229t':src;}
 function avatarHtml(r, cls){
   const src=bust(r.av||'');
   const eager=/cmp-av|modal-av/.test(cls);
@@ -1539,52 +1539,161 @@ tierFilter.addEventListener('change',render);
 sysFilter.addEventListener('change',render);
 countryFilter.addEventListener('change',()=>{buildSystemOptions('');render();});
 applyLang();
-
 // ===== 专项榜（辅助/控制/爆发/速度/耐久/智谋/军势）=====
+// 每榜：权重公式 + 主导维度 + 能力关键词（命中即作为"专项能力"证据）
 const BOARDS = [
-  {key:'support', zh:'辅助能力榜', en:'Support', calc:r=>r.score.int*0.6+r.score.enr*0.4,
-   desc:{zh:'治疗、增益与续航的综合权重（int 0.6 + enr 0.4）', en:'Healing, buffs and sustain weight (int .6 + enr .4)'}},
-  {key:'control', zh:'控场与规则榜', en:'Control & Rules', calc:r=>r.score.real*0.7+r.score.int*0.3,
-   desc:{zh:'规则/现实改写与场域控制权重（real 0.7 + int 0.3）', en:'Rule and reality-warping control weight (real .7 + int .3)'}},
-  {key:'burst', zh:'爆发输出榜', en:'Burst', calc:r=>r.score.enr*0.6+r.score.pow*0.4,
-   desc:{zh:'瞬时破坏力权重（enr 0.6 + pow 0.4）', en:'Instant destructive output (enr .6 + pow .4)'}},
-  {key:'speed', zh:'速度榜', en:'Speed', calc:r=>r.score.spe,
-   desc:{zh:'机动与反应速度（spe）', en:'Mobility and reaction (spe)'}},
-  {key:'tank', zh:'防御耐久榜', en:'Durability', calc:r=>r.score.dur,
-   desc:{zh:'抗打击、护甲与再生（dur）', en:'Damage soak, armor and regen (dur)'}},
-  {key:'tactics', zh:'智谋榜', en:'Tactics', calc:r=>r.score.int,
-   desc:{zh:'战术、科技与谋略（int）', en:'Tactics, tech and strategy (int)'}},
-  {key:'army', zh:'军势统率榜', en:'Command',
-   calc:r=>(/军团|军队|帝国|王国|势力|种族|统治|仆从|大军|部下/.test((r.name||'')+(r.ability||'')+(r.note||'')) ? r.score.int*1.2 : r.score.int*0.5),
-   desc:{zh:'带军团/种族/势力者 int×1.2，无军势者 int×0.5', en:'Command weight: int x1.2 with army keywords, x0.5 without'}}
+  {key:'support', zh:'辅助能力榜', en:'Support', axis:'int', second:'enr', w:[0.6,0.4],
+   kw:/治疗|治愈|回复|再生|赋予|增幅|增益|强化|赋予能力|能量供给|补给|守护|庇护|复活|分身|召唤|支援/g,
+   desc:{zh:'治疗、增益与续航的综合权重（int 0.6 + enr 0.4）；主导维度 int，能量供给为辅',
+         en:'Healing, buffs and sustain weight (int .6 + enr .4); primary axis int'}},
+  {key:'control', zh:'控场与规则榜', en:'Control & Rules', axis:'real', second:'int', w:[0.7,0.3],
+   kw:/规则|现实改写|因果|时间|空间|命运|概念|领域|次元|维度|法则|权柄|抹除|改写|封印|禁锢|时间停止|无下限|领域展开/g,
+   desc:{zh:'规则/现实改写与场域控制权重（real 0.7 + int 0.3）；主导维度 规则现实',
+         en:'Rule and reality-warping control weight (real .7 + int .3); primary axis real'}},
+  {key:'burst', zh:'爆发输出榜', en:'Burst', axis:'enr', second:'pow', w:[0.6,0.4],
+   kw:/能量|爆破|射线|炮|炎|雷|等离子|核|熔岩|风暴|冲击|毁灭|湮灭|射线|轰炸|一击/g,
+   desc:{zh:'瞬时破坏力权重（enr 0.6 + pow 0.4）；主导维度 能量，力量为辅',
+         en:'Instant destructive output (enr .6 + pow .4); primary axis enr'}},
+  {key:'speed', zh:'速度榜', en:'Speed', axis:'spe', second:null, w:[1,0],
+   kw:/速度|光速|超音速|瞬移|闪现|神速|极速|闪避|加速|高速|瞬间移动|时间加速/g,
+   desc:{zh:'机动与反应速度（spe）；单一维度定序',
+         en:'Mobility and reaction (spe); single-axis ordering'}},
+  {key:'tank', zh:'防御耐久榜', en:'Durability', axis:'dur', second:null, w:[1,0],
+   kw:/耐久|不死|再生|自愈|不坏|金刚|铁壁|护盾|装甲|无敌|坚不可摧|防御|虚化/g,
+   desc:{zh:'抗打击、护甲与再生（dur）；单一维度定序',
+         en:'Damage soak, armor and regen (dur); single-axis ordering'}},
+  {key:'tactics', zh:'智谋榜', en:'Tactics', axis:'int', second:null, w:[1,0],
+   kw:/智|战术|谋略|科学|科技|计算|分析|情报|指挥|发明|天才|布局|计划|策略/g,
+   desc:{zh:'战术、科技与谋略（int）；单一维度定序',
+         en:'Tactics, tech and strategy (int); single-axis ordering'}},
+  {key:'army', zh:'军势统率榜', en:'Command', axis:'int', second:null, w:[1,0],
+   kw:/军团|军队|帝国|王国|势力|种族|统治|统率|仆从|大军|部下|麾下|族群|天兵|佛兵/g,
+   desc:{zh:'带军团/种族/势力者 int×1.2，无军势者 int×0.5（统率力权重）',
+         en:'Command weight: int x1.2 with army keywords, x0.5 without'}}
 ];
 
-function boardRows(key){
-  const b = BOARDS.find(x=>x.key===key);
-  return RANK_DATA.filter(r=>r && r.score && !isHidden(r.name))
-    .map(r=>({r, v:b.calc(r)}))
-    .sort((a,z)=>z.v-a.v).slice(0,12);
+const AXIS_LABEL = {
+  zh: {pow:'力量', spe:'速度', dur:'耐久', enr:'能量', int:'技巧/智谋', real:'规则现实'},
+  en: {pow:'Power', spe:'Speed', dur:'Durability', enr:'Energy', int:'Skill', real:'Reality'}
+};
+
+function boardScore(b, r){
+  const s = r.score;
+  if (b.key === 'army'){
+    const has = b.kw.test((r.name||'') + (r.ability||'') + (r.note||'') + ((r.powers||[]).join('')));
+    return { v: s.int * (has ? 1.2 : 0.5), army: has };
+  }
+  if (b.key === 'speed') return { v: s.spe };
+  if (b.key === 'tank') return { v: s.dur };
+  if (b.key === 'tactics') return { v: s.int };
+  return { v: s[b.axis] * b.w[0] + s[b.second] * b.w[1] };
+}
+
+function axisRankAll(axis, r){
+  const all = RANK_DATA.filter(x=>x && x.score && !isHidden(x.name)).map(x=>x.score[axis]);
+  const val = r.score[axis];
+  return all.filter(v=>v > val).length + 1;
+}
+
+function boardCapability(b, r){
+  const L = AXIS_LABEL[lang] || AXIS_LABEL.zh;
+  const ax = b.axis, v = r.score[ax];
+  const head = L[ax] + ' ' + Number(v).toFixed(1) + (lang === 'en' ? ' (#' + axisRankAll(ax, r) + ' overall)' : '（全表第 ' + axisRankAll(ax, r) + '）');
+  const txt = [].concat(r.powers || [], [r.ability || '', r.version || '', r.note || '']).join(' | ');
+  const hits = (txt.match(b.kw) || []).filter((x, i, a)=>a.indexOf(x) === i).slice(0, 4);
+  const second = b.second ? (L[b.second] + ' ' + Number(r.score[b.second]).toFixed(1)) : '';
+  const tail = hits.length
+    ? (lang === 'en' ? '；keywords: ' + hits.join(' / ') : '；对应设定：' + hits.join(' / '))
+    : (lang === 'en' ? '；no explicit keyword, scored by axis value' : '；无明确关键词，按该维数值定级');
+  return head + (second ? (lang === 'en' ? '，' : '，') + second : '') + tail;
+}
+
+function boardReason(b, r, list, idx){
+  const s = r.score, L = AXIS_LABEL[lang] || AXIS_LABEL.zh;
+  const kv = (k)=>Number(s[k]).toFixed(1);
+  let formula;
+  if (b.key === 'army'){
+    const has = list[idx].army;
+    formula = lang === 'en'
+      ? 'int ' + kv('int') + (has ? ' x1.2' : ' x0.5') + ' = ' + list[idx].v.toFixed(1)
+      : '技巧 ' + kv('int') + (has ? ' ×1.2（有军势/种族关键词）' : ' ×0.5（无军势，按个人统率计）') + ' = ' + list[idx].v.toFixed(1);
+  } else if (b.key === 'speed' || b.key === 'tank' || b.key === 'tactics'){
+    formula = L[b.axis] + ' ' + kv(b.axis) + ' = ' + list[idx].v.toFixed(1);
+  } else {
+    formula = L[b.axis] + ' ' + kv(b.axis) + '×' + b.w[0] + ' + ' + L[b.second] + ' ' + kv(b.second) + '×' + b.w[1] + ' = ' + list[idx].v.toFixed(1);
+  }
+  const prev = idx > 0 ? list[idx - 1] : null;
+  const next = idx < list.length - 1 ? list[idx + 1] : null;
+  const gapTxt = [];
+  if (prev) gapTxt.push((lang === 'en' ? 'behind #' + idx + ' (' + dispName(prev.r) + ') by ' + (prev.v - list[idx].v).toFixed(1)
+    : '落后上一名 ' + prev.r.name + ' ' + (prev.v - list[idx].v).toFixed(1) + ' 分'));
+  if (next) gapTxt.push((lang === 'en' ? 'ahead of #' + (idx + 2) + ' (' + dispName(next.r) + ') by ' + (list[idx].v - next.v).toFixed(1)
+    : '领先下一名 ' + next.r.name + ' ' + (list[idx].v - next.v).toFixed(1) + ' 分'));
+  // 该维在榜内的相对位置说明
+  const axisOnly = RANK_DATA.filter(x=>x && x.score && !isHidden(x.name)).map(x=>x.score[b.axis]);
+  const top = Math.max.apply(null, axisOnly);
+  const near = r.score[b.axis] >= top - 3;
+  const extra = near ? (lang === 'en' ? '；axis value is at the top of the table' : '；该主导维度已接近全表上限') : '';
+  const overallTxt = lang === 'en'
+    ? '；overall rank ' + r.tier + ' #' + r.rank + ' (' + fmtPower(r) + ')'
+    : '；综合位次 ' + r.tier + ' #' + r.rank + '（' + fmtPower(r) + '）';
+  return (lang === 'en' ? 'Formula: ' : '算式：') + formula + '。' + gapTxt.join((lang === 'en' ? '；' : '；')) + overallTxt + extra;
+}
+
+function boardHit(b, r){
+  if (!b.kw) return false;
+  const txt = [r.name||'', r.ability||'', r.version||'', r.note||'', (r.powers||[]).join(' '), (r.moves||[]).join(' ')].join(' ');
+  return b.kw.test(txt);
+}
+
+function boardTop(key, n){
+  const b = BOARDS.find(x=>x.key === key);
+  const pool = RANK_DATA.filter(r=>r && r.score && !isHidden(r.name))
+    .map(r=>{ const o = boardScore(b, r); return { r: r, v: o.v, army: o.army, hit: boardHit(b, r) }; })
+    .sort((a, z)=>z.v - a.v);
+  // 语义类榜单（辅助/军势）先取命中设定关键词者，不足再按分值补齐
+  if (key === 'support') {
+    const hit = pool.filter(x=>x.hit);
+    if (hit.length >= 8) return hit.slice(0, n || 12);
+  }
+  if (key === 'army') {
+    const hit = pool.filter(x=>x.army);
+    if (hit.length >= 8) return hit.slice(0, n || 12);
+  }
+  return pool.slice(0, n || 12);
 }
 
 function openBoards(key){
   const active = key || 'support';
-  const b = BOARDS.find(x=>x.key===active);
-  const tabs = BOARDS.map(x=>'<button class="board-tab'+(x.key===active?' on':'')+'" data-board="'+x.key+'" type="button">'+(lang==='en'?x.en:x.zh)+'</button>').join('');
-  const rows = boardRows(active).map((x,i)=>{
+  const b = BOARDS.find(x=>x.key === active);
+  const list = boardTop(active, 12);
+  const tabs = BOARDS.map(x=>'<button class="board-tab' + (x.key === active ? ' on' : '') + '" data-board="' + x.key + '" type="button">' + (lang === 'en' ? x.en : x.zh) + '</button>').join('');
+  const items = list.map((x, i)=>{
     const r = x.r;
-    return '<tr><td class="bd-rank">'+(i+1)+'</td>'+
-      '<td class="bd-name"><img class="bd-av" src="'+esc(bust(r.av))+'" alt=""><span>'+esc(dispName(r))+'</span></td>'+
-      '<td class="bd-tier">'+r.tier+' #'+r.rank+'</td>'+
-      '<td class="bd-v">'+x.v.toFixed(1)+'</td>'+
-      '<td class="bd-ax">'+[r.score.pow,r.score.spe,r.score.dur,r.score.enr,r.score.int,r.score.real].map(fmtAxis).join(' / ')+'</td></tr>';
+    return '<div class="board-item" data-name="' + esc(r.name) + '" role="button" tabindex="0">' +
+      '<div class="bi-head">' +
+        '<span class="bi-rank">' + (i + 1) + '</span>' +
+        '<img class="bi-av" src="' + esc(bust(r.av)) + '" alt="">' +
+        '<span class="bi-name">' + esc(dispName(r)) + '</span>' +
+        '<span class="bi-tier">' + r.tier + ' #' + r.rank + '</span>' +
+        '<span class="bi-v">' + x.v.toFixed(1) + '</span>' +
+      '</div>' +
+      '<div class="bi-row"><b>' + (lang === 'en' ? 'Specialty' : '专项能力') + '：</b>' + esc(boardCapability(b, r)) + '</div>' +
+      '<div class="bi-row"><b>' + (lang === 'en' ? 'Why this rank' : '排名理由') + '：</b>' + esc(boardReason(b, r, list, i)) + '</div>' +
+    '</div>';
   }).join('');
-  modalBody.innerHTML = '<h2 class="modal-h">'+(lang==='en'?'Specialty Boards':'专项榜')+'</h2>'+
-    '<div class="board-tabs">'+tabs+'</div>'+
-    '<p class="board-desc">'+(lang==='en'?b.desc.en:b.desc.zh)+'</p>'+
-    '<table class="board-table"><thead><tr><th>#</th><th>'+(lang==='en'?'Character':'角色')+'</th><th>'+(lang==='en'?'Tier':'梯队')+'</th><th>'+(lang==='en'?'Score':'分值')+'</th><th>'+(lang==='en'?'pow/spe/dur/enr/int/real':'六维 力/速/耐/能/技/规')+'</th></tr></thead><tbody>'+rows+'</tbody></table>';
+  modalBody.innerHTML = '<h2 class="modal-h">' + (lang === 'en' ? 'Specialty Boards' : '专项榜') + '</h2>' +
+    '<div class="board-tabs">' + tabs + '</div>' +
+    '<p class="board-desc">' + (lang === 'en' ? b.desc.en : b.desc.zh) + (lang === 'en' ? ' · top 12 · click a character for the full profile' : ' · 取前 12 名 · 点击人物查看完整档案') + '</p>' +
+    '<div class="board-list">' + items + '</div>';
   modal.classList.remove('hidden');
-  modalBody.querySelectorAll('.board-tab').forEach(el=>el.addEventListener('click',()=>openBoards(el.dataset.board)));
+  modalBody.querySelectorAll('.board-tab').forEach(el=>el.addEventListener('click', ()=>openBoards(el.dataset.board)));
+  modalBody.querySelectorAll('.board-item').forEach(el=>{
+    const go = ()=>openDetail(el.dataset.name);
+    el.addEventListener('click', go);
+    el.addEventListener('keydown', e=>{ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+  });
 }
 
 const boardBtn = document.getElementById('boardBtn');
-if (boardBtn) boardBtn.addEventListener('click',()=>openBoards('support'));
+if (boardBtn) boardBtn.addEventListener('click', ()=>openBoards('support'));

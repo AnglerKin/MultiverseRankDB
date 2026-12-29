@@ -272,3 +272,15 @@ h1{font-size:26px}
 .board-table .bd-av{width:28px;height:28px;border-radius:50%;object-fit:cover;margin-right:8px;vertical-align:middle}
 .board-table .bd-v{font-weight:700;color:#ffcf3f;width:70px}
 .board-table .bd-ax{font-size:11px;opacity:.6;white-space:nowrap}
+
+.board-list{display:flex;flex-direction:column;gap:10px}
+.board-item{border:1px solid rgba(128,128,128,.28);border-radius:10px;padding:10px 12px;cursor:pointer;transition:border-color .15s,transform .15s}
+.board-item:hover{border-color:#ffcf3f;transform:translateX(2px)}
+.bi-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.bi-rank{width:22px;text-align:center;font-weight:700;opacity:.65}
+.bi-av{width:34px;height:34px;border-radius:50%;object-fit:cover}
+.bi-name{font-weight:600}
+.bi-tier{font-size:11px;opacity:.6;border:1px solid rgba(128,128,128,.35);border-radius:999px;padding:1px 8px}
+.bi-v{margin-left:auto;font-weight:700;color:#ffcf3f}
+.bi-row{font-size:12px;line-height:1.5;margin-top:6px;opacity:.92}
+.bi-row b{opacity:.72;font-weight:600}

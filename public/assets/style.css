@@ -284,3 +284,5 @@ h1{font-size:26px}
 .bi-v{margin-left:auto;font-weight:700;color:#ffcf3f}
 .bi-row{font-size:12px;line-height:1.5;margin-top:6px;opacity:.92}
 .bi-row b{opacity:.72;font-weight:600}
+.board-status{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;font-size:11px;background:rgba(255,207,63,.16);color:#ffcf3f;vertical-align:middle}
+.board-item.ai{border-color:rgba(255,207,63,.45)}

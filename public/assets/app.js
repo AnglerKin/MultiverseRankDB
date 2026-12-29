@@ -8,7 +8,7 @@ const count = document.getElementById('count');
 const modal = document.getElementById('modal');
 const modalBody = document.getElementById('modalBody');
 const toast = document.getElementById('toast');
-const VERSION = 'v1.8.26';
+const VERSION = 'v1.9.0';
 const homeBtn = document.getElementById('homeBtn');
 const backTop = document.getElementById('backTop');
 
@@ -425,7 +425,7 @@ function fmtPower(r){const sc=r.score||r;return sc.uncapped?'∞':'×'+Number(sc
 function fmtAxis(v){return v==null?'–':Number(v).toFixed(1);}
 let HIDDEN = loadHidden();
 function isHidden(name){ return HIDDEN.includes(name); }
-function bust(src){return src?src+(src.includes('?')?'&':'?')+'v=20261229zd':src;}
+function bust(src){return src?src+(src.includes('?')?'&':'?')+'v=20261229ze':src;}
 function avatarHtml(r, cls){
   const src=bust(r.av||'');
   const eager=/cmp-av|modal-av/.test(cls);
@@ -1805,29 +1805,108 @@ function boardTop(key, n){
   return pool.slice(0, n || 12);
 }
 
-function openBoards(key){
-  const active = key || 'support';
-  const b = BOARDS.find(x=>x.key === active);
-  const list = boardTop(active, 12);
+const BOARD_AI = {};      // 内存缓存：key|lang -> {items, model}
+const BOARD_AI_BUSY = {};
+
+function boardFormulaText(b){
+  const L = AXIS_LABEL[lang] || AXIS_LABEL.zh;
+  if (b.key === 'army') return lang === 'en' ? 'int x1.2 when the profile carries legions/species/factions, x0.5 otherwise' : '技巧/智谋×1.2（设定含军团/种族/势力），无军势则×0.5';
+  if (!b.second) return L[b.axis] + (lang === 'en' ? ' only (single axis orders the board)' : '（单一维度直接定序）');
+  return L[b.axis] + '×' + b.w[0] + ' + ' + L[b.second] + '×' + b.w[1] + (lang === 'en' ? ' (primary ' + L[b.axis] + ')' : '（主导 ' + L[b.axis] + '）');
+}
+
+function boardAITag(b, list){
+  return 'mrb3:' + lang + ':' + b.key + ':' + list.map(x=>x.r.name + '@' + x.v.toFixed(1)).join(',').slice(0, 1200);
+}
+
+function boardAIGet(b, list){
+  const k = boardAITag(b, list);
+  if (BOARD_AI[k]) return BOARD_AI[k];
+  try {
+    const raw = localStorage.getItem(k);
+    if (raw) { const o = JSON.parse(raw); if (o && o.items && o.items.length) { BOARD_AI[k] = o; return o; } }
+  } catch (e) { /* ignore */ }
+  return null;
+}
+
+function boardAISet(b, list, obj){
+  const k = boardAITag(b, list);
+  BOARD_AI[k] = obj;
+  try { localStorage.setItem(k, JSON.stringify(obj)); } catch (e) { /* quota */ }
+}
+
+function boardPayload(b, list){
+  const sc = (BOARD_SCENE[b.key] || BOARD_SCENE.support)[lang === 'en' ? 'en' : 'zh'];
+  return {
+    lang: lang,
+    board: { key: b.key, label: lang === 'en' ? b.en : b.zh, formula: boardFormulaText(b), scene: sc.scene },
+    items: list.map((x, i)=>({
+      idx: i + 1,
+      name: String(dispName(x.r)).trim(),
+      tier: x.r.tier, rank: x.r.rank, v: Number(x.v.toFixed(1)),
+      axes: x.r.score,
+      ability: x.r.ability || '',
+      powers: (x.r.powers || []).slice(0, 4),
+      moves: (x.r.moves || []).slice(0, 3),
+      note: x.r.note || ''
+    }))
+  };
+}
+
+function boardAIRequest(b, list, done){
+  const key = b.key + '|' + lang;
+  if (BOARD_AI_BUSY[key]) return;
+  BOARD_AI_BUSY[key] = true;
+  fetch('/api/board', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(boardPayload(b, list))
+  }).then(r=>r.ok ? r.json() : Promise.reject(r.status))
+    .then(j=>{
+      if (!j || !Array.isArray(j.items) || !j.items.length) throw 0;
+      boardAISet(b, list, { items: j.items, model: j.model || 'Groq' });
+      done(true);
+    })
+    .catch(()=>done(false))
+    .then(()=>{ BOARD_AI_BUSY[key] = false; });
+}
+
+function boardItemHTML(b, list, aiMap, i){
+  const x = list[i], r = x.r;
+  const hit = aiMap[String(dispName(r)).trim()];
+  const cap = (hit && hit.capability) || boardCapability(b, r);
+  const reason = (hit && hit.reason) || boardReason(b, r, list, i);
+  const sim = (hit && hit.sim) || boardScenario(b, r, list, i);
+  return '<div class="board-item' + (hit ? ' ai' : '') + '" data-name="' + esc(r.name) + '" role="button" tabindex="0">' +
+    '<div class="bi-head">' +
+      '<span class="bi-rank">' + (i + 1) + '</span>' +
+      '<img class="bi-av" src="' + esc(bust(r.av)) + '" alt="">' +
+      '<span class="bi-name">' + esc(dispName(r)) + '</span>' +
+      '<span class="bi-tier">' + r.tier + ' #' + r.rank + '</span>' +
+      '<span class="bi-v">' + x.v.toFixed(1) + '</span>' +
+    '</div>' +
+    '<div class="bi-row"><b>' + (lang === 'en' ? 'Specialty' : '专项能力') + '：</b>' + esc(cap) + '</div>' +
+    '<div class="bi-row"><b>' + (lang === 'en' ? 'Why this rank' : '上榜理由') + '：</b>' + esc(reason) + '</div>' +
+    '<div class="bi-row"><b>' + (lang === 'en' ? 'Simulation' : '推演举例') + '：</b>' + esc(sim) + '</div>' +
+  '</div>';
+}
+
+function renderBoards(b, list, ai, state){
+  const active = b.key;
   const tabs = BOARDS.map(x=>'<button class="board-tab' + (x.key === active ? ' on' : '') + '" data-board="' + x.key + '" type="button">' + (lang === 'en' ? x.en : x.zh) + '</button>').join('');
-  const items = list.map((x, i)=>{
-    const r = x.r;
-    return '<div class="board-item" data-name="' + esc(r.name) + '" role="button" tabindex="0">' +
-      '<div class="bi-head">' +
-        '<span class="bi-rank">' + (i + 1) + '</span>' +
-        '<img class="bi-av" src="' + esc(bust(r.av)) + '" alt="">' +
-        '<span class="bi-name">' + esc(dispName(r)) + '</span>' +
-        '<span class="bi-tier">' + r.tier + ' #' + r.rank + '</span>' +
-        '<span class="bi-v">' + x.v.toFixed(1) + '</span>' +
-      '</div>' +
-      '<div class="bi-row"><b>' + (lang === 'en' ? 'Specialty' : '专项能力') + '：</b>' + esc(boardCapability(b, r)) + '</div>' +
-      '<div class="bi-row"><b>' + (lang === 'en' ? 'Why this rank' : '排名理由') + '：</b>' + esc(boardReason(b, r, list, i)) + '</div>' +
-      '<div class="bi-row"><b>' + (lang === 'en' ? 'Simulation' : '推演举例') + '：</b>' + esc(boardScenario(b, r, list, i)) + '</div>' +
-    '</div>';
-  }).join('');
+  const aiMap = {};
+  ((ai && ai.items) || []).forEach(o=>{ aiMap[String(o.name).trim()] = o; });
+  const items = list.map((x, i)=>boardItemHTML(b, list, aiMap, i)).join('');
+  const status = state === 'loading'
+    ? (lang === 'en' ? ' · AI reasoning generating…' : ' · AI 推演生成中…')
+    : state === 'ai'
+      ? ((lang === 'en' ? ' · AI reasoning · ' : ' · AI 推演 · 模型 ') + (ai && ai.model ? ai.model : 'Groq'))
+      : (lang === 'en' ? ' · offline reasoning (AI unavailable)' : ' · 离线推演（AI 暂不可用）');
   modalBody.innerHTML = '<h2 class="modal-h">' + (lang === 'en' ? 'Specialty Boards' : '专项榜') + '</h2>' +
     '<div class="board-tabs">' + tabs + '</div>' +
-    '<p class="board-desc">' + (lang === 'en' ? b.desc.en : b.desc.zh) + (lang === 'en' ? ' · top 12 · click a character for the full profile' : ' · 取前 12 名 · 点击人物查看完整档案') + '</p>' +
+    '<p class="board-desc">' + (lang === 'en' ? b.desc.en : b.desc.zh) +
+      (lang === 'en' ? ' · top 12 · click a character for the full profile' : ' · 取前 12 名 · 点击人物查看完整档案') +
+      '<span class="board-status">' + esc(status) + '</span></p>' +
     '<div class="board-list">' + items + '</div>';
   modal.classList.remove('hidden');
   modalBody.querySelectorAll('.board-tab').forEach(el=>el.addEventListener('click', ()=>openBoards(el.dataset.board)));
@@ -1835,6 +1914,23 @@ function openBoards(key){
     const go = ()=>openDetail(el.dataset.name);
     el.addEventListener('click', go);
     el.addEventListener('keydown', e=>{ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+  });
+}
+
+function openBoards(key){
+  const active = key || 'support';
+  const b = BOARDS.find(x=>x.key === active);
+  const list = boardTop(active, 12);
+  const cached = boardAIGet(b, list);
+  renderBoards(b, list, cached, cached ? 'ai' : 'loading');
+  if (cached) return;
+  if (lang === 'en') { renderBoards(b, list, null, 'fallback'); }
+  boardAIRequest(b, list, ok=>{
+    if (modal.classList.contains('hidden')) return;
+    const cur = modalBody.querySelector('.board-tab.on');
+    if (!cur || cur.dataset.board !== active) return;
+    const got = boardAIGet(b, list);
+    renderBoards(b, list, got, ok && got ? 'ai' : 'fallback');
   });
 }
 

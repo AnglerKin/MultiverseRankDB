@@ -3751,41 +3751,42 @@ const RANK_DATA=[
  {
   "tier": "T4",
   "rank": "7",
-  "name": "Professor X",
+  "name": "Doctor Doom 常态",
   "system": "Marvel",
-  "version": "心灵巅峰",
-  "ability": "全球心灵操控，Omega 级心灵",
+  "version": "装甲+黑魔法",
+  "ability": "近不可毁装甲/力场/激光/飞行+黑魔法+天才智谋；脱甲为凡人，举不起 Mjolnir",
   "peer": "",
-  "note": "",
-  "av": "avatar/T4_2_Professor-X.jpeg",
-  "ty": "toy/T4_2_Professor-X-toy.jpeg",
+  "note": "重锚：原 3800（T4 #15）低于 Professor X 6100、Magneto 5800，与正史交手和六维自评都矛盾（Doom 六维合计 348 为三人最高）。Doom 具三重优势：钛合金重甲带电磁/心灵反制模块、黑魔法（与 Strange 同级施法者）、以及 BM 级智谋与预置方案；正史与 Magneto 数次交手靠科技反制占上风，对 Xavier 类心灵者亦长期有防御准备。定为 6400，仍在 Doom 2099（6500，未来升级体）之下、Kang（7200）之下",
+  "av": "avatar/T4_3_Doctor-Doom-常态.jpeg",
+  "ty": "toy/T4_3_Doctor-Doom-常态-toy.jpeg",
   "score": {
-   "pow": 44,
-   "spe": 44,
-   "dur": 48,
-   "enr": 52,
-   "int": 58,
+   "pow": 46,
+   "spe": 64,
+   "dur": 54,
+   "enr": 64,
+   "int": 66,
    "real": 54,
-   "total": 6100,
+   "total": 6400,
    "uncapped": false
   },
   "rels": [],
   "missingRels": [],
-  "story": "心灵巅峰。全球心灵操控，Omega 级心灵",
+  "story": "装甲+黑魔法。近不可毁装甲/力场/激光/飞行+黑魔法+天才智谋；脱甲为凡人，举不起 Mjolnir",
   "comics": [
    "Marvel 漫画原作"
   ],
   "films": [],
-  "wiki": "https://marvel.fandom.com/wiki/Special:Search?search=Professor%20X",
-  "bio": "Marvel体系，Professor X（心灵巅峰）。全球心灵操控，Omega 级心灵。",
+  "wiki": "https://marvel.fandom.com/wiki/Special:Search?search=Doctor%20Doom",
+  "bio": "Marvel体系，Doctor Doom 常态（装甲+黑魔法）。近不可毁装甲/力场/激光/飞行+黑魔法+天才智谋；脱甲为凡人，举不起 Mjolnir。备注：T4 尾~T5 头边缘；强于裸装 Thor，弱于奥丁/博士峰值；毁灭者装甲态 T4 中，God Emperor Doom 见 T2.5。",
   "powers": [
-   "全球心灵操控",
-   "Omega 级心灵"
+   "近不可毁装甲/力场/激光/飞行+黑魔法+天才智谋",
+   "脱甲为凡人",
+   "举不起 Mjolnir"
   ],
   "moves": [
-   "心灵感应控制"
+   "装甲科技与神秘术"
   ],
-  "src": "本源/心灵"
+  "src": "科技/魔力"
  },
  {
   "tier": "T4",
@@ -3795,7 +3796,7 @@ const RANK_DATA=[
   "version": "峰值磁力",
   "ability": "操控金属、电磁力，全球级",
   "peer": "",
-  "note": "",
+  "note": "重锚：原 5800 略高于 Doom，但正史交手 Doom 占上风；下调至 5600，保持\"峰值可撕开任何金属装甲、但被科技反制与黑魔法克制\"的定位。与 Cassandra Nova（5500）保持一线之差（头盔免疫心灵是硬优势）",
   "av": "avatar/T4_2_Magneto.jpeg",
   "ty": "toy/T4_2_Magneto-toy.jpeg",
   "score": {
@@ -3805,7 +3806,7 @@ const RANK_DATA=[
    "enr": 64,
    "int": 54,
    "real": 54,
-   "total": 5800,
+   "total": 5600,
    "uncapped": false
   },
   "rels": [],
@@ -3946,6 +3947,45 @@ const RANK_DATA=[
  {
   "tier": "T4",
   "rank": "12",
+  "name": "Professor X",
+  "system": "Marvel",
+  "version": "心灵巅峰",
+  "ability": "全球心灵操控，Omega 级心灵",
+  "peer": "",
+  "note": "重锚：原 6100 高于 Magneto 与 Doom 不合理——Xavier 是心灵系，肉身凡人、不戴头盔即被心灵/物理双向针对，而 Magneto 头盔天然免疫其主武器；Cassandra Nova（5500）作为更强的心灵寄生体也应在其上。按六维合计（298，三人最低）下调至 4800",
+  "av": "avatar/T4_2_Professor-X.jpeg",
+  "ty": "toy/T4_2_Professor-X-toy.jpeg",
+  "score": {
+   "pow": 44,
+   "spe": 44,
+   "dur": 48,
+   "enr": 52,
+   "int": 58,
+   "real": 54,
+   "total": 4800,
+   "uncapped": false
+  },
+  "rels": [],
+  "missingRels": [],
+  "story": "心灵巅峰。全球心灵操控，Omega 级心灵",
+  "comics": [
+   "Marvel 漫画原作"
+  ],
+  "films": [],
+  "wiki": "https://marvel.fandom.com/wiki/Special:Search?search=Professor%20X",
+  "bio": "Marvel体系，Professor X（心灵巅峰）。全球心灵操控，Omega 级心灵。",
+  "powers": [
+   "全球心灵操控",
+   "Omega 级心灵"
+  ],
+  "moves": [
+   "心灵感应控制"
+  ],
+  "src": "本源/心灵"
+ },
+ {
+  "tier": "T4",
+  "rank": "13",
   "name": "Khonshu 孔苏",
   "system": "Marvel",
   "version": "月神",
@@ -3984,7 +4024,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "13",
+  "rank": "14",
   "name": "Strange Supreme",
   "system": "Marvel What If",
   "version": "吸收无限宝石",
@@ -4024,7 +4064,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "14",
+  "rank": "15",
   "name": "High Evolutionary 外挂态",
   "system": "Marvel",
   "version": "外挂进化",
@@ -4059,46 +4099,6 @@ const RANK_DATA=[
    "基因改造装置"
   ],
   "src": "外挂"
- },
- {
-  "tier": "T4",
-  "rank": "15",
-  "name": "Doctor Doom 常态",
-  "system": "Marvel",
-  "version": "装甲+黑魔法",
-  "ability": "近不可毁装甲/力场/激光/飞行+黑魔法+天才智谋；脱甲为凡人，举不起 Mjolnir",
-  "peer": "",
-  "note": "T4 尾~T5 头边缘；强于裸装 Thor，弱于奥丁/博士峰值；毁灭者装甲态 T4 中，God Emperor Doom 见 T2.5",
-  "av": "avatar/T4_3_Doctor-Doom-常态.jpeg",
-  "ty": "toy/T4_3_Doctor-Doom-常态-toy.jpeg",
-  "score": {
-   "pow": 46,
-   "spe": 64,
-   "dur": 54,
-   "enr": 64,
-   "int": 66,
-   "real": 54,
-   "total": 3800,
-   "uncapped": false
-  },
-  "rels": [],
-  "missingRels": [],
-  "story": "装甲+黑魔法。近不可毁装甲/力场/激光/飞行+黑魔法+天才智谋；脱甲为凡人，举不起 Mjolnir",
-  "comics": [
-   "Marvel 漫画原作"
-  ],
-  "films": [],
-  "wiki": "https://marvel.fandom.com/wiki/Special:Search?search=Doctor%20Doom",
-  "bio": "Marvel体系，Doctor Doom 常态（装甲+黑魔法）。近不可毁装甲/力场/激光/飞行+黑魔法+天才智谋；脱甲为凡人，举不起 Mjolnir。备注：T4 尾~T5 头边缘；强于裸装 Thor，弱于奥丁/博士峰值；毁灭者装甲态 T4 中，God Emperor Doom 见 T2.5。",
-  "powers": [
-   "近不可毁装甲/力场/激光/飞行+黑魔法+天才智谋",
-   "脱甲为凡人",
-   "举不起 Mjolnir"
-  ],
-  "moves": [
-   "装甲科技与神秘术"
-  ],
-  "src": "科技/魔力"
  },
  {
   "tier": "T4",

@@ -243,7 +243,7 @@ const RANK_DATA=[
   "ability": "承继生命法庭头衔与裁决权柄，行使多元宇宙平衡裁决；后由新/恢复法庭永久接任",
   "peer": "对位 Lucifer/Michael/Elaine",
   "note": "Earth-19141 Adam；临时任期，当前 G.O.D.S. 法庭并非其本体；常态 Adam 见 T4",
-  "av": "avatar/T1_2_Adam-Warlock生命法庭任命态.jpeg",
+  "av": "avatar/T1_Adam-Warlock-LivingTribunal.jpeg",
   "ty": "toy/T1_2_Adam-Warlock生命法庭任命态-toy.jpeg",
   "score": {
    "pow": 92,
@@ -3398,7 +3398,7 @@ const RANK_DATA=[
   "ability": "绿门不死、One Below All 借体：可毁灭星球并威胁宇宙结构，物理手段无法真正杀死",
   "peer": "对位 Divine / God Spawn 峰值 120000、Knull 540000",
   "note": "新增：Immortal Hulk 全开时是 One Below All（造物主之敌）的容器，能开启绿门、把死者带回并腐化现实，属单宇宙级毁灭威胁，故置 T3 档11 · 60000——低于 Divine Spawn 120000（单宇宙造物主），远低于 Knull 540000",
-  "av": "avatar/T3_11_Immortal-Hulk.jpeg",
+  "av": "avatar/T3_10_Immortal-Hulk.jpeg",
   "ty": "",
   "score": {
    "pow": 96,
@@ -3514,7 +3514,7 @@ const RANK_DATA=[
   "ability": "Zodiac 能量巨大化、星系级火力、可正面对抗 Dark Nova 级存在",
   "peer": "对位 Megatron",
   "note": "新增峰值行：日系 G1「星辰擎天柱」以 Zodiac 能量巨大化，是擎天柱全形态最高位；8400（T4 档1），仅次于奥丁 8500、远低于符文王雷神 15000——它有神域火力但没有造物/现实改写权能",
-  "av": "avatar/T4_1_星辰擎天柱 Star Convoy.jpeg",
+  "av": "avatar/T4_Star-Convoy.jpeg",
   "ty": "",
   "score": {
    "pow": 88,
@@ -3674,7 +3674,7 @@ const RANK_DATA=[
   "ability": "领导模块能量全解放、赛博坦火种共鸣、十三天元位格短暂显现",
   "peer": "对位 Megatron",
   "note": "新增峰值行：领导模块全开时擎天柱可借用 Primus 级火种能量、驱散宇宙大帝的腐化，是汽车人侧最高常规峰值；7200（T4 档1），与 Kang 7200 并列，仍低于奥丁 8500 与星辰擎天柱 8400 之下",
-  "av": "avatar/T4_1_擎天柱·领导模块全开.jpeg",
+  "av": "avatar/T4_Optimus-Matrix.jpeg",
   "ty": "",
   "score": {
    "pow": 86,
@@ -3915,7 +3915,7 @@ const RANK_DATA=[
   "ability": "天火零件合体：重装飞行、双联炮＋推进器，火力与机动双升",
   "peer": "对位 Megatron",
   "note": "新增形态行：电影系「天火合体」是擎天柱本体＋天火遗骸的合体态，飞行与重火力使其压过威震天 3000、惊破天 3400，但仍属常规战争机器范畴，故 5400（T4 档2），低于领导模块全开",
-  "av": "avatar/T4_2_擎天柱·天火装甲合体.jpeg",
+  "av": "avatar/T4_Optimus-Jetfire.jpeg",
   "ty": "",
   "score": {
    "pow": 80,
@@ -4150,7 +4150,7 @@ const RANK_DATA=[
   "ability": "汽车人最高领袖，持领导模块 Matrix，意志与战力兼具，多次力挽多元危机",
   "peer": "对位 Megatron",
   "note": "重估：常态领袖形态 3900 维持——持领导模块的汽车人最高领袖，与威震天 3000、惊破天 3400 同域略高，但明显低于其自身的天火合体 5400、模块全开 7200、星辰擎天柱 8400；领袖的力量来自模块而非本体，故本体不入 T4 顶段",
-  "av": "avatar/T4_2_擎天柱-Optimus-Prime.jpeg",
+  "av": "avatar/T4_Optimus-Prime.jpeg",
   "ty": "toy/T4_2_擎天柱-Optimus-Prime-toy.jpeg",
   "score": {
    "pow": 54,
@@ -4235,7 +4235,7 @@ const RANK_DATA=[
   "ability": "Soul Gem 持有者，灵魂感知/吸收，命运游离宇宙感知",
   "peer": "对位 Thor 头",
   "note": "",
-  "av": "avatar/T4_3_Adam-Warlock-常态.jpeg",
+  "av": "avatar/T4_Adam-Warlock.jpeg",
   "ty": "toy/T4_3_Adam-Warlock-常态-toy.jpeg",
   "score": {
    "pow": 54,
@@ -4394,7 +4394,7 @@ const RANK_DATA=[
   "ability": "近乎全能；实战记录短于手套 Thanos",
   "peer": "",
   "note": "T3 头~T3 顶",
-  "av": "avatar/T4_3_手套-Adam-Warlock.jpeg",
+  "av": "avatar/T4_Adam-Warlock-Gauntlet.jpeg",
   "ty": "toy/T4_3_手套-Adam-Warlock-toy.jpeg",
   "score": {
    "pow": 52,
@@ -4850,7 +4850,7 @@ const RANK_DATA=[
   "ability": "百万恒星之力全开、分子重写、Void 人格接管，无差别破坏",
   "peer": "",
   "note": "新增峰值行：Consent 解除、Void 人格全面接管。输出恒星系级并伴随概念性腐化（Void 可侵蚀他人心智与存在），但完全失控、不可指挥，故定为 2000（T4 档5），高于常态 1500、低于 Pucci 天堂态 1600 的规则类",
-  "av": "avatar/T4_5_Sentry-哨兵-Void全开态.jpeg",
+  "av": "avatar/T4_Sentry-Void.jpeg",
   "ty": "",
   "score": {
    "pow": 92,
@@ -5219,7 +5219,7 @@ const RANK_DATA=[
   "ability": "百万恒星之力，反转人格，近乎无敌",
   "peer": "",
   "note": "对位 Pucci/DIO 天堂态尾。百万恒星之力＋分子操控，与战争浩克战平、一击撕裂战神阿瑞斯、摧毁仙宫；人格不稳定（Void）是其唯一硬限，故不入 T4 顶段",
-  "av": "avatar/T4_6_Sentry-哨兵.jpeg",
+  "av": "avatar/T4_Sentry.jpeg",
   "ty": "toy/T4_6_Sentry-哨兵-toy.jpeg",
   "score": {
    "pow": 84,
@@ -6791,7 +6791,7 @@ const RANK_DATA=[
   "ability": "无下限「无限」全开、领域伏魔御厨子＋无量空处双领域、反转术式",
   "peer": "",
   "note": "新增峰值行：六眼无间断运转＋双领域展开、咒力效率拉满。输出仍止于城市级，但领域内规则压制强，故 300（T5 档2），比常态 220 高约 1.4 倍，仍明显低于神话侧 1050+",
-  "av": "avatar/T5_2_Gojo-Satoru-六眼全开.jpeg",
+  "av": "avatar/T5_Gojo-SixEyes.jpeg",
   "ty": "",
   "score": {
    "pow": 52,
@@ -6843,7 +6843,7 @@ const RANK_DATA=[
   "ability": "解／捌连发、世界斩（空间切断）、真身咒力全开",
   "peer": "",
   "note": "新增峰值行：取回真身与全部手指后的满状态，世界斩可直接切开空间与无下限。300（T5 档2），与五条悟峰值并列，符合原著「两人同规格对峙」",
-  "av": "avatar/T5_2_Ryomen-Sukuna-宿傩-真身.jpeg",
+  "av": "avatar/T5_Sukuna-True.jpeg",
   "ty": "",
   "score": {
    "pow": 58,
@@ -7089,7 +7089,7 @@ const RANK_DATA=[
   "ability": "无下限「无限」近身不可触及、反转术式自愈、领域展开「无量空处」、虚式「茈」与「茈·爆」",
   "peer": "",
   "note": "对位 路飞五档/Vegeta ego。无下限使其近身不可触及、领域与概念操控精密，但输出上限城市—国级、肉身凡胎依赖反转术式；遇神级不死/变化/法宝系无解，故落 T5。宿傩终局靠魔虚罗适应＋世界斩破解无下限（对位克制，非绝对强度）",
-  "av": "avatar/T5_4_Gojo-Satoru.jpeg",
+  "av": "avatar/T5_Gojo.jpeg",
   "ty": "toy/T5_4_Gojo-Satoru-toy.jpeg",
   "score": {
    "pow": 40,
@@ -7141,7 +7141,7 @@ const RANK_DATA=[
   "ability": "斩击/火焰/拆神级咒力",
   "peer": "",
   "note": "对位 MUI悟空尾/Naruto峰值。领域·伏魔御厨子覆盖数公里＋空间斩＋火焰，终局破解无下限，与五条悟同档",
-  "av": "avatar/T5_4_Ryomen-Sukuna-宿傩.jpeg",
+  "av": "avatar/T5_Sukuna.jpeg",
   "ty": "toy/T5_4_Ryomen-Sukuna-宿傩-toy.jpeg",
   "score": {
    "pow": 46,
@@ -9104,7 +9104,7 @@ const RANK_DATA=[
   "ability": "装备型蜘蛛侠系反派",
   "peer": "",
   "note": "",
-  "av": "avatar/T6_2_Prowler.jpeg",
+  "av": "avatar/T6_Prowler.jpeg",
   "ty": "toy/T6_2_Prowler-toy.jpeg",
   "score": {
    "pow": 26,

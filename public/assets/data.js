@@ -3508,52 +3508,6 @@ const RANK_DATA=[
  {
   "tier": "T4",
   "rank": "3",
-  "name": "星辰擎天柱 Star Convoy",
-  "system": "变形金刚",
-  "version": "Star Convoy / Zodiac 能量巨大化",
-  "ability": "Zodiac 能量巨大化、星系级火力、可正面对抗 Dark Nova 级存在",
-  "peer": "对位 Megatron",
-  "note": "新增峰值行：日系 G1「星辰擎天柱」以 Zodiac 能量巨大化，是擎天柱全形态最高位；8400（T4 档1），仅次于奥丁 8500、远低于符文王雷神 15000——它有神域火力但没有造物/现实改写权能",
-  "av": "avatar/T4_Star-Convoy.jpeg",
-  "ty": "",
-  "score": {
-   "pow": 88,
-   "spe": 78,
-   "dur": 88,
-   "enr": 94,
-   "int": 66,
-   "real": 50,
-   "total": 8400,
-   "uncapped": false
-  },
-  "rels": [
-   "堕落金刚 Megatronus Prime"
-  ],
-  "missingRels": [],
-  "story": "星辰擎天柱形态。融合 Zodiac 能量后巨大化，火力达星系级，可正面压制 Dark Nova、Galvatron 级威胁。",
-  "comics": [
-   "变形金刚 G1 动画 / IDW 漫画原作"
-  ],
-  "films": [
-   "变形金刚 G1 动画",
-   "变形金刚真人电影系列"
-  ],
-  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=Optimus%20Prime",
-  "bio": "星辰擎天柱形态。融合 Zodiac 能量后巨大化，火力达星系级，可正面压制 Dark Nova、Galvatron 级威胁。",
-  "powers": [
-   "汽车人最高领袖",
-   "持领导模块 Matrix",
-   "意志与战力兼具",
-   "多次力挽多元危机"
-  ],
-  "moves": [
-   "能量斧/枪",
-   "领导模块"
-  ]
- },
- {
-  "tier": "T4",
-  "rank": "4",
   "name": "Dormammu",
   "system": "Marvel",
   "version": "黑暗维度之主",
@@ -3590,7 +3544,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "5",
+  "rank": "4",
   "name": "Doctor Strange 峰值",
   "system": "Marvel",
   "version": "至尊法师峰值",
@@ -3628,7 +3582,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "6",
+  "rank": "5",
   "name": "Kang the Conqueror",
   "system": "Marvel",
   "version": "常态",
@@ -3667,95 +3621,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "7",
-  "name": "擎天柱·领导模块全开",
-  "system": "变形金刚",
-  "version": "Matrix 全开 / 十三天元觉醒",
-  "ability": "领导模块能量全解放、赛博坦火种共鸣、十三天元位格短暂显现",
-  "peer": "对位 Megatron",
-  "note": "新增峰值行：领导模块全开时擎天柱可借用 Primus 级火种能量、驱散宇宙大帝的腐化，是汽车人侧最高常规峰值；7200（T4 档1），与 Kang 7200 并列，仍低于奥丁 8500 与星辰擎天柱 8400 之下",
-  "av": "avatar/T4_Optimus-Matrix.jpeg",
-  "ty": "",
-  "score": {
-   "pow": 86,
-   "spe": 80,
-   "dur": 84,
-   "enr": 90,
-   "int": 70,
-   "real": 46,
-   "total": 7200,
-   "uncapped": false
-  },
-  "rels": [
-   "堕落金刚 Megatronus Prime"
-  ],
-  "missingRels": [],
-  "story": "领导模块全开态。模块内 Primus 火种能量全解放，可净化腐化、压制宇宙大帝级存在的影响，短暂获得十三天元位格。",
-  "comics": [
-   "变形金刚 G1 动画 / IDW 漫画原作"
-  ],
-  "films": [
-   "变形金刚 G1 动画",
-   "变形金刚真人电影系列"
-  ],
-  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=Optimus%20Prime",
-  "bio": "领导模块全开态。模块内 Primus 火种能量全解放，可净化腐化、压制宇宙大帝级存在的影响，短暂获得十三天元位格。",
-  "powers": [
-   "汽车人最高领袖",
-   "持领导模块 Matrix",
-   "意志与战力兼具",
-   "多次力挽多元危机"
-  ],
-  "moves": [
-   "能量斧/枪",
-   "领导模块"
-  ]
- },
- {
-  "tier": "T4",
-  "rank": "8",
-  "name": "擎天圣 Optimal Optimus",
-  "system": "变形金刚",
-  "version": "巨无霸 · Prime 进化态",
-  "ability": "巨无霸领袖，获天元进化为 Optimal Optimus，巨猿/太空战机双形态，掌 Prime 权柄",
-  "peer": "对位汽车人领袖级",
-  "note": "Matrix 正史形态=T4 上游；集齐 12 Prime Master 属假想叠加（what-if，非正史）=T3 边界准天元，受容器承载力限制，未达 T2 本源级",
-  "av": "avatar/T4_1_擎天圣-Optimal-Optimus.jpeg",
-  "ty": "toy/T4_1_擎天圣-Optimal-Optimus-toy.jpeg",
-  "score": {
-   "pow": 54,
-   "spe": 54,
-   "dur": 54,
-   "enr": 54,
-   "int": 54,
-   "real": 68,
-   "total": 6800,
-   "uncapped": false
-  },
-  "rels": [],
-  "missingRels": [
-   "汽车人领袖级"
-  ],
-  "story": "巨无霸 · Prime 进化态。巨无霸领袖，获天元进化为 Optimal Optimus，巨猿/太空战机双形态，掌 Prime 权柄",
-  "comics": [
-   "变形金刚 G1 动画 / IDW 漫画原作"
-  ],
-  "films": [],
-  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=Optimal%20Optimus",
-  "bio": "变形金刚体系，擎天圣 Optimal Optimus（巨无霸 · Prime 进化态）。巨无霸领袖，获天元进化为 Optimal Optimus，巨猿/太空战机双形态，掌 Prime 权柄。在本榜中，对位汽车人领袖级。备注：Matrix 正史形态=T4 上游；集齐 12 Prime Master 属假想叠加（what-if，非正史）=T3 边界准天元，受容器承载力限制，未达 T2 本源级。",
-  "powers": [
-   "巨无霸领袖",
-   "获天元进化为 Optimal Optimus",
-   "巨猿/太空战机双形态",
-   "掌 Prime 权柄"
-  ],
-  "moves": [
-   "双枪·兽型蛮力"
-  ]
- },
- {
-  "tier": "T4",
-  "rank": "9",
+  "rank": "6",
   "name": "Doom 2099",
   "system": "Marvel",
   "version": "称王态",
@@ -3793,7 +3659,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "10",
+  "rank": "7",
   "name": "Professor X",
   "system": "Marvel",
   "version": "心灵巅峰",
@@ -3831,7 +3697,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "11",
+  "rank": "8",
   "name": "Magneto",
   "system": "Marvel",
   "version": "峰值磁力",
@@ -3870,7 +3736,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "12",
+  "rank": "9",
   "name": "Cassandra Nova",
   "system": "Marvel",
   "version": "心灵体",
@@ -3908,53 +3774,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "13",
-  "name": "擎天柱·天火装甲合体",
-  "system": "变形金刚",
-  "version": "Jetpower / 天火合体",
-  "ability": "天火零件合体：重装飞行、双联炮＋推进器，火力与机动双升",
-  "peer": "对位 Megatron",
-  "note": "新增形态行：电影系「天火合体」是擎天柱本体＋天火遗骸的合体态，飞行与重火力使其压过威震天 3000、惊破天 3400，但仍属常规战争机器范畴，故 5400（T4 档2），低于领导模块全开",
-  "av": "avatar/T4_Optimus-Jetfire.jpeg",
-  "ty": "",
-  "score": {
-   "pow": 80,
-   "spe": 78,
-   "dur": 78,
-   "enr": 82,
-   "int": 62,
-   "real": 34,
-   "total": 5400,
-   "uncapped": false
-  },
-  "rels": [
-   "堕落金刚 Megatronus Prime"
-  ],
-  "missingRels": [],
-  "story": "天火装甲合体态。天火零件拼装后获得飞行推进与重型双联炮，机动性与火力大幅提升，可与威震天、惊破天正面压制。",
-  "comics": [
-   "变形金刚 G1 动画 / IDW 漫画原作"
-  ],
-  "films": [
-   "变形金刚 G1 动画",
-   "变形金刚真人电影系列"
-  ],
-  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=Optimus%20Prime",
-  "bio": "天火装甲合体态。天火零件拼装后获得飞行推进与重型双联炮，机动性与火力大幅提升，可与威震天、惊破天正面压制。",
-  "powers": [
-   "汽车人最高领袖",
-   "持领导模块 Matrix",
-   "意志与战力兼具",
-   "多次力挽多元危机"
-  ],
-  "moves": [
-   "能量斧/枪",
-   "领导模块"
-  ]
- },
- {
-  "tier": "T4",
-  "rank": "14",
+  "rank": "10",
   "name": "Grandmaster",
   "system": "Marvel",
   "version": "宇宙长老",
@@ -3991,7 +3811,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "15",
+  "rank": "11",
   "name": "Ultron",
   "system": "Marvel",
   "version": "常态",
@@ -4029,7 +3849,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "16",
+  "rank": "12",
   "name": "Khonshu 孔苏",
   "system": "Marvel",
   "version": "月神",
@@ -4067,7 +3887,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "17",
+  "rank": "13",
   "name": "Strange Supreme",
   "system": "Marvel What If",
   "version": "吸收无限宝石",
@@ -4106,7 +3926,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "18",
+  "rank": "14",
   "name": "High Evolutionary 外挂态",
   "system": "Marvel",
   "version": "外挂进化",
@@ -4143,53 +3963,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "19",
-  "name": "擎天柱 Optimus Prime",
-  "system": "变形金刚",
-  "version": "汽车人 · 领袖·Matrix 持有者",
-  "ability": "汽车人最高领袖，持领导模块 Matrix，意志与战力兼具，多次力挽多元危机",
-  "peer": "对位 Megatron",
-  "note": "重估：常态领袖形态 3900 维持——持领导模块的汽车人最高领袖，与威震天 3000、惊破天 3400 同域略高，但明显低于其自身的天火合体 5400、模块全开 7200、星辰擎天柱 8400；领袖的力量来自模块而非本体，故本体不入 T4 顶段",
-  "av": "avatar/T4_Optimus-Prime.jpeg",
-  "ty": "toy/T4_2_擎天柱-Optimus-Prime-toy.jpeg",
-  "score": {
-   "pow": 54,
-   "spe": 54,
-   "dur": 54,
-   "enr": 54,
-   "int": 54,
-   "real": 68,
-   "total": 3900,
-   "uncapped": false
-  },
-  "rels": [
-   "堕落金刚 Megatronus Prime"
-  ],
-  "missingRels": [],
-  "story": "汽车人 · 领袖·Matrix 持有者。汽车人最高领袖，持领导模块 Matrix，意志与战力兼具，多次力挽多元危机",
-  "comics": [
-   "变形金刚 G1 动画 / IDW 漫画原作"
-  ],
-  "films": [
-   "变形金刚 G1 动画",
-   "变形金刚真人电影系列"
-  ],
-  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=Optimus%20Prime",
-  "bio": "变形金刚体系，擎天柱 Optimus Prime（汽车人 · 领袖·Matrix 持有者）。汽车人最高领袖，持领导模块 Matrix，意志与战力兼具，多次力挽多元危机。在本榜中，对位 Megatron。",
-  "powers": [
-   "汽车人最高领袖",
-   "持领导模块 Matrix",
-   "意志与战力兼具",
-   "多次力挽多元危机"
-  ],
-  "moves": [
-   "能量斧/枪",
-   "领导模块"
-  ]
- },
- {
-  "tier": "T4",
-  "rank": "20",
+  "rank": "15",
   "name": "Doctor Doom 常态",
   "system": "Marvel",
   "version": "装甲+黑魔法",
@@ -4228,7 +4002,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "21",
+  "rank": "16",
   "name": "Adam Warlock 常态",
   "system": "Marvel",
   "version": "常态",
@@ -4269,49 +4043,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "22",
-  "name": "惊破天 Galvatron",
-  "system": "变形金刚",
-  "version": "霸天虎 · 威震天强化/重生态",
-  "ability": "威震天被重塑强化后的形态，火力与狂暴程度更高，受 Unicron 影响",
-  "peer": "",
-  "note": "形态倒挂修正：原 510（T5 #4）低于其原身威震天 3000；惊破天为宇宙大帝重塑的强化态，故提至 3400（T4 档3），高于威震天 3000、低于擎天柱 3900",
-  "av": "avatar/T4_3_惊破天-Galvatron.jpeg",
-  "ty": "toy/T4_3_惊破天-Galvatron-toy.jpeg",
-  "score": {
-   "pow": 76,
-   "spe": 62,
-   "dur": 72,
-   "enr": 84,
-   "int": 52,
-   "real": 38,
-   "total": 3400,
-   "uncapped": false
-  },
-  "rels": [],
-  "missingRels": [],
-  "story": "威震天强化/重生态。反物质炮、行星级火力、狂暴近战与不死性（宇宙大帝赋予）；理智受损，战术判断下降。",
-  "comics": [
-   "变形金刚 G1 动画 / IDW 漫画原作"
-  ],
-  "films": [
-   "变形金刚 G1 动画",
-   "变形金刚真人电影 4"
-  ],
-  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=Galvatron",
-  "bio": "变形金刚体系，惊破天 Galvatron（霸天虎 · 威震天强化/重生态）。威震天被重塑强化后的形态，火力与狂暴程度更高，受 Unicron 影响。",
-  "powers": [
-   "威震天被重塑强化后的形态",
-   "火力与狂暴程度更高",
-   "受 Unicron 影响"
-  ],
-  "moves": [
-   "融合炮"
-  ]
- },
- {
-  "tier": "T4",
-  "rank": "23",
+  "rank": "17",
   "name": "Magus",
   "system": "Marvel",
   "version": "未来黑暗 Adam",
@@ -4348,46 +4080,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "24",
-  "name": "补天士 Rodimus Prime",
-  "system": "变形金刚",
-  "version": "汽车人 · Matrix 继承者",
-  "ability": "热破继承领导模块成为补天士，领袖级成长态，勇气与速度见长",
-  "peer": "",
-  "note": "口径修正：原 290（T5 #2 尾）比擎天柱 3900 低 13 倍，而补天士是持领导模块的正式领袖、与擎天柱同域，故提至 3300（T4 档3）",
-  "av": "avatar/T4_3_补天士-Rodimus-Prime.jpeg",
-  "ty": "toy/T4_3_补天士-Rodimus-Prime-toy.jpeg",
-  "score": {
-   "pow": 70,
-   "spe": 66,
-   "dur": 70,
-   "enr": 78,
-   "int": 66,
-   "real": 42,
-   "total": 3300,
-   "uncapped": false
-  },
-  "rels": [],
-  "missingRels": [],
-  "story": "Matrix 继承者。领导模块能量、领袖级火力与格斗、军团长指挥；模块加持下可短时爆发超凡输出。",
-  "comics": [
-   "变形金刚 G1 动画 / IDW 漫画原作"
-  ],
-  "films": [],
-  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=Rodimus%20Prime",
-  "bio": "变形金刚体系，补天士 Rodimus Prime（汽车人 · Matrix 继承者）。热破继承领导模块成为补天士，领袖级成长态，勇气与速度见长。",
-  "powers": [
-   "热破继承领导模块成为补天士",
-   "领袖级成长态",
-   "勇气与速度见长"
-  ],
-  "moves": [
-   "能量弓"
-  ]
- },
- {
-  "tier": "T4",
-  "rank": "25",
+  "rank": "18",
   "name": "手套 Adam Warlock",
   "system": "Marvel",
   "version": "短暂戴六宝石",
@@ -4425,52 +4118,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "26",
-  "name": "威震天 Megatron",
-  "system": "变形金刚",
-  "version": "霸天虎 · 霸天虎领袖",
-  "ability": "霸天虎创立者与最高领袖，战争狂人，火力与战术顶尖，屡与擎天柱抗衡",
-  "peer": "对位 Optimus Prime",
-  "note": "",
-  "av": "avatar/T4_3_威震天-Megatron.jpeg",
-  "ty": "toy/T4_3_威震天-Megatron-toy.jpeg",
-  "score": {
-   "pow": 54,
-   "spe": 54,
-   "dur": 54,
-   "enr": 54,
-   "int": 66,
-   "real": 54,
-   "total": 3000,
-   "uncapped": false
-  },
-  "rels": [
-   "擎天柱 Optimus Prime"
-  ],
-  "missingRels": [],
-  "story": "霸天虎 · 霸天虎领袖。霸天虎创立者与最高领袖，战争狂人，火力与战术顶尖，屡与擎天柱抗衡",
-  "comics": [
-   "变形金刚 G1 动画 / IDW 漫画原作"
-  ],
-  "films": [
-   "变形金刚 G1 动画",
-   "变形金刚真人电影系列"
-  ],
-  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=Megatron",
-  "bio": "变形金刚体系，威震天 Megatron（霸天虎 · 霸天虎领袖）。霸天虎创立者与最高领袖，战争狂人，火力与战术顶尖，屡与擎天柱抗衡。在本榜中，对位 Optimus Prime。",
-  "powers": [
-   "霸天虎创立者与最高领袖",
-   "战争狂人",
-   "火力与战术顶尖",
-   "屡与擎天柱抗衡"
-  ],
-  "moves": [
-   "融合炮"
-  ]
- },
- {
-  "tier": "T4",
-  "rank": "27",
+  "rank": "19",
   "name": "Darkseid",
   "system": "DC",
   "version": "新神之王",
@@ -4509,7 +4157,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "28",
+  "rank": "20",
   "name": "Eclipso",
   "system": "DC",
   "version": "黑暗复仇灵",
@@ -4594,11 +4242,11 @@ const RANK_DATA=[
    "炎帝",
    "斗帝"
   ],
-  "rank": "29"
+  "rank": "21"
  },
  {
   "tier": "T4",
-  "rank": "30",
+  "rank": "22",
   "name": "王敦",
   "system": "国漫(聚宝仙盆)",
   "version": "九转淬体 / 气运系统",
@@ -4649,7 +4297,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "31",
+  "rank": "23",
   "name": "Neron",
   "system": "DC",
   "version": "地狱领主",
@@ -4686,7 +4334,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "32",
+  "rank": "24",
   "name": "Spectre",
   "system": "DC",
   "version": "上帝之怒",
@@ -4724,7 +4372,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "33",
+  "rank": "25",
   "name": "Beerus 比鲁斯",
   "system": "日漫(龙珠超)",
   "version": "破坏神",
@@ -4764,7 +4412,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "34",
+  "rank": "26",
   "name": "Whis 维斯",
   "system": "日漫(龙珠超)",
   "version": "天使",
@@ -4805,7 +4453,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "35",
+  "rank": "27",
   "name": "World Breaker Hulk 世界破坏者浩克",
   "system": "Marvel",
   "version": "Worldbreaker 失控峰值",
@@ -4843,7 +4491,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "36",
+  "rank": "28",
   "name": "Sentry 哨兵 Void 全开态",
   "system": "Marvel",
   "version": "Void 全开",
@@ -4883,7 +4531,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "37",
+  "rank": "29",
   "name": "Maestro 大师",
   "system": "Marvel",
   "version": "千年后未来体（Maestro）",
@@ -4921,7 +4569,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "38",
+  "rank": "30",
   "name": "Meruem 峰值",
   "system": "日漫(HxH)",
   "version": "蚁王终局",
@@ -5008,11 +4656,11 @@ const RANK_DATA=[
    "修罗神",
    "海神"
   ],
-  "rank": "39"
+  "rank": "31"
  },
  {
   "tier": "T4",
-  "rank": "40",
+  "rank": "32",
   "name": "Mob 峰值",
   "system": "日漫(Mob Psycho)",
   "version": "100% 释放",
@@ -5051,7 +4699,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "41",
+  "rank": "33",
   "name": "Superboy-Prime",
   "system": "DC",
   "version": "多元宇宙暴走",
@@ -5088,7 +4736,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "42",
+  "rank": "34",
   "name": "Ainz Ooal Gown 终局",
   "system": "日漫(Overlord)",
   "version": "纳萨力克之王",
@@ -5128,7 +4776,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "43",
+  "rank": "35",
   "name": "Made in Heaven Pucci",
   "system": "日漫(JoJo)",
   "version": "天堂进化态",
@@ -5171,7 +4819,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "44",
+  "rank": "36",
   "name": "峰值超人 Superman",
   "system": "DC",
   "version": "黄金时代/峰值",
@@ -5212,7 +4860,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "45",
+  "rank": "37",
   "name": "Sentry 哨兵",
   "system": "Marvel",
   "version": "常态",
@@ -5252,7 +4900,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "46",
+  "rank": "38",
   "name": "The World Over Heaven DIO",
   "system": "日漫(JoJo 游戏)",
   "version": "天堂游戏态",
@@ -5292,7 +4940,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "47",
+  "rank": "39",
   "name": "War Hulk 战争浩克",
   "system": "Marvel",
   "version": "战争态",
@@ -5330,7 +4978,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "48",
+  "rank": "40",
   "name": "Star Platinum: The World 承太郎",
   "system": "日漫(JoJo)",
   "version": "峰值",
@@ -5371,7 +5019,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "49",
+  "rank": "41",
   "name": "The World DIO",
   "system": "日漫(JoJo)",
   "version": "吸血鬼+时停",
@@ -5410,7 +5058,53 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "50",
+  "rank": "42",
+  "name": "星辰擎天柱 Star Convoy",
+  "system": "变形金刚",
+  "version": "Star Convoy / Zodiac 能量巨大化",
+  "ability": "Zodiac 能量巨大化、星系级火力、可正面对抗 Dark Nova 级存在",
+  "peer": "对位 Megatron",
+  "note": "二次校准：原 8400→1200。变形金刚系可动用的最高巅峰，略高于模块全开 1050，仍低于哨兵 Void 2000 与世界破坏者浩克 2200",
+  "av": "avatar/T4_Star-Convoy.jpeg",
+  "ty": "",
+  "score": {
+   "pow": 88,
+   "spe": 78,
+   "dur": 88,
+   "enr": 94,
+   "int": 66,
+   "real": 50,
+   "total": 1200,
+   "uncapped": false
+  },
+  "rels": [
+   "堕落金刚 Megatronus Prime"
+  ],
+  "missingRels": [],
+  "story": "星辰擎天柱形态。融合 Zodiac 能量后巨大化，火力达星系级，可正面压制 Dark Nova、Galvatron 级威胁。",
+  "comics": [
+   "变形金刚 G1 动画 / IDW 漫画原作"
+  ],
+  "films": [
+   "变形金刚 G1 动画",
+   "变形金刚真人电影系列"
+  ],
+  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=Optimus%20Prime",
+  "bio": "星辰擎天柱形态。融合 Zodiac 能量后巨大化，火力达星系级，可正面压制 Dark Nova、Galvatron 级威胁。",
+  "powers": [
+   "汽车人最高领袖",
+   "持领导模块 Matrix",
+   "意志与战力兼具",
+   "多次力挽多元危机"
+  ],
+  "moves": [
+   "能量斧/枪",
+   "领导模块"
+  ]
+ },
+ {
+  "tier": "T4",
+  "rank": "43",
   "name": "Tusk Act 4 Johnny",
   "system": "日漫(JoJo)",
   "version": "回旋终极态",
@@ -5451,7 +5145,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "51",
+  "rank": "44",
   "name": "D4C Love Train Valentine",
   "system": "日漫(JoJo)",
   "version": "幸运转移态",
@@ -5491,7 +5185,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "52",
+  "rank": "45",
   "name": "二郎神杨戬",
   "system": "中国神话",
   "version": "峰值",
@@ -5531,7 +5225,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "53",
+  "rank": "46",
   "name": "孙悟空(大闹天宫态)",
   "system": "中国神话(西游)",
   "version": "大闹天宫",
@@ -5573,7 +5267,53 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "54",
+  "rank": "47",
+  "name": "擎天柱·领导模块全开",
+  "system": "变形金刚",
+  "version": "Matrix 全开 / 十三天元觉醒",
+  "ability": "领导模块能量全解放、赛博坦火种共鸣、十三天元位格短暂显现",
+  "peer": "对位 Megatron",
+  "note": "二次校准：原 7200→1050。领导模块为元始天尊碎片，属神性激活：与 Spawn 常态 1000、杨戬 1100 同段，仍明显低于哨兵常态 1500",
+  "av": "avatar/T4_Optimus-Matrix.jpeg",
+  "ty": "",
+  "score": {
+   "pow": 86,
+   "spe": 80,
+   "dur": 84,
+   "enr": 90,
+   "int": 70,
+   "real": 46,
+   "total": 1050,
+   "uncapped": false
+  },
+  "rels": [
+   "堕落金刚 Megatronus Prime"
+  ],
+  "missingRels": [],
+  "story": "领导模块全开态。模块内 Primus 火种能量全解放，可净化腐化、压制宇宙大帝级存在的影响，短暂获得十三天元位格。",
+  "comics": [
+   "变形金刚 G1 动画 / IDW 漫画原作"
+  ],
+  "films": [
+   "变形金刚 G1 动画",
+   "变形金刚真人电影系列"
+  ],
+  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=Optimus%20Prime",
+  "bio": "领导模块全开态。模块内 Primus 火种能量全解放，可净化腐化、压制宇宙大帝级存在的影响，短暂获得十三天元位格。",
+  "powers": [
+   "汽车人最高领袖",
+   "持领导模块 Matrix",
+   "意志与战力兼具",
+   "多次力挽多元危机"
+  ],
+  "moves": [
+   "能量斧/枪",
+   "领导模块"
+  ]
+ },
+ {
+  "tier": "T4",
+  "rank": "48",
   "name": "哪吒",
   "system": "中国神话",
   "version": "莲花化身",
@@ -5614,7 +5354,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "55",
+  "rank": "49",
   "name": "牛魔王",
   "system": "中国神话(西游)",
   "version": "妖王",
@@ -5654,7 +5394,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "56",
+  "rank": "50",
   "name": "Spawn 常态 (Al Simmons)",
   "system": "Image Comics",
   "version": "Hellspawn 常态",
@@ -5695,7 +5435,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "57",
+  "rank": "51",
   "name": "常态超人",
   "system": "DC",
   "version": "常态",
@@ -5735,7 +5475,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "58",
+  "rank": "52",
   "name": "九灵元圣",
   "system": "中国神话(西游)",
   "version": "九头狮子",
@@ -5775,7 +5515,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T4",
-  "rank": "59",
+  "rank": "53",
   "name": "常态雷神 Thor",
   "system": "Marvel",
   "version": "常态",
@@ -5814,6 +5554,129 @@ const RANK_DATA=[
  {
   "tier": "T5",
   "rank": "1",
+  "name": "惊破天 Galvatron",
+  "system": "变形金刚",
+  "version": "霸天虎 · 威震天强化/重生态",
+  "ability": "威震天被重塑强化后的形态，火力与狂暴程度更高，受 Unicron 影响",
+  "peer": "",
+  "note": "二次校准：原 3400→700。宇宙大帝改造后稳压擎天柱常态与合体金刚（480 以下），但低于天元（12 万+）与神系，不再压 Darkseid 2800",
+  "av": "avatar/T4_3_惊破天-Galvatron.jpeg",
+  "ty": "toy/T4_3_惊破天-Galvatron-toy.jpeg",
+  "score": {
+   "pow": 76,
+   "spe": 62,
+   "dur": 72,
+   "enr": 84,
+   "int": 52,
+   "real": 38,
+   "total": 700,
+   "uncapped": false
+  },
+  "rels": [],
+  "missingRels": [],
+  "story": "威震天强化/重生态。反物质炮、行星级火力、狂暴近战与不死性（宇宙大帝赋予）；理智受损，战术判断下降。",
+  "comics": [
+   "变形金刚 G1 动画 / IDW 漫画原作"
+  ],
+  "films": [
+   "变形金刚 G1 动画",
+   "变形金刚真人电影 4"
+  ],
+  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=Galvatron",
+  "bio": "变形金刚体系，惊破天 Galvatron（霸天虎 · 威震天强化/重生态）。威震天被重塑强化后的形态，火力与狂暴程度更高，受 Unicron 影响。",
+  "powers": [
+   "威震天被重塑强化后的形态",
+   "火力与狂暴程度更高",
+   "受 Unicron 影响"
+  ],
+  "moves": [
+   "融合炮"
+  ]
+ },
+ {
+  "tier": "T5",
+  "rank": "2",
+  "name": "补天士 Rodimus Prime",
+  "system": "变形金刚",
+  "version": "汽车人 · Matrix 继承者",
+  "ability": "热破继承领导模块成为补天士，领袖级成长态，勇气与速度见长",
+  "peer": "",
+  "note": "二次校准：原 3300→620。领导模块持有者但战意与资历不足，低于惊破天 700，与擎天圣 560 同段",
+  "av": "avatar/T4_3_补天士-Rodimus-Prime.jpeg",
+  "ty": "toy/T4_3_补天士-Rodimus-Prime-toy.jpeg",
+  "score": {
+   "pow": 70,
+   "spe": 66,
+   "dur": 70,
+   "enr": 78,
+   "int": 66,
+   "real": 42,
+   "total": 620,
+   "uncapped": false
+  },
+  "rels": [],
+  "missingRels": [],
+  "story": "Matrix 继承者。领导模块能量、领袖级火力与格斗、军团长指挥；模块加持下可短时爆发超凡输出。",
+  "comics": [
+   "变形金刚 G1 动画 / IDW 漫画原作"
+  ],
+  "films": [],
+  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=Rodimus%20Prime",
+  "bio": "变形金刚体系，补天士 Rodimus Prime（汽车人 · Matrix 继承者）。热破继承领导模块成为补天士，领袖级成长态，勇气与速度见长。",
+  "powers": [
+   "热破继承领导模块成为补天士",
+   "领袖级成长态",
+   "勇气与速度见长"
+  ],
+  "moves": [
+   "能量弓"
+  ]
+ },
+ {
+  "tier": "T5",
+  "rank": "3",
+  "name": "擎天圣 Optimal Optimus",
+  "system": "变形金刚",
+  "version": "巨无霸 · Prime 进化态",
+  "ability": "巨无霸领袖，获天元进化为 Optimal Optimus，巨猿/太空战机双形态，掌 Prime 权柄",
+  "peer": "对位汽车人领袖级",
+  "note": "二次校准：原 6800→560。Optimal 与擎天柱火种融合的跨世代形态，与天火装甲 520 同段",
+  "av": "avatar/T4_1_擎天圣-Optimal-Optimus.jpeg",
+  "ty": "toy/T4_1_擎天圣-Optimal-Optimus-toy.jpeg",
+  "score": {
+   "pow": 54,
+   "spe": 54,
+   "dur": 54,
+   "enr": 54,
+   "int": 54,
+   "real": 68,
+   "total": 560,
+   "uncapped": false
+  },
+  "rels": [],
+  "missingRels": [
+   "汽车人领袖级"
+  ],
+  "story": "巨无霸 · Prime 进化态。巨无霸领袖，获天元进化为 Optimal Optimus，巨猿/太空战机双形态，掌 Prime 权柄",
+  "comics": [
+   "变形金刚 G1 动画 / IDW 漫画原作"
+  ],
+  "films": [],
+  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=Optimal%20Optimus",
+  "bio": "变形金刚体系，擎天圣 Optimal Optimus（巨无霸 · Prime 进化态）。巨无霸领袖，获天元进化为 Optimal Optimus，巨猿/太空战机双形态，掌 Prime 权柄。在本榜中，对位汽车人领袖级。备注：Matrix 正史形态=T4 上游；集齐 12 Prime Master 属假想叠加（what-if，非正史）=T3 边界准天元，受容器承载力限制，未达 T2 本源级。",
+  "powers": [
+   "巨无霸领袖",
+   "获天元进化为 Optimal Optimus",
+   "巨猿/太空战机双形态",
+   "掌 Prime 权柄"
+  ],
+  "moves": [
+   "双枪·兽型蛮力"
+  ]
+ },
+ {
+  "tier": "T5",
+  "rank": "4",
   "name": "Blue Marvel",
   "system": "Marvel",
   "version": "常态",
@@ -5851,7 +5714,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "2",
+  "rank": "5",
   "name": "Hercules 海格力斯",
   "system": "Marvel",
   "version": "常态",
@@ -5889,7 +5752,53 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "3",
+  "rank": "6",
+  "name": "擎天柱·天火装甲合体",
+  "system": "变形金刚",
+  "version": "Jetpower / 天火合体",
+  "ability": "天火零件合体：重装飞行、双联炮＋推进器，火力与机动双升",
+  "peer": "对位 Megatron",
+  "note": "二次校准：原 5400→520。天火装甲+喷射背包的强化幅度按 +37%（常态 380 之上、略高于冲云霄 480），仍低于模块神性态",
+  "av": "avatar/T4_Optimus-Jetfire.jpeg",
+  "ty": "",
+  "score": {
+   "pow": 80,
+   "spe": 78,
+   "dur": 78,
+   "enr": 82,
+   "int": 62,
+   "real": 34,
+   "total": 520,
+   "uncapped": false
+  },
+  "rels": [
+   "堕落金刚 Megatronus Prime"
+  ],
+  "missingRels": [],
+  "story": "天火装甲合体态。天火零件拼装后获得飞行推进与重型双联炮，机动性与火力大幅提升，可与威震天、惊破天正面压制。",
+  "comics": [
+   "变形金刚 G1 动画 / IDW 漫画原作"
+  ],
+  "films": [
+   "变形金刚 G1 动画",
+   "变形金刚真人电影系列"
+  ],
+  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=Optimus%20Prime",
+  "bio": "天火装甲合体态。天火零件拼装后获得飞行推进与重型双联炮，机动性与火力大幅提升，可与威震天、惊破天正面压制。",
+  "powers": [
+   "汽车人最高领袖",
+   "持领导模块 Matrix",
+   "意志与战力兼具",
+   "多次力挽多元危机"
+  ],
+  "moves": [
+   "能量斧/枪",
+   "领导模块"
+  ]
+ },
+ {
+  "tier": "T5",
+  "rank": "7",
   "name": "Sue Storm 峰值",
   "system": "Marvel",
   "version": "力场全开",
@@ -5926,7 +5835,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "4",
+  "rank": "8",
   "name": "冲云霄 Predaking",
   "system": "变形金刚",
   "version": "巨狰狞 · 组合金刚",
@@ -5967,7 +5876,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "5",
+  "rank": "9",
   "name": "Collector 收集者",
   "system": "Marvel",
   "version": "宇宙长老",
@@ -6004,7 +5913,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "6",
+  "rank": "10",
   "name": "计算王 Computron",
   "system": "变形金刚",
   "version": "神风队 · 组合金刚·智慧型",
@@ -6043,7 +5952,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "7",
+  "rank": "11",
   "name": "Binary Carol",
   "system": "Marvel",
   "version": "Binary 态",
@@ -6083,7 +5992,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "8",
+  "rank": "12",
   "name": "大无畏 Superion",
   "system": "变形金刚",
   "version": "飞行太保 · 组合金刚·空中型",
@@ -6121,7 +6030,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "9",
+  "rank": "13",
   "name": "Count Nefaria 离子化",
   "system": "Marvel",
   "version": "离子常态",
@@ -6158,7 +6067,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "10",
+  "rank": "14",
   "name": "守护神 Defensor",
   "system": "变形金刚",
   "version": "机器卫兵 · 组合金刚·防御型",
@@ -6243,11 +6152,11 @@ const RANK_DATA=[
    "黑龙·天",
    "天"
   ],
-  "rank": "11"
+  "rank": "15"
  },
  {
   "tier": "T5",
-  "rank": "12",
+  "rank": "16",
   "name": "Ronan the Accuser",
   "system": "Marvel",
   "version": "漫画常态",
@@ -6284,7 +6193,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "13",
+  "rank": "17",
   "name": "飞天虎 Menasor",
   "system": "变形金刚",
   "version": "抢劫队 · 组合金刚",
@@ -6322,7 +6231,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "14",
+  "rank": "18",
   "name": "混天豹 Bruticus",
   "system": "变形金刚",
   "version": "战车队 · 组合金刚",
@@ -6361,7 +6270,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "15",
+  "rank": "19",
   "name": "究极 Kars",
   "system": "日漫(JoJo)",
   "version": "究极生物",
@@ -6403,7 +6312,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "16",
+  "rank": "20",
   "name": "大力神 Devastator",
   "system": "变形金刚",
   "version": "挖地虎 · 组合金刚·首个合体",
@@ -6443,7 +6352,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "17",
+  "rank": "21",
   "name": "求雨鬼 Abominus",
   "system": "变形金刚",
   "version": "龙头部队 · 组合金刚",
@@ -6481,7 +6390,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "18",
+  "rank": "22",
   "name": "Xemnu",
   "system": "Marvel",
   "version": "常态",
@@ -6518,7 +6427,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "19",
+  "rank": "23",
   "name": "海底狂魔 King Poseidon",
   "system": "变形金刚",
   "version": "水中部队 · 组合金刚·水中型",
@@ -6556,7 +6465,53 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "20",
+  "rank": "24",
+  "name": "擎天柱 Optimus Prime",
+  "system": "变形金刚",
+  "version": "汽车人 · 领袖·Matrix 持有者",
+  "ability": "汽车人最高领袖，持领导模块 Matrix，意志与战力兼具，多次力挽多元危机",
+  "peer": "对位 Megatron",
+  "note": "二次校准：原 3900 高于 Darkseid 2800、Sentry Void 2000，属机甲系越级压神系，违反跨体系铁律。按钢锁 280、钢铁侠峰值 120 反推定为 380（T5）：约钢铁侠峰值 3.2 倍、钢锁 1.36 倍，正史对常态超人 950/雷神 900 无胜算，对合体金刚（390–480）下风",
+  "av": "avatar/T4_Optimus-Prime.jpeg",
+  "ty": "toy/T4_2_擎天柱-Optimus-Prime-toy.jpeg",
+  "score": {
+   "pow": 54,
+   "spe": 54,
+   "dur": 54,
+   "enr": 54,
+   "int": 54,
+   "real": 68,
+   "total": 380,
+   "uncapped": false
+  },
+  "rels": [
+   "堕落金刚 Megatronus Prime"
+  ],
+  "missingRels": [],
+  "story": "汽车人 · 领袖·Matrix 持有者。汽车人最高领袖，持领导模块 Matrix，意志与战力兼具，多次力挽多元危机",
+  "comics": [
+   "变形金刚 G1 动画 / IDW 漫画原作"
+  ],
+  "films": [
+   "变形金刚 G1 动画",
+   "变形金刚真人电影系列"
+  ],
+  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=Optimus%20Prime",
+  "bio": "变形金刚体系，擎天柱 Optimus Prime（汽车人 · 领袖·Matrix 持有者）。汽车人最高领袖，持领导模块 Matrix，意志与战力兼具，多次力挽多元危机。在本榜中，对位 Megatron。",
+  "powers": [
+   "汽车人最高领袖",
+   "持领导模块 Matrix",
+   "意志与战力兼具",
+   "多次力挽多元危机"
+  ],
+  "moves": [
+   "能量斧/枪",
+   "领导模块"
+  ]
+ },
+ {
+  "tier": "T5",
+  "rank": "25",
   "name": "Stryfe",
   "system": "Marvel",
   "version": "常态",
@@ -6594,7 +6549,52 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "21",
+  "rank": "26",
+  "name": "威震天 Megatron",
+  "system": "变形金刚",
+  "version": "霸天虎 · 霸天虎领袖",
+  "ability": "霸天虎创立者与最高领袖，战争狂人，火力与战术顶尖，屡与擎天柱抗衡",
+  "peer": "对位 Optimus Prime",
+  "note": "二次校准：原 3000→360。与擎天柱常态 380 近身战同档偏下（正史多次平手，且多回合后落败），量级须与领袖同级而非高其上",
+  "av": "avatar/T4_3_威震天-Megatron.jpeg",
+  "ty": "toy/T4_3_威震天-Megatron-toy.jpeg",
+  "score": {
+   "pow": 54,
+   "spe": 54,
+   "dur": 54,
+   "enr": 54,
+   "int": 66,
+   "real": 54,
+   "total": 360,
+   "uncapped": false
+  },
+  "rels": [
+   "擎天柱 Optimus Prime"
+  ],
+  "missingRels": [],
+  "story": "霸天虎 · 霸天虎领袖。霸天虎创立者与最高领袖，战争狂人，火力与战术顶尖，屡与擎天柱抗衡",
+  "comics": [
+   "变形金刚 G1 动画 / IDW 漫画原作"
+  ],
+  "films": [
+   "变形金刚 G1 动画",
+   "变形金刚真人电影系列"
+  ],
+  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=Megatron",
+  "bio": "变形金刚体系，威震天 Megatron（霸天虎 · 霸天虎领袖）。霸天虎创立者与最高领袖，战争狂人，火力与战术顶尖，屡与擎天柱抗衡。在本榜中，对位 Optimus Prime。",
+  "powers": [
+   "霸天虎创立者与最高领袖",
+   "战争狂人",
+   "火力与战术顶尖",
+   "屡与擎天柱抗衡"
+  ],
+  "moves": [
+   "融合炮"
+  ]
+ },
+ {
+  "tier": "T5",
+  "rank": "27",
   "name": "Human Torch Johnny",
   "system": "Marvel",
   "version": "全开火焰",
@@ -6631,7 +6631,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "22",
+  "rank": "28",
   "name": "Ikaris",
   "system": "Marvel 永恒族",
   "version": "常态",
@@ -6670,7 +6670,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "23",
+  "rank": "29",
   "name": "Gilgamesh",
   "system": "Marvel 永恒族",
   "version": "常态",
@@ -6710,7 +6710,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "24",
+  "rank": "30",
   "name": "Iceman 全开",
   "system": "Marvel",
   "version": "Omega 全开",
@@ -6747,7 +6747,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "25",
+  "rank": "31",
   "name": "High Evolutionary 常态",
   "system": "Marvel",
   "version": "常态",
@@ -6784,7 +6784,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "26",
+  "rank": "32",
   "name": "Gojo Satoru 六眼全开",
   "system": "日漫(咒术回战)",
   "version": "六眼全开·领域全解",
@@ -6836,7 +6836,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "27",
+  "rank": "33",
   "name": "Ryomen Sukuna 真身·领域全解",
   "system": "日漫(咒术回战)",
   "version": "真身·领域全解",
@@ -6877,7 +6877,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "28",
+  "rank": "34",
   "name": "大筒木辉夜",
   "system": "日漫(Naruto)",
   "version": "始祖女神",
@@ -6917,7 +6917,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "29",
+  "rank": "35",
   "name": "钢锁 Grimlock",
   "system": "变形金刚",
   "version": "机器恐龙 · 恐龙首领",
@@ -6960,7 +6960,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "30",
+  "rank": "36",
   "name": "Doomsday",
   "system": "DC",
   "version": "常态",
@@ -7000,7 +7000,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "31",
+  "rank": "37",
   "name": "Shazam",
   "system": "DC",
   "version": "常态",
@@ -7040,7 +7040,50 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "32",
+  "rank": "38",
+  "name": "红蜘蛛 Starscream",
+  "system": "变形金刚",
+  "version": "霸天虎 · 空战指挥官",
+  "ability": "霸天虎空战指挥官，变形成战斗机，野心勃勃，超音速空战强者",
+  "peer": "",
+  "note": "二次校准：原 14（低于石头人 73 五倍）属严重错档，与\"空战指挥官、多次与擎天柱缠斗\"的正史对位冲突。定为 240（T5）：低于钢锁 280，约为擎天柱 380 的 63%，正史单挑领袖必败但可支撑多回合",
+  "av": "avatar/T6_6_红蜘蛛-Starscream.jpeg",
+  "ty": "toy/T6_6_红蜘蛛-Starscream-toy.jpeg",
+  "score": {
+   "pow": 34,
+   "spe": 52,
+   "dur": 32,
+   "enr": 34,
+   "int": 40,
+   "real": 30,
+   "total": 240,
+   "uncapped": false
+  },
+  "rels": [],
+  "missingRels": [],
+  "story": "霸天虎 · 空战指挥官。霸天虎空战指挥官，变形成战斗机，野心勃勃，超音速空战强者",
+  "comics": [
+   "变形金刚 G1 动画 / IDW 漫画原作"
+  ],
+  "films": [
+   "变形金刚 G1 动画",
+   "变形金刚真人电影系列"
+  ],
+  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=Starscream",
+  "bio": "变形金刚体系，红蜘蛛 Starscream（霸天虎 · 空战指挥官）。霸天虎空战指挥官，变形成战斗机，野心勃勃，超音速空战强者。",
+  "powers": [
+   "霸天虎空战指挥官",
+   "变形成战斗机",
+   "野心勃勃",
+   "超音速空战强者"
+  ],
+  "moves": [
+   "变形飞行·导弹"
+  ]
+ },
+ {
+  "tier": "T5",
+  "rank": "39",
   "name": "MUI Goku",
   "system": "日漫(龙珠超)",
   "version": "自在极意",
@@ -7082,7 +7125,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "33",
+  "rank": "40",
   "name": "Gojo Satoru",
   "system": "日漫(咒术回战)",
   "version": "巅峰",
@@ -7134,7 +7177,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "34",
+  "rank": "41",
   "name": "Ryomen Sukuna 宿傩",
   "system": "日漫(咒术回战)",
   "version": "咒王",
@@ -7175,7 +7218,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "35",
+  "rank": "42",
   "name": "Vegeta ego",
   "system": "日漫(龙珠超)",
   "version": "自我极意",
@@ -7216,7 +7259,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "36",
+  "rank": "43",
   "name": "Monkey D. Luffy Gear 5",
   "aka": [
    "路飞",
@@ -7263,7 +7306,50 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "37",
+  "rank": "44",
+  "name": "声波 Soundwave",
+  "system": "变形金刚",
+  "version": "霸天虎 · 情报官",
+  "ability": "霸天虎情报官，磁带军团持有者，通讯与监听核心，沉稳可靠的战力",
+  "peer": "",
+  "note": "二次校准：原 10→215。情报战+耐久见长、正面硬实力略逊红蜘蛛，与红蜘蛛 240 同段略下",
+  "av": "avatar/T6_7_声波-Soundwave.jpeg",
+  "ty": "toy/T6_7_声波-Soundwave-toy.jpeg",
+  "score": {
+   "pow": 30,
+   "spe": 30,
+   "dur": 40,
+   "enr": 36,
+   "int": 40,
+   "real": 28,
+   "total": 215,
+   "uncapped": false
+  },
+  "rels": [],
+  "missingRels": [],
+  "story": "霸天虎 · 情报官。霸天虎情报官，磁带军团持有者，通讯与监听核心，沉稳可靠的战力",
+  "comics": [
+   "变形金刚 G1 动画 / IDW 漫画原作"
+  ],
+  "films": [
+   "变形金刚 G1 动画",
+   "变形金刚真人电影系列"
+  ],
+  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=Soundwave",
+  "bio": "变形金刚体系，声波 Soundwave（霸天虎 · 情报官）。霸天虎情报官，磁带军团持有者，通讯与监听核心，沉稳可靠的战力。",
+  "powers": [
+   "霸天虎情报官",
+   "磁带军团持有者",
+   "通讯与监听核心",
+   "沉稳可靠的战力"
+  ],
+  "moves": [
+   "磁带军团·音波"
+  ]
+ },
+ {
+  "tier": "T5",
+  "rank": "45",
   "name": "Naruto/Sasuke 峰值",
   "system": "日漫(Naruto)",
   "version": "终局",
@@ -7303,7 +7389,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "38",
+  "rank": "46",
   "name": "Gon Freecss",
   "aka": [
    "小杰",
@@ -7353,7 +7439,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "39",
+  "rank": "47",
   "name": "Ichigo 终解",
   "system": "日漫(Bleach)",
   "version": "终态",
@@ -7393,7 +7479,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "40",
+  "rank": "48",
   "name": "Wonder of U 透龙",
   "system": "日漫(JoJo)",
   "version": "替身常态",
@@ -7433,7 +7519,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "41",
+  "rank": "49",
   "name": "Weather Report",
   "system": "日漫(JoJo)",
   "version": "替身常态",
@@ -7472,7 +7558,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "42",
+  "rank": "50",
   "name": "猪八戒",
   "system": "中国神话(西游)",
   "version": "常态",
@@ -7512,7 +7598,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "43",
+  "rank": "51",
   "name": "Killer Queen / BtD",
   "system": "日漫(JoJo)",
   "version": "Kira 态",
@@ -7552,7 +7638,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "44",
+  "rank": "52",
   "name": "沙僧",
   "system": "中国神话(西游)",
   "version": "常态",
@@ -7592,7 +7678,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "45",
+  "rank": "53",
   "name": "King Crimson Diavolo",
   "system": "日漫(JoJo)",
   "version": "替身常态",
@@ -7632,7 +7718,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "46",
+  "rank": "54",
   "name": "钢铁侠 Tony Stark 峰值",
   "system": "Marvel",
   "version": "巅峰·纳米战甲",
@@ -7680,7 +7766,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "47",
+  "rank": "55",
   "name": "反浩克装甲 Hulkbuster",
   "system": "Marvel",
   "version": "重装·反浩克机甲",
@@ -7725,7 +7811,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "48",
+  "rank": "56",
   "name": "满大人 Mandarin（漫画峰值）",
   "system": "Marvel",
   "version": "反派·十环秘术",
@@ -7767,7 +7853,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T5",
-  "rank": "49",
+  "rank": "57",
   "name": "非凡龙 Fin Fang Foom",
   "system": "Marvel",
   "version": "巨型龙族·外星",
@@ -9975,49 +10061,6 @@ const RANK_DATA=[
  {
   "tier": "T6",
   "rank": "57",
-  "name": "红蜘蛛 Starscream",
-  "system": "变形金刚",
-  "version": "霸天虎 · 空战指挥官",
-  "ability": "霸天虎空战指挥官，变形成战斗机，野心勃勃，超音速空战强者",
-  "peer": "",
-  "note": "",
-  "av": "avatar/T6_6_红蜘蛛-Starscream.jpeg",
-  "ty": "toy/T6_6_红蜘蛛-Starscream-toy.jpeg",
-  "score": {
-   "pow": 30,
-   "spe": 40,
-   "dur": 30,
-   "enr": 30,
-   "int": 30,
-   "real": 30,
-   "total": 14,
-   "uncapped": false
-  },
-  "rels": [],
-  "missingRels": [],
-  "story": "霸天虎 · 空战指挥官。霸天虎空战指挥官，变形成战斗机，野心勃勃，超音速空战强者",
-  "comics": [
-   "变形金刚 G1 动画 / IDW 漫画原作"
-  ],
-  "films": [
-   "变形金刚 G1 动画",
-   "变形金刚真人电影系列"
-  ],
-  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=Starscream",
-  "bio": "变形金刚体系，红蜘蛛 Starscream（霸天虎 · 空战指挥官）。霸天虎空战指挥官，变形成战斗机，野心勃勃，超音速空战强者。",
-  "powers": [
-   "霸天虎空战指挥官",
-   "变形成战斗机",
-   "野心勃勃",
-   "超音速空战强者"
-  ],
-  "moves": [
-   "变形飞行·导弹"
-  ]
- },
- {
-  "tier": "T6",
-  "rank": "58",
   "name": "战争机器 War Machine（Rhodey）",
   "system": "Marvel",
   "version": "重火力军用装甲",
@@ -10062,7 +10105,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "59",
+  "rank": "58",
   "name": "杰诺斯 Genos",
   "system": "日漫(一拳超人)",
   "version": "改造人·生化机械身躯",
@@ -10109,7 +10152,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "60",
+  "rank": "59",
   "name": "救援装甲 Rescue（Pepper Potts）",
   "system": "Marvel",
   "version": "救援型装甲",
@@ -10153,7 +10196,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "61",
+  "rank": "60",
   "name": "铁心 Ironheart（Riri Williams）",
   "system": "Marvel",
   "version": "二代钢铁侠",
@@ -10197,7 +10240,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "62",
+  "rank": "61",
   "name": "铁霸王 Iron Monger（Obadiah Stane）",
   "system": "Marvel",
   "version": "初代反派装甲",
@@ -10240,7 +10283,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "63",
+  "rank": "62",
   "name": "钢铁爱国者 Iron Patriot（Norman Osborn）",
   "system": "Marvel",
   "version": "美队配色重型装甲",
@@ -10283,7 +10326,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "64",
+  "rank": "63",
   "name": "绯红机甲 Crimson Dynamo",
   "system": "Marvel",
   "version": "苏联能量装甲",
@@ -10324,7 +10367,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "65",
+  "rank": "64",
   "name": "钛甲人 Titanium Man",
   "system": "Marvel",
   "version": "苏联重装装甲",
@@ -10365,7 +10408,7 @@ const RANK_DATA=[
  },
  {
   "tier": "T6",
-  "rank": "66",
+  "rank": "65",
   "name": "天庭天兵头领",
   "system": "中国神话",
   "version": "常规",
@@ -10398,49 +10441,6 @@ const RANK_DATA=[
   ],
   "moves": [
    "天兵兵器"
-  ]
- },
- {
-  "tier": "T6",
-  "rank": "67",
-  "name": "声波 Soundwave",
-  "system": "变形金刚",
-  "version": "霸天虎 · 情报官",
-  "ability": "霸天虎情报官，磁带军团持有者，通讯与监听核心，沉稳可靠的战力",
-  "peer": "",
-  "note": "",
-  "av": "avatar/T6_7_声波-Soundwave.jpeg",
-  "ty": "toy/T6_7_声波-Soundwave-toy.jpeg",
-  "score": {
-   "pow": 26,
-   "spe": 24,
-   "dur": 26,
-   "enr": 28,
-   "int": 30,
-   "real": 22,
-   "total": 10,
-   "uncapped": false
-  },
-  "rels": [],
-  "missingRels": [],
-  "story": "霸天虎 · 情报官。霸天虎情报官，磁带军团持有者，通讯与监听核心，沉稳可靠的战力",
-  "comics": [
-   "变形金刚 G1 动画 / IDW 漫画原作"
-  ],
-  "films": [
-   "变形金刚 G1 动画",
-   "变形金刚真人电影系列"
-  ],
-  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=Soundwave",
-  "bio": "变形金刚体系，声波 Soundwave（霸天虎 · 情报官）。霸天虎情报官，磁带军团持有者，通讯与监听核心，沉稳可靠的战力。",
-  "powers": [
-   "霸天虎情报官",
-   "磁带军团持有者",
-   "通讯与监听核心",
-   "沉稳可靠的战力"
-  ],
-  "moves": [
-   "磁带军团·音波"
   ]
  },
  {

@@ -8,7 +8,7 @@ const count = document.getElementById('count');
 const modal = document.getElementById('modal');
 const modalBody = document.getElementById('modalBody');
 const toast = document.getElementById('toast');
-const VERSION = 'v1.8.21';
+const VERSION = 'v1.8.22';
 const homeBtn = document.getElementById('homeBtn');
 const backTop = document.getElementById('backTop');
 
@@ -425,7 +425,7 @@ function fmtPower(r){const sc=r.score||r;return sc.uncapped?'∞':'×'+Number(sc
 function fmtAxis(v){return v==null?'–':Number(v).toFixed(1);}
 let HIDDEN = loadHidden();
 function isHidden(name){ return HIDDEN.includes(name); }
-function bust(src){return src?src+(src.includes('?')?'&':'?')+'v=20261229y':src;}
+function bust(src){return src?src+(src.includes('?')?'&':'?')+'v=20261229z':src;}
 function avatarHtml(r, cls){
   const src=bust(r.av||'');
   const eager=/cmp-av|modal-av/.test(cls);
@@ -1583,6 +1583,81 @@ function kwRx(b){
   return b._rx;
 }
 
+const BOARD_SCENE = {
+  support: {
+    zh: { scene: '队友被集火倒地、或被规则/概念直接抹除，必须当场救回', verb: '当场把人救回、把状态倒回', win: '能否在倒地瞬间把战局拉回来' },
+    en: { scene: 'an ally is focused down or erased by a rule effect and must be saved on the spot', verb: 'pull the ally back and rewind the state', win: 'whether the collapse can be reversed on the spot' }
+  },
+  control: {
+    zh: { scene: '对手先手展开领域/规则结界，我方必须在数秒内破局', verb: '直接压掉或改写对方的规则层', win: '能否剥夺对方的先手优势' },
+    en: { scene: 'the opponent opens a domain/rule field first and must be broken within seconds', verb: 'override or rewrite the rule layer', win: 'whether the first-move advantage can be stripped' }
+  },
+  burst: {
+    zh: { scene: '对上高耐久目标，需要在一轮内打出决定性伤害', verb: '一轮把全部输出倾泻出去', win: '能否一轮破防' },
+    en: { scene: 'facing a high-durability target that must be broken within one exchange', verb: 'dump the full output in one exchange', win: 'whether the guard breaks in one round' }
+  },
+  speed: {
+    zh: { scene: '遭遇战开局抢先后手', verb: '抢先落位、先手出招', win: '能否抢到先手' },
+    en: { scene: 'an encounter opening where initiative decides the exchange', verb: 'take position and strike first', win: 'whether initiative is seized' }
+  },
+  tank: {
+    zh: { scene: '被对方全力一击加持续消耗围攻', verb: '硬扛并维持战力', win: '能否扛过对方第一轮峰值' },
+    en: { scene: 'eating a full-power opener plus sustained pressure', verb: 'absorb it and keep fighting', win: 'whether the first peak can be survived' }
+  },
+  tactics: {
+    zh: { scene: '情报不全、对方还藏有未知底牌的遭遇战', verb: '用有限情报推演底牌并布阵', win: '能否算到对方后手' },
+    en: { scene: 'an encounter with incomplete intel and an unknown trump card', verb: 'deduce the hidden card from partial intel and set the plan', win: 'whether the opponent\'s follow-up is anticipated' }
+  },
+  army: {
+    zh: { scene: '军团级会战，需要同时调度兵力与阵线', verb: '调动麾下兵力与阵型', win: '能否压住整条阵线' },
+    en: { scene: 'a legion-scale battle needing simultaneous troop and line management', verb: 'move troops and formations', win: 'whether the whole line can be held' }
+  }
+};
+
+function actsOf(r, n){
+  const out = (r.powers || []).map(x=>String(x).replace(/\s+/g, ' ').trim()).filter(Boolean);
+  const ab = String(r.power || r.ability || '').split(/[、,，;；]/).map(x=>x.trim()).filter(Boolean);
+  const all = out.concat(ab).filter((x, i, a)=>a.indexOf(x) === i);
+  return all.slice(0, n || 2);
+}
+
+function shortAct(x, cap){
+  const c = cap || 14;
+  return x.length > c ? x.slice(0, c) : x;
+}
+
+function boardScenario(b, r, list, idx){
+  const sc = (BOARD_SCENE[b.key] || BOARD_SCENE.support)[lang === 'en' ? 'en' : 'zh'];
+  const me = actsOf(r, 2);
+  const prev = idx > 0 ? list[idx - 1] : null;
+  const next = idx < list.length - 1 ? list[idx + 1] : null;
+  const L = AXIS_LABEL[lang] || AXIS_LABEL.zh;
+  const pick = (o, k)=>{
+    const a = actsOf(o, 2);
+    return a[k] ? shortAct(a[k]) : '—';
+  };
+  const one = (o, axisK, ahead)=>{
+    const ov = Number(o.score[b.axis]).toFixed(1), mv = Number(r.score[b.axis]).toFixed(1);
+    const other = Number(o.score[axisK]).toFixed(1), mine = Number(r.score[axisK]).toFixed(1);
+    if (lang === 'en'){
+      return '【vs ' + dispName(o) + '（' + o.tier + ' #' + o.rank + '）】Scenario: ' + sc.scene + '. '
+        + dispName(r) + ' opens with「' + shortAct(me[0] || '—') + '」' + (me[1] ? ' and follows with「' + shortAct(me[1]) + '」' : '') + ', '
+        + dispName(o) + ' can only answer with「' + pick(o, 0) + '」' + (actsOf(o, 2)[1] ? ' /「' + pick(o, 1) + '」' : '') + '. '
+        + 'So the test「' + sc.win + '」is met by ' + (ahead ? dispName(r) : dispName(o)) + ' — that is what the ' + L[b.axis] + ' gap (' + mv + ' vs ' + ov + ') is measuring.';
+    }
+    return '【对位 ' + dispName(o) + '（' + o.tier + ' #' + o.rank + '）】场景：' + sc.scene + '。'
+      + dispName(r) + '一方的解法是用「' + shortAct(me[0] || '—') + '」' + (me[1] ? '，接「' + shortAct(me[1]) + '」补位' : '') + '；'
+      + dispName(o) + '能拿出的是「' + pick(o, 0) + '」' + (actsOf(o, 2)[1] ? '、「' + pick(o, 1) + '」' : '') + '。'
+      + '按设定对位，「' + sc.win + '」这一关由 ' + (ahead ? dispName(r) : dispName(o)) + ' 解决，'
+      + '这正是 ' + L[b.axis] + ' ' + mv + ' vs ' + ov + ' 的实质差（对方在该维之外的手段仅为「' + pick(o, 0) + '」，覆盖不到该场景）。';
+  };
+  const segs = [];
+  if (prev) segs.push(one(prev.r, prev.r.score[b.axis] >= r.score[b.axis] ? b.axis : (b.second || b.axis), false));
+  if (next) segs.push(one(next.r, next.r.score[b.axis] >= r.score[b.axis] ? b.axis : (b.second || b.axis), true));
+  if (!segs.length) segs.push(lang === 'en' ? 'Single-entry board, no adjacent pairing to simulate.' : '本榜仅一条，无可对位推演。');
+  return segs.join(' ');
+}
+
 function boardScore(b, r){
   const s = r.score;
   if (b.key === 'army'){
@@ -1740,6 +1815,7 @@ function openBoards(key){
       '</div>' +
       '<div class="bi-row"><b>' + (lang === 'en' ? 'Specialty' : '专项能力') + '：</b>' + esc(boardCapability(b, r)) + '</div>' +
       '<div class="bi-row"><b>' + (lang === 'en' ? 'Why this rank' : '排名理由') + '：</b>' + esc(boardReason(b, r, list, i)) + '</div>' +
+      '<div class="bi-row"><b>' + (lang === 'en' ? 'Simulation' : '推演举例') + '：</b>' + esc(boardScenario(b, r, list, i)) + '</div>' +
     '</div>';
   }).join('');
   modalBody.innerHTML = '<h2 class="modal-h">' + (lang === 'en' ? 'Specialty Boards' : '专项榜') + '</h2>' +

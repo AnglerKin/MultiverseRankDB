@@ -8,7 +8,7 @@ const count = document.getElementById('count');
 const modal = document.getElementById('modal');
 const modalBody = document.getElementById('modalBody');
 const toast = document.getElementById('toast');
-const VERSION = 'v1.8.23';
+const VERSION = 'v1.8.24';
 const homeBtn = document.getElementById('homeBtn');
 const backTop = document.getElementById('backTop');
 
@@ -425,7 +425,7 @@ function fmtPower(r){const sc=r.score||r;return sc.uncapped?'∞':'×'+Number(sc
 function fmtAxis(v){return v==null?'–':Number(v).toFixed(1);}
 let HIDDEN = loadHidden();
 function isHidden(name){ return HIDDEN.includes(name); }
-function bust(src){return src?src+(src.includes('?')?'&':'?')+'v=20261229za':src;}
+function bust(src){return src?src+(src.includes('?')?'&':'?')+'v=20261229zb':src;}
 function avatarHtml(r, cls){
   const src=bust(r.av||'');
   const eager=/cmp-av|modal-av/.test(cls);
@@ -1662,7 +1662,7 @@ function boardScenario(b, r, list, idx){
   return segs.join(' ');
 }
 
-function boardScore(b, r){function boardScore(b, r){
+function boardScore(b, r){
   const s = r.score;
   if (b.key === 'army'){
     const has = !!(kwRx(b) && kwRx(b).test((r.name||'') + (r.ability||'') + (r.note||'') + ((r.powers||[]).join(''))));

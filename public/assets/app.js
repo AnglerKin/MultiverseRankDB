@@ -8,7 +8,7 @@ const count = document.getElementById('count');
 const modal = document.getElementById('modal');
 const modalBody = document.getElementById('modalBody');
 const toast = document.getElementById('toast');
-const VERSION = 'v1.8.17';
+const VERSION = 'v1.8.18';
 const homeBtn = document.getElementById('homeBtn');
 const backTop = document.getElementById('backTop');
 
@@ -425,7 +425,7 @@ function fmtPower(r){const sc=r.score||r;return sc.uncapped?'∞':'×'+Number(sc
 function fmtAxis(v){return v==null?'–':Number(v).toFixed(1);}
 let HIDDEN = loadHidden();
 function isHidden(name){ return HIDDEN.includes(name); }
-function bust(src){return src?src+(src.includes('?')?'&':'?')+'v=20261229u':src;}
+function bust(src){return src?src+(src.includes('?')?'&':'?')+'v=20261229v':src;}
 function avatarHtml(r, cls){
   const src=bust(r.av||'');
   const eager=/cmp-av|modal-av/.test(cls);
@@ -1608,36 +1608,84 @@ function boardCapability(b, r){
   return head + (second ? (lang === 'en' ? '，' : '，') + second : '') + tail;
 }
 
+function contribOf(b, r, k){
+  if (b.key === 'army') return k === 'int' ? (r._army ? r.score.int * 1.2 : r.score.int * 0.5) : 0;
+  if (k === b.axis) return r.score[k] * b.w[0];
+  if (b.second && k === b.second) return r.score[k] * b.w[1];
+  return 0;
+}
+
+function digestOf(r, n){
+  const pool = [].concat(r.powers || [], [r.ability || '', r.version || '']);
+  const t = (pool.filter(Boolean)[0] || '').toString().replace(/\s+/g, ' ').trim();
+  if (!t) return '—';
+  const cap = n || 34;
+  return t.length > cap ? t.slice(0, cap) + '…' : t;
+}
+
+// 找出双方加权贡献差最大的两个维度（一正一负），用于解释名次差从哪来
+function decideAxes(b, me, other){
+  const keys = b.second ? [b.axis, b.second] : (b.key === 'army' ? ['int'] : [b.axis]);
+  const rows = keys.map(k=>({ k: k, d: contribOf(b, me, k) - contribOf(b, other, k) }));
+  rows.sort((x, y)=>Math.abs(y.d) - Math.abs(x.d));
+  return rows;
+}
+
+function compareWith(b, me, other, idxGap, ahead, L, l){
+  const rows = decideAxes(b, me, other);
+  const main = rows[0];
+  const other_ = rows.length > 1 ? rows.find(x=>x !== main) : null;
+  const meV = Number(me.score[main.k]).toFixed(1), otV = Number(other.score[main.k]).toFixed(1);
+  const who = dispName(other) + '（' + other.tier + ' #' + other.rank + '）';
+  const gapv = (ahead ? (me._v - other._v) : (other._v - me._v)).toFixed(1);
+  let t = '';
+  if (l === 'en'){
+    t = (ahead ? 'Ahead of ' : 'Behind ') + who + ' by ' + gapv + ': the margin comes mainly from ' + L[main.k] +
+      ' (' + meV + ' vs ' + otV + ', weighted gap ' + Math.abs(main.d).toFixed(1) + '). ' + dispName(me) + ' reads as「' + digestOf(me) + '」, ' +
+      dispName(other) + ' as「' + digestOf(other) + '」, so on this board the ' + L[main.k] + ' axis goes ' + (main.d > 0 ? 'to ' + dispName(me) : 'to ' + dispName(other)) + '.';
+    if (other_) t += ' On ' + L[other_.k] + ' the reverse (' + Number(me.score[other_.k]).toFixed(1) + ' vs ' + Number(other.score[other_.k]).toFixed(1) + '), worth only ' + Math.abs(other_.d).toFixed(1) + ' weighted — not enough to flip the order.';
+  } else {
+    t = (ahead ? '领先' : '落后') + who + ' ' + gapv + ' 分：差值主要落在' + L[main.k] + '（' + meV + ' vs ' + otV + '，加权差 ' + Math.abs(main.d).toFixed(1) + '），' +
+      '本角色设定「' + digestOf(me) + '」，对方设定「' + digestOf(other) + '」，在该榜的' + L[main.k] + '维度上' + (main.d > 0 ? '本角色占优' : '对方占优') + '；';
+    if (other_) t += '反向看' + L[other_.k] + '（' + Number(me.score[other_.k]).toFixed(1) + ' vs ' + Number(other.score[other_.k]).toFixed(1) + '）本角色' +
+      (other_.d > 0 ? '更强' : '偏弱') + '，但加权仅 ' + Math.abs(other_.d).toFixed(1) + '，不足以' + (ahead ? '被翻位' : '反超') + '。';
+  }
+  return t;
+}
+
 function boardReason(b, r, list, idx){
-  const s = r.score, L = AXIS_LABEL[lang] || AXIS_LABEL.zh;
+  const s = r.score, L = AXIS_LABEL[lang] || AXIS_LABEL.zh, l = lang === 'en' ? 'en' : 'zh';
   const kv = (k)=>Number(s[k]).toFixed(1);
+  r._v = list[idx].v;
+  r._army = !!list[idx].army;
   let formula;
   if (b.key === 'army'){
-    const has = list[idx].army;
-    formula = lang === 'en'
-      ? 'int ' + kv('int') + (has ? ' x1.2' : ' x0.5') + ' = ' + list[idx].v.toFixed(1)
-      : '技巧 ' + kv('int') + (has ? ' ×1.2（有军势/种族关键词）' : ' ×0.5（无军势，按个人统率计）') + ' = ' + list[idx].v.toFixed(1);
+    formula = l === 'en'
+      ? 'int ' + kv('int') + (r._army ? ' x1.2' : ' x0.5') + ' = ' + r._v.toFixed(1)
+      : '技巧 ' + kv('int') + (r._army ? ' ×1.2（设定含军团/种族/势力）' : ' ×0.5（无军势，只算个人统率）') + ' = ' + r._v.toFixed(1);
   } else if (b.key === 'speed' || b.key === 'tank' || b.key === 'tactics'){
-    formula = L[b.axis] + ' ' + kv(b.axis) + ' = ' + list[idx].v.toFixed(1);
+    formula = L[b.axis] + ' ' + kv(b.axis) + ' = ' + r._v.toFixed(1);
   } else {
-    formula = L[b.axis] + ' ' + kv(b.axis) + '×' + b.w[0] + ' + ' + L[b.second] + ' ' + kv(b.second) + '×' + b.w[1] + ' = ' + list[idx].v.toFixed(1);
+    formula = L[b.axis] + ' ' + kv(b.axis) + '×' + b.w[0] + ' + ' + L[b.second] + ' ' + kv(b.second) + '×' + b.w[1] + ' = ' + r._v.toFixed(1);
   }
   const prev = idx > 0 ? list[idx - 1] : null;
   const next = idx < list.length - 1 ? list[idx + 1] : null;
-  const gapTxt = [];
-  if (prev) gapTxt.push((lang === 'en' ? 'behind #' + idx + ' (' + dispName(prev.r) + ') by ' + (prev.v - list[idx].v).toFixed(1)
-    : '落后上一名 ' + prev.r.name + ' ' + (prev.v - list[idx].v).toFixed(1) + ' 分'));
-  if (next) gapTxt.push((lang === 'en' ? 'ahead of #' + (idx + 2) + ' (' + dispName(next.r) + ') by ' + (list[idx].v - next.v).toFixed(1)
-    : '领先下一名 ' + next.r.name + ' ' + (list[idx].v - next.v).toFixed(1) + ' 分'));
-  // 该维在榜内的相对位置说明
+  if (prev) prev.r._v = prev.v;
+  if (next) next.r._v = next.v;
+
+  const parts = [];
+  parts.push((l === 'en' ? 'Formula: ' : '算式：') + formula);
+  if (prev) parts.push(compareWith(b, r, prev.r, idx, false, L, l));
+  else parts.push(l === 'en' ? 'Rank 1 of this board — nobody above to compare with.' : '本榜第 1 名，上方无对位者，理由即算式本身与下方比较。');
+  if (next) parts.push(compareWith(b, r, next.r, idx, true, L, l));
+  else parts.push(l === 'en' ? 'Tail of the top-12 list, nobody below cut in.' : '位于本榜第 12 位，后方无入选者可比。');
+
   const axisOnly = RANK_DATA.filter(x=>x && x.score && !isHidden(x.name)).map(x=>x.score[b.axis]);
   const top = Math.max.apply(null, axisOnly);
-  const near = r.score[b.axis] >= top - 3;
-  const extra = near ? (lang === 'en' ? '；axis value is at the top of the table' : '；该主导维度已接近全表上限') : '';
-  const overallTxt = lang === 'en'
-    ? '；overall rank ' + r.tier + ' #' + r.rank + ' (' + fmtPower(r) + ')'
-    : '；综合位次 ' + r.tier + ' #' + r.rank + '（' + fmtPower(r) + '）';
-  return (lang === 'en' ? 'Formula: ' : '算式：') + formula + '。' + gapTxt.join((lang === 'en' ? '；' : '；')) + overallTxt + extra;
+  if (r.score[b.axis] >= top - 3) parts.push(l === 'en' ? 'Its primary axis is within 3 points of the table maximum.' : '该主导维度距全表上限不足 3 分。');
+  parts.push(l === 'en' ? 'Overall rank ' + r.tier + ' #' + r.rank + ' (' + fmtPower(r) + ').'
+    : '综合位次 ' + r.tier + ' #' + r.rank + '（' + fmtPower(r) + '）。');
+  return parts.join(' ');
 }
 
 function boardHit(b, r){

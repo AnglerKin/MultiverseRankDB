@@ -156,17 +156,25 @@ export default async function handler(req, res){
       const r = await callGroq(prompt, key, model);
       const parsed = parseItems(r.text);
       if (!parsed) { errs.push(model + ':parse_failed'); continue; }
+      const norm = v => String(v || '').toLowerCase().replace(/[\s\u3000·・,，、（）()\[\]【】"'“”‘’:\-—_.]+/g, '');
       const byName = new Map();
-      parsed.forEach(x => { if (x && x.name) byName.set(String(x.name).trim(), x); });
-      const out = items.map(it => {
-        const hit = byName.get(String(it.name).trim()) || {};
-        return {
-          name: it.name,
-          capability: String(hit.capability || '').trim(),
-          reason: String(hit.reason || '').trim(),
-          sim: String(hit.sim || '').trim()
-        };
-      }).filter(x => x.capability || x.reason);
+      parsed.forEach(x => { if (x && x.name) byName.set(norm(x.name), x); });
+      const out = [];
+      items.forEach((it, i) => {
+        let hit = byName.get(norm(it.name));
+        if (!hit && parsed[i] && parsed.length === items.length) hit = parsed[i]; // 位置兜底
+        if (!hit) {
+          const k = norm(it.name).slice(0, 4);
+          const cand = parsed.find(x => x && x.name && (norm(x.name).indexOf(k) >= 0 || k.indexOf(norm(x.name).slice(0, 4)) >= 0));
+          hit = cand || null;
+        }
+        if (!hit) return;
+        const capability = String(hit.capability || hit.specialty || '').trim();
+        const reason = String(hit.reason || hit.why || '').trim();
+        const sim = String(hit.sim || hit.simulation || hit.example || '').trim();
+        if (!capability && !reason) return;
+        out.push({ name: it.name, capability: capability, reason: reason, sim: sim });
+      });
       if (!out.length) { errs.push(model + ':empty_mapped'); continue; }
       return res.end(JSON.stringify({ items: out, model: r.model, quota: r.quota }));
     } catch (e) {

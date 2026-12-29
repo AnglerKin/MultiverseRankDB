@@ -8,7 +8,7 @@ const count = document.getElementById('count');
 const modal = document.getElementById('modal');
 const modalBody = document.getElementById('modalBody');
 const toast = document.getElementById('toast');
-const VERSION = 'v1.8.20';
+const VERSION = 'v1.8.21';
 const homeBtn = document.getElementById('homeBtn');
 const backTop = document.getElementById('backTop');
 
@@ -425,7 +425,7 @@ function fmtPower(r){const sc=r.score||r;return sc.uncapped?'∞':'×'+Number(sc
 function fmtAxis(v){return v==null?'–':Number(v).toFixed(1);}
 let HIDDEN = loadHidden();
 function isHidden(name){ return HIDDEN.includes(name); }
-function bust(src){return src?src+(src.includes('?')?'&':'?')+'v=20261229x':src;}
+function bust(src){return src?src+(src.includes('?')?'&':'?')+'v=20261229y':src;}
 function avatarHtml(r, cls){
   const src=bust(r.av||'');
   const eager=/cmp-av|modal-av/.test(cls);
@@ -1681,8 +1681,8 @@ function boardReason(b, r, list, idx){
   }
   const prev = idx > 0 ? list[idx - 1] : null;
   const next = idx < list.length - 1 ? list[idx + 1] : null;
-  if (prev) prev.r._v = prev.v;
-  if (next) next.r._v = next.v;
+  if (prev) { prev.r._v = prev.v; prev.r._army = !!prev.army; }
+  if (next) { next.r._v = next.v; next.r._army = !!next.army; }
 
   const parts = [];
   parts.push((l === 'en' ? 'Formula: ' : '算式：') + formula);

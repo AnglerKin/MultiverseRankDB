@@ -8,7 +8,7 @@ const count = document.getElementById('count');
 const modal = document.getElementById('modal');
 const modalBody = document.getElementById('modalBody');
 const toast = document.getElementById('toast');
-const VERSION = 'v1.8.24';
+const VERSION = 'v1.8.25';
 const homeBtn = document.getElementById('homeBtn');
 const backTop = document.getElementById('backTop');
 
@@ -425,7 +425,7 @@ function fmtPower(r){const sc=r.score||r;return sc.uncapped?'∞':'×'+Number(sc
 function fmtAxis(v){return v==null?'–':Number(v).toFixed(1);}
 let HIDDEN = loadHidden();
 function isHidden(name){ return HIDDEN.includes(name); }
-function bust(src){return src?src+(src.includes('?')?'&':'?')+'v=20261229zb':src;}
+function bust(src){return src?src+(src.includes('?')?'&':'?')+'v=20261229zc':src;}
 function avatarHtml(r, cls){
   const src=bust(r.av||'');
   const eager=/cmp-av|modal-av/.test(cls);
@@ -1644,15 +1644,18 @@ function boardScenario(b, r, list, idx){
     const who = dispName(o) + '（' + o.tier + ' #' + o.rank + '）';
     if (en){
       return '【vs ' + who + '】Scenario: ' + sc.scene + '. Step 1 — ' + dispName(r) + ' uses 「' + A + '」' + (B ? ', step 2 — 「' + B + '」 to close it out' : ' (single layer)') + '; ' + dispName(o) + ' answers with 「' + U + '」' + (V ? ' / 「' + V + '」' : '') + '. '
-        + (winMe ? dispName(r) + ' holds two layers and covers「' + sc.win + '」; ' + dispName(o) + ' stays on one layer, so the exchange goes to ' + dispName(r) + '.'
-                 : dispName(o) + ' finishes with 「' + U + '」+「' + V + '」and covers「' + sc.win + '」; ' + dispName(r) + ' only reaches 「' + A + '」, the closing step is missing, so the exchange goes to ' + dispName(o) + '.')
+        + (winMe ? dispName(r) + ' keeps a two-step chain that lands on「' + sc.win + '」; ' + dispName(o) + ' stays on 「' + U + '」, so the exchange goes to ' + dispName(r) + '.'
+                 : dispName(o) + ' closes it with 「' + U + '」→「' + V + '」and covers「' + sc.win + '」; ' + dispName(r) + ' also has 「' + A + '」→「' + B + '」 but both sit on the weaker side of ' + L[main.k] + ' (' + mv + ' vs ' + ov + '), never reaching the 「' + V + '」 layer, so the exchange goes to ' + dispName(o) + '.')
         + ' This is what ' + L[main.k] + ' ' + mv + ' vs ' + ov + ' (weighted gap ' + dd + ') measures.';
     }
-    return '【对位 ' + who + '】场景：' + sc.scene + '。第一步 ' + dispName(r) + ' 用「' + A + '」' + (B ? '，第二步接「' + B + '」收尾' : '（只有单层手段）') + '；'
-      + dispName(o) + ' 的应对是「' + U + '」' + (V ? '，再接「' + V + '」' : '') + '。'
+    const nm = (x)=>String(dispName(x)).trim();
+    return '【对位 ' + nm(o) + '（' + o.tier + ' #' + o.rank + '）】场景：' + sc.scene + '。第一步 ' + nm(r) + ' 用「' + A + '」'
+      + (B ? '，第二步接「' + B + '」' : '（只有单层手段）') + '；' + nm(o) + ' 的应对是「' + U + '」' + (V ? '，再接「' + V + '」' : '') + '。'
       + (winMe
-        ? '两步合起来，' + dispName(r) + ' 能覆盖「' + sc.win + '」；' + dispName(o) + ' 停在「' + U + '」这一层' + (V ? '（另一层「' + V + '」不落在该场景的关键环节）' : '，没有第二层手段') + '，所以这一关判给 ' + dispName(r) + '。'
-        : dispName(o) + ' 用「' + U + '」加「' + V + '」完成「' + sc.win + '」；' + dispName(r) + ' 只能推到「' + A + '」，缺收尾那一步，这一关判给 ' + dispName(o) + '。')
+        ? '两步合起来看，' + nm(r) + ' 的手段链能落到「' + sc.win + '」这一环节，' + nm(o) + ' 的把戏停在「' + U + '」这一层'
+          + (V ? '（另一层「' + V + '」不覆盖该环节）' : '，没有第二层') + '，所以这一关判给 ' + nm(r) + '。'
+        : nm(o) + ' 用「' + U + '」→「' + V + '」两步闭环完成「' + sc.win + '」；' + nm(r) + ' 虽然也摆出「' + A + '」→「' + B + '」，'
+          + '但这两步都压在' + L[main.k] + '较弱的一端（' + mv + ' vs ' + ov + '），够不到对方「' + V + '」那一层，所以这一关判给 ' + nm(o) + '。')
       + '对应 ' + L[main.k] + ' ' + mv + ' vs ' + ov + '（加权差 ' + dd + '）。';
   };
   const segs = [];

@@ -36,7 +36,8 @@ const RANK_DATA=[
    "DC 多元宇宙及一切存在的创造者",
    "对位亚伯拉罕一神教上帝"
   ],
-  "moves": []
+  "moves": [],
+  "src": "本源"
  },
  {
   "tier": "T0",
@@ -76,7 +77,8 @@ const RANK_DATA=[
    "创造多元宇宙、全能全知全在",
    "凌驾生命法庭与一切抽象实体"
   ],
-  "moves": []
+  "moves": [],
+  "src": "本源"
  },
  {
   "tier": "T0",
@@ -113,7 +115,8 @@ const RANK_DATA=[
   "powers": [
    "与 Presence 对立的原初黑暗"
   ],
-  "moves": []
+  "moves": [],
+  "src": "本源"
  },
  {
   "tier": "T0",
@@ -153,7 +156,8 @@ const RANK_DATA=[
    "不可人格化",
    "先于天地神明"
   ],
-  "moves": []
+  "moves": [],
+  "src": "本源"
  },
  {
   "tier": "T0",
@@ -191,7 +195,8 @@ const RANK_DATA=[
    "作品内以画师身份显形",
    "持上帝铅笔改写现实"
   ],
-  "moves": []
+  "moves": [],
+  "src": "Meta 化身"
  },
  {
   "tier": "T1",
@@ -232,7 +237,8 @@ const RANK_DATA=[
    "奉 OAA 之命平衡宇宙",
    "三头代表公正/复仇/必然"
   ],
-  "moves": []
+  "moves": [],
+  "src": "本源"
  },
  {
   "tier": "T1",
@@ -273,7 +279,8 @@ const RANK_DATA=[
    "行使多元宇宙平衡裁决",
    "后由新/恢复法庭永久接任"
   ],
-  "moves": []
+  "moves": [],
+  "src": "外挂/任命"
  },
  {
   "tier": "T1",
@@ -313,7 +320,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "意志现实扭曲"
-  ]
+  ],
+  "src": "本源"
  },
  {
   "tier": "T1",
@@ -353,7 +361,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "神之火源"
-  ]
+  ],
+  "src": "本源"
  },
  {
   "tier": "T1",
@@ -394,49 +403,12 @@ const RANK_DATA=[
   ],
   "moves": [
    "创世权能"
-  ]
+  ],
+  "src": "本源"
  },
  {
   "tier": "T1",
   "rank": "6",
-  "name": "Stan Lee (Meta 叙事层)",
-  "system": "Marvel Meta",
-  "version": "编剧/讲述者",
-  "ability": "故事源头叙事位格；作品内无独立神格与现实改写战绩",
-  "peer": "位格低于 Kirby 化身",
-  "note": "现实本人凡人 T7",
-  "av": "avatar/T1_3_Stan-Lee-Meta-叙事层.jpeg",
-  "ty": "toy/T1_3_Stan-Lee-Meta-叙事层-toy.jpeg",
-  "score": {
-   "pow": 10,
-   "spe": 10,
-   "dur": 10,
-   "enr": 10,
-   "int": 10,
-   "real": 100,
-   "total": 780000000000,
-   "uncapped": false
-  },
-  "rels": [],
-  "missingRels": [
-   "低于 Kirby 化身"
-  ],
-  "story": "编剧/讲述者。故事源头叙事位格；作品内无独立神格与现实改写战绩",
-  "comics": [
-   "Marvel 漫画原作"
-  ],
-  "films": [],
-  "wiki": "https://marvel.fandom.com/wiki/Special:Search?search=Stan%20Lee%20Meta",
-  "bio": "Marvel Meta体系，Stan Lee (Meta 叙事层)（编剧/讲述者）。故事源头叙事位格；作品内无独立神格与现实改写战绩。在本榜中，位格低于 Kirby 化身。备注：现实本人凡人 T7。",
-  "powers": [
-   "故事源头叙事位格",
-   "作品内无独立神格与现实改写战绩"
-  ],
-  "moves": []
- },
- {
-  "tier": "T1",
-  "rank": "7",
   "name": "元始天尊",
   "system": "中国神话(道教)",
   "version": "三清之首",
@@ -473,11 +445,12 @@ const RANK_DATA=[
   ],
   "moves": [
    "道教法宝权能"
-  ]
+  ],
+  "src": "神话位格"
  },
  {
   "tier": "T1",
-  "rank": "8",
+  "rank": "7",
   "name": "道德天尊 / 老子",
   "system": "中国神话(道教)",
   "version": "三清之一",
@@ -510,11 +483,12 @@ const RANK_DATA=[
   "powers": [
    "一气化三清、开天法宝、道祖"
   ],
-  "moves": []
+  "moves": [],
+  "src": "神话位格"
  },
  {
   "tier": "T1",
-  "rank": "9",
+  "rank": "8",
   "name": "鸿钧老祖",
   "system": "中国神话(封神小说)",
   "version": "身合天道/造化玉蝶",
@@ -552,7 +526,47 @@ const RANK_DATA=[
   ],
   "moves": [
    "造化玉蝶·天道"
-  ]
+  ],
+  "src": "神话位格(小说)"
+ },
+ {
+  "tier": "T1",
+  "rank": "9",
+  "name": "Stan Lee (Meta 叙事层)",
+  "system": "Marvel Meta",
+  "version": "编剧/讲述者",
+  "ability": "故事源头叙事位格；作品内无独立神格与现实改写战绩",
+  "peer": "位格低于 Kirby 化身",
+  "note": "口径统一：与 Todd McFarlane 同为\"仅叙事位格、无作品内可验证战绩\"的 Meta 类，不应因漫威/Image 体量分层。原 7800 亿（T1 #6）下调至 1000 亿，与 McFarlane 并列居 T1 末段；现实本人仍按凡人 T7",
+  "av": "avatar/T1_3_Stan-Lee-Meta-叙事层.jpeg",
+  "ty": "toy/T1_3_Stan-Lee-Meta-叙事层-toy.jpeg",
+  "score": {
+   "pow": 10,
+   "spe": 10,
+   "dur": 10,
+   "enr": 10,
+   "int": 10,
+   "real": 100,
+   "total": 100000000000,
+   "uncapped": false
+  },
+  "rels": [],
+  "missingRels": [
+   "低于 Kirby 化身"
+  ],
+  "story": "编剧/讲述者。故事源头叙事位格；作品内无独立神格与现实改写战绩",
+  "comics": [
+   "Marvel 漫画原作"
+  ],
+  "films": [],
+  "wiki": "https://marvel.fandom.com/wiki/Special:Search?search=Stan%20Lee%20Meta",
+  "bio": "Marvel Meta体系，Stan Lee (Meta 叙事层)（编剧/讲述者）。故事源头叙事位格；作品内无独立神格与现实改写战绩。在本榜中，位格低于 Kirby 化身。备注：现实本人凡人 T7。",
+  "powers": [
+   "故事源头叙事位格",
+   "作品内无独立神格与现实改写战绩"
+  ],
+  "moves": [],
+  "src": "Meta 叙事位格"
  },
  {
   "tier": "T1",
@@ -562,7 +576,7 @@ const RANK_DATA=[
   "version": "Spawn 版权拥有者",
   "ability": "自有 Spawn 宇宙的作者位格，掌控角色命运",
   "peer": "低于 Kirby T0 化身",
-  "note": "现实本人凡人 T7；作品内无 OAA 式神明化身",
+  "note": "口径统一：与 Stan Lee 并列 T1 末段（同为仅叙事位格，不参与常规对位）；现实本人按凡人 T7",
   "av": "avatar/T1_5_Todd-McFarlane-Meta-作者权.jpeg",
   "ty": "toy/T1_5_Todd-McFarlane-Meta-作者权-toy.jpeg",
   "score": {
@@ -590,7 +604,8 @@ const RANK_DATA=[
    "自有 Spawn 宇宙的作者位格",
    "掌控角色命运"
   ],
-  "moves": []
+  "moves": [],
+  "src": "Meta 叙事位格"
  },
  {
   "tier": "T2",
@@ -630,7 +645,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "时间线化身"
-  ]
+  ],
+  "src": "本源"
  },
  {
   "tier": "T2",
@@ -669,7 +685,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "空间化身"
-  ]
+  ],
+  "src": "本源"
  },
  {
   "tier": "T2",
@@ -706,7 +723,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "灵魂接引"
-  ]
+  ],
+  "src": "本源"
  },
  {
   "tier": "T2",
@@ -743,7 +761,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "虚无化"
-  ]
+  ],
+  "src": "本源"
  },
  {
   "tier": "T2",
@@ -785,7 +804,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "道教法宝权能"
-  ]
+  ],
+  "src": "本源"
  },
  {
   "tier": "T2",
@@ -823,54 +843,18 @@ const RANK_DATA=[
    "超越多元宇宙的高维存在",
    "Bombardier 级"
   ],
-  "moves": []
+  "moves": [],
+  "src": "本源"
  },
  {
   "tier": "T2",
   "rank": "7",
-  "name": "Mandrakk",
-  "system": "DC",
-  "version": "黑暗监控者",
-  "ability": "吞噬现实的监控者暗影",
-  "peer": "",
-  "note": "",
-  "av": "avatar/T2_2_Mandrakk.jpeg",
-  "ty": "",
-  "score": {
-   "pow": 84,
-   "spe": 84,
-   "dur": 84,
-   "enr": 84,
-   "int": 84,
-   "real": 98,
-   "total": 18000000000,
-   "uncapped": false
-  },
-  "rels": [],
-  "missingRels": [],
-  "story": "黑暗监控者。吞噬现实的监控者暗影",
-  "comics": [
-   "DC 漫画原作"
-  ],
-  "films": [],
-  "wiki": "https://dc.fandom.com/wiki/Special:Search?search=Mandrakk",
-  "bio": "DC体系，Mandrakk（黑暗监控者）。吞噬现实的监控者暗影。",
-  "powers": [
-   "吞噬现实的监控者暗影"
-  ],
-  "moves": [
-   "暗影汲取"
-  ]
- },
- {
-  "tier": "T2",
-  "rank": "8",
   "name": "The Darkest Knight",
   "system": "DC",
   "version": "蝙蝠侠黑暗王座",
   "ability": "收集超时间线力量，吞噬多元宇宙",
   "peer": "",
-  "note": "",
+  "note": "按正史交手重排：Death Metal 中黑暗骑士正史杀死 Perpetua，故 DC 创世者三件套内部顺序为 Darkest Knight > Perpetua > Mandrakk；原 140 亿上调至 170 亿",
   "av": "avatar/T2_2_The-Darkest-Knight.jpeg",
   "ty": "toy/T2_2_The-Darkest-Knight-toy.jpeg",
   "score": {
@@ -880,7 +864,7 @@ const RANK_DATA=[
    "enr": 84,
    "int": 84,
    "real": 98,
-   "total": 14000000000,
+   "total": 17000000000,
    "uncapped": false
   },
   "rels": [],
@@ -898,11 +882,127 @@ const RANK_DATA=[
   ],
   "moves": [
    "黑暗神速力·恐惧压制"
-  ]
+  ],
+  "src": "外挂/融合"
+ },
+ {
+  "tier": "T2",
+  "rank": "8",
+  "name": "Perpetua",
+  "system": "DC",
+  "version": "多元宇宙创世者",
+  "ability": "全能 Celestial 之一，创造多元宇宙",
+  "peer": "对位永恒",
+  "note": "按位格上调：多元宇宙创世者应高于吞噬者 Mandrakk，但低于正史击杀她的 Darkest Knight；原 64 亿上调至 150 亿",
+  "av": "avatar/T2_11_Perpetua.jpeg",
+  "ty": "",
+  "score": {
+   "pow": 80,
+   "spe": 80,
+   "dur": 82,
+   "enr": 84,
+   "int": 84,
+   "real": 88,
+   "total": 15000000000,
+   "uncapped": false
+  },
+  "rels": [
+   "永恒 Eternity"
+  ],
+  "missingRels": [],
+  "story": "多元宇宙创世者。全能 Celestial 之一，创造多元宇宙",
+  "comics": [
+   "DC 漫画原作"
+  ],
+  "films": [],
+  "wiki": "https://dc.fandom.com/wiki/Special:Search?search=Perpetua",
+  "bio": "DC体系，Perpetua（多元宇宙创世者）。全能 Celestial 之一，创造多元宇宙。在本榜中，对位永恒。",
+  "powers": [
+   "全能 Celestial 之一",
+   "创造多元宇宙"
+  ],
+  "moves": [
+   "创世力·多元宇宙塑造"
+  ],
+  "src": "本源"
  },
  {
   "tier": "T2",
   "rank": "9",
+  "name": "Pralaya",
+  "system": "DC",
+  "version": "虚无本源",
+  "ability": "宇宙终结后的虚无",
+  "peer": "",
+  "note": "按位格上调：宇宙终结后的虚无本源，与创世者 Perpetua 对等偏下；原 49 亿上调至 140 亿",
+  "av": "avatar/T2_12_Pralaya.jpeg",
+  "ty": "",
+  "score": {
+   "pow": 78,
+   "spe": 78,
+   "dur": 80,
+   "enr": 78,
+   "int": 80,
+   "real": 88,
+   "total": 14000000000,
+   "uncapped": false
+  },
+  "rels": [],
+  "missingRels": [],
+  "story": "虚无本源。宇宙终结后的虚无",
+  "comics": [
+   "DC 漫画原作"
+  ],
+  "films": [],
+  "wiki": "https://dc.fandom.com/wiki/Special:Search?search=Pralaya",
+  "bio": "DC体系，Pralaya（虚无本源）。宇宙终结后的虚无。",
+  "powers": [
+   "宇宙终结后的虚无"
+  ],
+  "moves": [],
+  "src": "本源"
+ },
+ {
+  "tier": "T2",
+  "rank": "10",
+  "name": "Mandrakk",
+  "system": "DC",
+  "version": "黑暗监控者",
+  "ability": "吞噬现实的监控者暗影",
+  "peer": "",
+  "note": "按战绩下调：Mandrakk 正史被 Cosmic Armor Superman 击败，且位格低于创世者/终结者；原 180 亿下调至 120 亿",
+  "av": "avatar/T2_2_Mandrakk.jpeg",
+  "ty": "",
+  "score": {
+   "pow": 84,
+   "spe": 84,
+   "dur": 84,
+   "enr": 84,
+   "int": 84,
+   "real": 98,
+   "total": 12000000000,
+   "uncapped": false
+  },
+  "rels": [],
+  "missingRels": [],
+  "story": "黑暗监控者。吞噬现实的监控者暗影",
+  "comics": [
+   "DC 漫画原作"
+  ],
+  "films": [],
+  "wiki": "https://dc.fandom.com/wiki/Special:Search?search=Mandrakk",
+  "bio": "DC体系，Mandrakk（黑暗监控者）。吞噬现实的监控者暗影。",
+  "powers": [
+   "吞噬现实的监控者暗影"
+  ],
+  "moves": [
+   "暗影汲取"
+  ],
+  "src": "本源"
+ },
+ {
+  "tier": "T2",
+  "rank": "11",
   "name": "Endless 无尽家族",
   "system": "DC",
   "version": "法则家族",
@@ -933,11 +1033,12 @@ const RANK_DATA=[
   "powers": [
    "命运/死亡/梦/欲望/绝望/欲望/混沌/轮回"
   ],
-  "moves": []
+  "moves": [],
+  "src": "本源"
  },
  {
   "tier": "T2",
-  "rank": "10",
+  "rank": "12",
   "name": "宇宙大帝",
   "system": "变形金刚",
   "version": "霸天虎/混沌神 · 混沌毁灭本源",
@@ -977,82 +1078,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "星球级火力·躯体重组"
-  ]
- },
- {
-  "tier": "T2",
-  "rank": "11",
-  "name": "Perpetua",
-  "system": "DC",
-  "version": "多元宇宙创世者",
-  "ability": "全能 Celestial 之一，创造多元宇宙",
-  "peer": "对位永恒",
-  "note": "",
-  "av": "avatar/T2_11_Perpetua.jpeg",
-  "ty": "",
-  "score": {
-   "pow": 80,
-   "spe": 80,
-   "dur": 82,
-   "enr": 84,
-   "int": 84,
-   "real": 88,
-   "total": 6400000000,
-   "uncapped": false
-  },
-  "rels": [
-   "永恒 Eternity"
   ],
-  "missingRels": [],
-  "story": "多元宇宙创世者。全能 Celestial 之一，创造多元宇宙",
-  "comics": [
-   "DC 漫画原作"
-  ],
-  "films": [],
-  "wiki": "https://dc.fandom.com/wiki/Special:Search?search=Perpetua",
-  "bio": "DC体系，Perpetua（多元宇宙创世者）。全能 Celestial 之一，创造多元宇宙。在本榜中，对位永恒。",
-  "powers": [
-   "全能 Celestial 之一",
-   "创造多元宇宙"
-  ],
-  "moves": [
-   "创世力·多元宇宙塑造"
-  ]
- },
- {
-  "tier": "T2",
-  "rank": "12",
-  "name": "Pralaya",
-  "system": "DC",
-  "version": "虚无本源",
-  "ability": "宇宙终结后的虚无",
-  "peer": "",
-  "note": "",
-  "av": "avatar/T2_12_Pralaya.jpeg",
-  "ty": "",
-  "score": {
-   "pow": 78,
-   "spe": 78,
-   "dur": 80,
-   "enr": 78,
-   "int": 80,
-   "real": 88,
-   "total": 4900000000,
-   "uncapped": false
-  },
-  "rels": [],
-  "missingRels": [],
-  "story": "虚无本源。宇宙终结后的虚无",
-  "comics": [
-   "DC 漫画原作"
-  ],
-  "films": [],
-  "wiki": "https://dc.fandom.com/wiki/Special:Search?search=Pralaya",
-  "bio": "DC体系，Pralaya（虚无本源）。宇宙终结后的虚无。",
-  "powers": [
-   "宇宙终结后的虚无"
-  ],
-  "moves": []
+  "src": "本源"
  },
  {
   "tier": "T2",
@@ -1094,7 +1121,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "剧本因果操控"
-  ]
+  ],
+  "src": "规则态"
  },
  {
   "tier": "T2",
@@ -1136,7 +1164,8 @@ const RANK_DATA=[
   "moves": [
    "螺旋概念压制",
    "维度封锁"
-  ]
+  ],
+  "src": "概念级"
  },
  {
   "tier": "T2",
@@ -1188,7 +1217,8 @@ const RANK_DATA=[
    "荒天帝",
    "小石头"
   ],
-  "rank": "15"
+  "rank": "15",
+  "src": "神话位格(国漫)"
  },
  {
   "tier": "T2",
@@ -1240,7 +1270,8 @@ const RANK_DATA=[
    "叶天帝",
    "叶黑"
   ],
-  "rank": "16"
+  "rank": "16",
+  "src": "神话位格(国漫)"
  },
  {
   "tier": "T2",
@@ -1281,7 +1312,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "开天辟地斧"
-  ]
+  ],
+  "src": "神话位格"
  },
  {
   "tier": "T2",
@@ -1320,7 +1352,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "造人·补天"
-  ]
+  ],
+  "src": "神话位格"
  },
  {
   "tier": "T2",
@@ -1355,7 +1388,8 @@ const RANK_DATA=[
   "powers": [
    "统御天庭众神"
   ],
-  "moves": []
+  "moves": [],
+  "src": "神话位格"
  },
  {
   "tier": "T2",
@@ -1396,7 +1430,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "诛仙四剑"
-  ]
+  ],
+  "src": "神话位格"
  },
  {
   "tier": "T2.5",
@@ -1435,7 +1470,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "面具现实改写"
-  ]
+  ],
+  "src": "外挂"
  },
  {
   "tier": "T2.5",
@@ -1472,7 +1508,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "现实重塑·口袋宇宙"
-  ]
+  ],
+  "src": "本源/潜能"
  },
  {
   "tier": "T2.5",
@@ -1510,7 +1547,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "宇宙之心现实改写"
-  ]
+  ],
+  "src": "外挂"
  },
  {
   "tier": "T2.5",
@@ -1548,7 +1586,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "现实愿望实现"
-  ]
+  ],
+  "src": "本源"
  },
  {
   "tier": "T2.5",
@@ -1586,7 +1625,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "分子级现实重塑"
-  ]
+  ],
+  "src": "本源"
  },
  {
   "tier": "T2.5",
@@ -1627,7 +1667,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "思想机器人·破第四面墙"
-  ]
+  ],
+  "src": "外挂/机体"
  },
  {
   "tier": "T2.5",
@@ -1667,7 +1708,8 @@ const RANK_DATA=[
   "moves": [
    "弑神剑",
    "源初毁灭魔法"
-  ]
+  ],
+  "src": "概念级"
  },
  {
   "tier": "T2.5",
@@ -1706,7 +1748,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "意念现实改写"
-  ]
+  ],
+  "src": "概念级"
  },
  {
   "tier": "T2.5",
@@ -1757,7 +1800,8 @@ const RANK_DATA=[
    "战神罗峰",
    "地球领主"
   ],
-  "rank": "9"
+  "rank": "9",
+  "src": "神话位格(国漫)"
  },
  {
   "tier": "T2.5",
@@ -1800,7 +1844,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "手势抹除宇宙/时间线"
-  ]
+  ],
+  "src": "规则态"
  },
  {
   "tier": "T2.5",
@@ -1842,7 +1887,8 @@ const RANK_DATA=[
   "moves": [
    "宇宙规则改写",
    "概念化化为魔法少女"
-  ]
+  ],
+  "src": "概念级"
  },
  {
   "tier": "T2.5",
@@ -1893,7 +1939,8 @@ const RANK_DATA=[
    "秦蒙",
    "流星"
   ],
-  "rank": "12"
+  "rank": "12",
+  "src": "神话位格(国漫)"
  },
  {
   "tier": "T2.5",
@@ -1933,7 +1980,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "无意识现实塑造"
-  ]
+  ],
+  "src": "无意识规则"
  },
  {
   "tier": "T2.5",
@@ -1971,7 +2019,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "造化玉蝶·天道"
-  ]
+  ],
+  "src": "神话位格(小说)"
  },
  {
   "tier": "T2.5",
@@ -2019,7 +2068,8 @@ const RANK_DATA=[
   "moves": [
    "黑暗宝玉支配",
    "记忆操控"
-  ]
+  ],
+  "src": "规则态"
  },
  {
   "tier": "T3",
@@ -2061,7 +2111,8 @@ const RANK_DATA=[
   "moves": [
    "响指抹除半数宇宙生命",
    "六宝石权能"
-  ]
+  ],
+  "src": "外挂"
  },
  {
   "tier": "T3",
@@ -2103,7 +2154,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "六宝石能量冲击"
-  ]
+  ],
+  "src": "外挂"
  },
  {
   "tier": "T3",
@@ -2140,7 +2192,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "混沌魔法·现实改写"
-  ]
+  ],
+  "src": "本源/外挂"
  },
  {
   "tier": "T3",
@@ -2185,7 +2238,8 @@ const RANK_DATA=[
    "连续普通拳",
    "认真一拳",
    "认真喷嚏"
-  ]
+  ],
+  "src": "正史峰值"
  },
  {
   "tier": "T3",
@@ -2223,7 +2277,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "心灵+磁力融合冲击"
-  ]
+  ],
+  "src": "融合体"
  },
  {
   "tier": "T3",
@@ -2261,7 +2316,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "凤凰之力重塑生命"
-  ]
+  ],
+  "src": "本源"
  },
  {
   "tier": "T3",
@@ -2299,7 +2355,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "共生体之神·暗物质支配"
-  ]
+  ],
+  "src": "本源"
  },
  {
   "tier": "T3",
@@ -2350,7 +2407,8 @@ const RANK_DATA=[
    "王麻子",
    "天逆珠"
   ],
-  "rank": "8"
+  "rank": "8",
+  "src": "神话位格(国漫)"
  },
  {
   "tier": "T3",
@@ -2403,7 +2461,8 @@ const RANK_DATA=[
    "贺平生",
    "贺师弟",
    "聚宝盆主"
-  ]
+  ],
+  "src": "神话位格(国漫)"
  },
  {
   "tier": "T3",
@@ -2441,7 +2500,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "宇宙能量附身赋能"
-  ]
+  ],
+  "src": "外挂/附身"
  },
  {
   "tier": "T3",
@@ -2490,11 +2550,52 @@ const RANK_DATA=[
    "狠人大帝",
    "狠人"
   ],
-  "rank": "11"
+  "rank": "11",
+  "src": "神话位格(国漫)"
  },
  {
   "tier": "T3",
   "rank": "12",
+  "name": "第一天元 Prima Prime",
+  "system": "变形金刚",
+  "version": "十三天元 · 十三天元领袖",
+  "ability": "最早的天元之一，持领导模块传承，十三天元的首席",
+  "peer": "对位事件级创世副手",
+  "note": "派生实体衰减规则：Primus（310 亿，T2 本源）→ 十三天元（T3 神族派生）按单宇宙级造物锚定，整体上调至 42 万，与 Knull 54 万 / 黑凤凰 58 万缩至 1.3–1.4 倍内",
+  "av": "avatar/T3_2_Prima-Prime.jpeg",
+  "ty": "",
+  "score": {
+   "pow": 62,
+   "spe": 60,
+   "dur": 62,
+   "enr": 60,
+   "int": 68,
+   "real": 62,
+   "total": 420000,
+   "uncapped": false
+  },
+  "rels": [],
+  "missingRels": [
+   "事件级创世副手"
+  ],
+  "story": "十三天元 · 十三天元领袖。最早的天元之一，持领导模块传承，十三天元的首席",
+  "comics": [
+   "变形金刚 G1 动画 / IDW 漫画原作"
+  ],
+  "films": [],
+  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=Prima%20Prime",
+  "bio": "变形金刚体系，第一天元 Prima Prime（十三天元 · 十三天元领袖）。最早的天元之一，持领导模块传承，十三天元的首席。在本榜中，对位事件级创世副手。",
+  "powers": [
+   "最早的天元之一",
+   "持领导模块传承",
+   "十三天元的首席"
+  ],
+  "moves": [],
+  "src": "神族(派生)"
+ },
+ {
+  "tier": "T3",
+  "rank": "13",
   "name": "Watcher Uatu",
   "system": "Marvel",
   "version": "常态",
@@ -2530,46 +2631,49 @@ const RANK_DATA=[
   ],
   "moves": [
    "观察者宇宙感知"
-  ]
+  ],
+  "src": "本源/观察者"
  },
  {
   "tier": "T3",
-  "rank": "13",
-  "name": "第一天元 Prima Prime",
+  "rank": "14",
+  "name": "堕落金刚 Megatronus Prime",
   "system": "变形金刚",
-  "version": "十三天元 · 十三天元领袖",
-  "ability": "最早的天元之一，持领导模块传承，十三天元的首席",
-  "peer": "对位事件级创世副手",
-  "note": "量级压缩：原 840,000 高于黑凤凰 580000／Knull 540000（宇宙级实体），属跨多元宇宙虚高；天元是 Primus 分裂出的神族、单宇宙级造物，故压到 360000，全组落在 T3 中段、宇宙实体之下",
-  "av": "avatar/T3_2_Prima-Prime.jpeg",
+  "version": "十三天元/叛离 · 叛离天元",
+  "ability": "十三天元中最强战士之一，背叛火种原则，拥有跨空间毁灭能力",
+  "peer": "对位堕落/叛神级",
+  "note": "派生实体衰减规则同上：十三天元中最强战士，39 万",
+  "av": "avatar/T3_4_Megatronus-Prime.jpeg",
   "ty": "",
   "score": {
    "pow": 62,
-   "spe": 60,
+   "spe": 62,
    "dur": 62,
-   "enr": 60,
-   "int": 68,
-   "real": 62,
-   "total": 360000,
+   "enr": 62,
+   "int": 66,
+   "real": 80,
+   "total": 390000,
    "uncapped": false
   },
   "rels": [],
   "missingRels": [
-   "事件级创世副手"
+   "堕落",
+   "叛神级"
   ],
-  "story": "十三天元 · 十三天元领袖。最早的天元之一，持领导模块传承，十三天元的首席",
+  "story": "十三天元/叛离 · 叛离天元。十三天元中最强战士之一，背叛火种原则，拥有跨空间毁灭能力",
   "comics": [
    "变形金刚 G1 动画 / IDW 漫画原作"
   ],
   "films": [],
-  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=Prima%20Prime",
-  "bio": "变形金刚体系，第一天元 Prima Prime（十三天元 · 十三天元领袖）。最早的天元之一，持领导模块传承，十三天元的首席。在本榜中，对位事件级创世副手。",
+  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=Megatronus%20Prime",
+  "bio": "变形金刚体系，堕落金刚 Megatronus Prime（十三天元/叛离 · 叛离天元）。十三天元中最强战士之一，背叛火种原则，拥有跨空间毁灭能力。在本榜中，对位堕落/叛神级。备注：The Fallen。",
   "powers": [
-   "最早的天元之一",
-   "持领导模块传承",
-   "十三天元的首席"
+   "十三天元中最强战士之一",
+   "背叛火种原则",
+   "拥有跨空间毁灭能力"
   ],
-  "moves": []
+  "moves": [],
+  "src": "神族(派生)"
  },
  {
   "tier": "T3",
@@ -2620,11 +2724,50 @@ const RANK_DATA=[
    "韩跑跑",
    "韩老魔"
   ],
-  "rank": "14"
+  "rank": "15",
+  "src": "神话位格(国漫)"
  },
  {
   "tier": "T3",
-  "rank": "15",
+  "rank": "16",
+  "name": "引天行 Vector Prime",
+  "system": "变形金刚",
+  "version": "十三天元 · 时空守护者",
+  "ability": "执掌时空与记忆的天元，可穿越时间线，守护天元遗产",
+  "peer": "",
+  "note": "派生实体衰减规则同上：时空守护者，36 万",
+  "av": "avatar/T3_10_Vector-Prime.jpeg",
+  "ty": "",
+  "score": {
+   "pow": 62,
+   "spe": 62,
+   "dur": 62,
+   "enr": 62,
+   "int": 66,
+   "real": 80,
+   "total": 360000,
+   "uncapped": false
+  },
+  "rels": [],
+  "missingRels": [],
+  "story": "十三天元 · 时空守护者。执掌时空与记忆的天元，可穿越时间线，守护天元遗产",
+  "comics": [
+   "变形金刚 G1 动画 / IDW 漫画原作"
+  ],
+  "films": [],
+  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=Vector%20Prime",
+  "bio": "变形金刚体系，引天行 Vector Prime（十三天元 · 时空守护者）。执掌时空与记忆的天元，可穿越时间线，守护天元遗产。",
+  "powers": [
+   "执掌时空与记忆的天元",
+   "可穿越时间线",
+   "守护天元遗产"
+  ],
+  "moves": [],
+  "src": "神族(派生)"
+ },
+ {
+  "tier": "T3",
+  "rank": "17",
   "name": "Anti-Monitor",
   "system": "DC",
   "version": "常态",
@@ -2660,51 +2803,50 @@ const RANK_DATA=[
   ],
   "moves": [
    "反物质吞噬波"
-  ]
+  ],
+  "src": "本源"
  },
  {
   "tier": "T3",
-  "rank": "16",
-  "name": "堕落金刚 Megatronus Prime",
+  "rank": "18",
+  "name": "索拉斯天元 Solus Prime",
   "system": "变形金刚",
-  "version": "十三天元/叛离 · 叛离天元",
-  "ability": "十三天元中最强战士之一，背叛火种原则，拥有跨空间毁灭能力",
-  "peer": "对位堕落/叛神级",
-  "note": "量级压缩：原 720,000 高于黑凤凰 580000／Knull 540000（宇宙级实体），属跨多元宇宙虚高；天元是 Primus 分裂出的神族、单宇宙级造物，故压到 330000，全组落在 T3 中段、宇宙实体之下",
-  "av": "avatar/T3_4_Megatronus-Prime.jpeg",
+  "version": "十三天元 · 锻造者",
+  "ability": "十三天元中的锻造者，铸出神兵利器，力量转化为创造",
+  "peer": "",
+  "note": "派生实体衰减规则同上：锻造者，34 万",
+  "av": "avatar/T3_11_Solus-Prime.jpeg",
   "ty": "",
   "score": {
-   "pow": 62,
+   "pow": 74,
    "spe": 62,
    "dur": 62,
    "enr": 62,
    "int": 66,
-   "real": 80,
-   "total": 330000,
+   "real": 66,
+   "total": 340000,
    "uncapped": false
   },
   "rels": [],
-  "missingRels": [
-   "堕落",
-   "叛神级"
-  ],
-  "story": "十三天元/叛离 · 叛离天元。十三天元中最强战士之一，背叛火种原则，拥有跨空间毁灭能力",
+  "missingRels": [],
+  "story": "十三天元 · 锻造者。十三天元中的锻造者，铸出神兵利器，力量转化为创造",
   "comics": [
    "变形金刚 G1 动画 / IDW 漫画原作"
   ],
   "films": [],
-  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=Megatronus%20Prime",
-  "bio": "变形金刚体系，堕落金刚 Megatronus Prime（十三天元/叛离 · 叛离天元）。十三天元中最强战士之一，背叛火种原则，拥有跨空间毁灭能力。在本榜中，对位堕落/叛神级。备注：The Fallen。",
+  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=Solus%20Prime",
+  "bio": "变形金刚体系，索拉斯天元 Solus Prime（十三天元 · 锻造者）。十三天元中的锻造者，铸出神兵利器，力量转化为创造。",
   "powers": [
-   "十三天元中最强战士之一",
-   "背叛火种原则",
-   "拥有跨空间毁灭能力"
+   "十三天元中的锻造者",
+   "铸出神兵利器",
+   "力量转化为创造"
   ],
-  "moves": []
+  "moves": [],
+  "src": "神族(派生)"
  },
  {
   "tier": "T3",
-  "rank": "17",
+  "rank": "19",
   "name": "Doctor Manhattan",
   "system": "DC(守望者)",
   "version": "峰值",
@@ -2741,18 +2883,19 @@ const RANK_DATA=[
   "moves": [
    "量子重组",
    "预知/克隆传送"
-  ]
+  ],
+  "src": "规则态"
  },
  {
   "tier": "T3",
-  "rank": "18",
-  "name": "引天行 Vector Prime",
+  "rank": "20",
+  "name": "奈克萨斯天元 Nexus Prime",
   "system": "变形金刚",
-  "version": "十三天元 · 时空守护者",
-  "ability": "执掌时空与记忆的天元，可穿越时间线，守护天元遗产",
-  "peer": "",
-  "note": "量级压缩：原 470,000 高于黑凤凰 580000／Knull 540000（宇宙级实体），属跨多元宇宙虚高；天元是 Primus 分裂出的神族、单宇宙级造物，故压到 300000，全组落在 T3 中段、宇宙实体之下",
-  "av": "avatar/T3_10_Vector-Prime.jpeg",
+  "version": "十三天元 · 组合联结者",
+  "ability": "首个建立组合金刚联结的天元，拆分/合体权柄",
+  "peer": "Throne of the Primes 套装 Prime Master",
+  "note": "派生实体衰减规则同上：组合联结者，31 万",
+  "av": "avatar/T3_13_Nexus-Prime.jpeg",
   "ty": "",
   "score": {
    "pow": 62,
@@ -2761,28 +2904,30 @@ const RANK_DATA=[
    "enr": 62,
    "int": 66,
    "real": 80,
-   "total": 300000,
+   "total": 310000,
    "uncapped": false
   },
   "rels": [],
-  "missingRels": [],
-  "story": "十三天元 · 时空守护者。执掌时空与记忆的天元，可穿越时间线，守护天元遗产",
+  "missingRels": [
+   "Throne of the Primes 套装 Prime Master"
+  ],
+  "story": "十三天元 · 组合联结者。首个建立组合金刚联结的天元，拆分/合体权柄",
   "comics": [
    "变形金刚 G1 动画 / IDW 漫画原作"
   ],
   "films": [],
-  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=Vector%20Prime",
-  "bio": "变形金刚体系，引天行 Vector Prime（十三天元 · 时空守护者）。执掌时空与记忆的天元，可穿越时间线，守护天元遗产。",
+  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=Nexus%20Prime",
+  "bio": "变形金刚体系，奈克萨斯天元 Nexus Prime（十三天元 · 组合联结者）。首个建立组合金刚联结的天元，拆分/合体权柄。在本榜中，Throne of the Primes 套装 Prime Master。",
   "powers": [
-   "执掌时空与记忆的天元",
-   "可穿越时间线",
-   "守护天元遗产"
+   "首个建立组合金刚联结的天元",
+   "拆分/合体权柄"
   ],
-  "moves": []
+  "moves": [],
+  "src": "神族(派生)"
  },
  {
   "tier": "T3",
-  "rank": "19",
+  "rank": "21",
   "name": "Yhwach 友哈巴赫",
   "system": "日漫(Bleach)",
   "version": "巅峰",
@@ -2819,18 +2964,58 @@ const RANK_DATA=[
   "moves": [
    "全知未来视野（Almighty）",
    "圣别"
-  ]
+  ],
+  "src": "规则态"
  },
  {
   "tier": "T3",
-  "rank": "20",
-  "name": "索拉斯天元 Solus Prime",
+  "rank": "22",
+  "name": "百变天元 Amalgamous Prime",
   "system": "变形金刚",
-  "version": "十三天元 · 锻造者",
-  "ability": "十三天元中的锻造者，铸出神兵利器，力量转化为创造",
+  "version": "十三天元 · 变形形态始祖",
+  "ability": "掌握万千变形形态的始祖，变形能力源头",
+  "peer": "Throne of the Primes 套装 Prime Master",
+  "note": "派生实体衰减规则同上：变形形态始祖，29 万",
+  "av": "avatar/T3_18_Amalgamous-Prime.jpeg",
+  "ty": "",
+  "score": {
+   "pow": 60,
+   "spe": 62,
+   "dur": 60,
+   "enr": 58,
+   "int": 62,
+   "real": 64,
+   "total": 290000,
+   "uncapped": false
+  },
+  "rels": [],
+  "missingRels": [
+   "Throne of the Primes 套装 Prime Master"
+  ],
+  "story": "十三天元 · 变形形态始祖。掌握万千变形形态的始祖，变形能力源头",
+  "comics": [
+   "变形金刚 G1 动画 / IDW 漫画原作"
+  ],
+  "films": [],
+  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=Amalgamous%20Prime",
+  "bio": "变形金刚体系，百变天元 Amalgamous Prime（十三天元 · 变形形态始祖）。掌握万千变形形态的始祖，变形能力源头。在本榜中，Throne of the Primes 套装 Prime Master。",
+  "powers": [
+   "掌握万千变形形态的始祖",
+   "变形能力源头"
+  ],
+  "moves": [],
+  "src": "神族(派生)"
+ },
+ {
+  "tier": "T3",
+  "rank": "23",
+  "name": "微天元 Micronus Prime",
+  "system": "变形金刚",
+  "version": "十三天元 · 火种守护者",
+  "ability": "守护火种与微型战士，火种力量的源头",
   "peer": "",
-  "note": "量级压缩：原 430,000 高于黑凤凰 580000／Knull 540000（宇宙级实体），属跨多元宇宙虚高；天元是 Primus 分裂出的神族、单宇宙级造物，故压到 280000，全组落在 T3 中段、宇宙实体之下",
-  "av": "avatar/T3_11_Solus-Prime.jpeg",
+  "note": "派生实体衰减规则同上：火种守护者，26 万",
+  "av": "avatar/T3_21_Micronus-Prime.jpeg",
   "ty": "",
   "score": {
    "pow": 74,
@@ -2839,66 +3024,28 @@ const RANK_DATA=[
    "enr": 62,
    "int": 66,
    "real": 66,
-   "total": 280000,
+   "total": 260000,
    "uncapped": false
   },
   "rels": [],
   "missingRels": [],
-  "story": "十三天元 · 锻造者。十三天元中的锻造者，铸出神兵利器，力量转化为创造",
+  "story": "十三天元 · 火种守护者。守护火种与微型战士，火种力量的源头",
   "comics": [
    "变形金刚 G1 动画 / IDW 漫画原作"
   ],
   "films": [],
-  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=Solus%20Prime",
-  "bio": "变形金刚体系，索拉斯天元 Solus Prime（十三天元 · 锻造者）。十三天元中的锻造者，铸出神兵利器，力量转化为创造。",
+  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=Micronus%20Prime",
+  "bio": "变形金刚体系，微天元 Micronus Prime（十三天元 · 火种守护者）。守护火种与微型战士，火种力量的源头。",
   "powers": [
-   "十三天元中的锻造者",
-   "铸出神兵利器",
-   "力量转化为创造"
+   "守护火种与微型战士",
+   "火种力量的源头"
   ],
-  "moves": []
+  "moves": [],
+  "src": "神族(派生)"
  },
  {
   "tier": "T3",
-  "rank": "21",
-  "name": "奈克萨斯天元 Nexus Prime",
-  "system": "变形金刚",
-  "version": "十三天元 · 组合联结者",
-  "ability": "首个建立组合金刚联结的天元，拆分/合体权柄",
-  "peer": "Throne of the Primes 套装 Prime Master",
-  "note": "量级压缩：原 370,000 高于黑凤凰 580000／Knull 540000（宇宙级实体），属跨多元宇宙虚高；天元是 Primus 分裂出的神族、单宇宙级造物，故压到 250000，全组落在 T3 中段、宇宙实体之下",
-  "av": "avatar/T3_13_Nexus-Prime.jpeg",
-  "ty": "",
-  "score": {
-   "pow": 62,
-   "spe": 62,
-   "dur": 62,
-   "enr": 62,
-   "int": 66,
-   "real": 80,
-   "total": 250000,
-   "uncapped": false
-  },
-  "rels": [],
-  "missingRels": [
-   "Throne of the Primes 套装 Prime Master"
-  ],
-  "story": "十三天元 · 组合联结者。首个建立组合金刚联结的天元，拆分/合体权柄",
-  "comics": [
-   "变形金刚 G1 动画 / IDW 漫画原作"
-  ],
-  "films": [],
-  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=Nexus%20Prime",
-  "bio": "变形金刚体系，奈克萨斯天元 Nexus Prime（十三天元 · 组合联结者）。首个建立组合金刚联结的天元，拆分/合体权柄。在本榜中，Throne of the Primes 套装 Prime Master。",
-  "powers": [
-   "首个建立组合金刚联结的天元",
-   "拆分/合体权柄"
-  ],
-  "moves": []
- },
- {
-  "tier": "T3",
-  "rank": "22",
+  "rank": "24",
   "name": "SI Simon 西蒙",
   "system": "日漫(天元突破)",
   "version": "宇宙级螺旋力",
@@ -2933,49 +3080,48 @@ const RANK_DATA=[
   ],
   "moves": [
    "概率实体化"
-  ]
+  ],
+  "src": "概念级"
  },
  {
   "tier": "T3",
-  "rank": "23",
-  "name": "百变天元 Amalgamous Prime",
+  "rank": "25",
+  "name": "炼金天元 Alchemist Prime",
   "system": "变形金刚",
-  "version": "十三天元 · 变形形态始祖",
-  "ability": "掌握万千变形形态的始祖，变形能力源头",
-  "peer": "Throne of the Primes 套装 Prime Master",
-  "note": "量级压缩：原 260,000 高于黑凤凰 580000／Knull 540000（宇宙级实体），属跨多元宇宙虚高；天元是 Primus 分裂出的神族、单宇宙级造物，故压到 230000，全组落在 T3 中段、宇宙实体之下",
-  "av": "avatar/T3_18_Amalgamous-Prime.jpeg",
+  "version": "十三天元 · 炼金学者",
+  "ability": "精通元素转化与科技的天元",
+  "peer": "",
+  "note": "派生实体衰减规则同上：炼金学者，23 万",
+  "av": "avatar/T3_23_Alchemist-Prime.jpeg",
   "ty": "",
   "score": {
-   "pow": 60,
+   "pow": 62,
    "spe": 62,
-   "dur": 60,
-   "enr": 58,
-   "int": 62,
-   "real": 64,
+   "dur": 62,
+   "enr": 62,
+   "int": 78,
+   "real": 66,
    "total": 230000,
    "uncapped": false
   },
   "rels": [],
-  "missingRels": [
-   "Throne of the Primes 套装 Prime Master"
-  ],
-  "story": "十三天元 · 变形形态始祖。掌握万千变形形态的始祖，变形能力源头",
+  "missingRels": [],
+  "story": "十三天元 · 炼金学者。精通元素转化与科技的天元",
   "comics": [
    "变形金刚 G1 动画 / IDW 漫画原作"
   ],
   "films": [],
-  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=Amalgamous%20Prime",
-  "bio": "变形金刚体系，百变天元 Amalgamous Prime（十三天元 · 变形形态始祖）。掌握万千变形形态的始祖，变形能力源头。在本榜中，Throne of the Primes 套装 Prime Master。",
+  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=Alchemist%20Prime",
+  "bio": "变形金刚体系，炼金天元 Alchemist Prime（十三天元 · 炼金学者）。精通元素转化与科技的天元。",
   "powers": [
-   "掌握万千变形形态的始祖",
-   "变形能力源头"
+   "精通元素转化与科技的天元"
   ],
-  "moves": []
+  "moves": [],
+  "src": "神族(派生)"
  },
  {
   "tier": "T3",
-  "rank": "24",
+  "rank": "26",
   "name": "Rimuru 终局",
   "system": "日漫(史莱姆)",
   "version": "小说终局",
@@ -3011,47 +3157,48 @@ const RANK_DATA=[
   "moves": [
    "捕食者·大贤者",
    "多元宇宙吞噬"
-  ]
+  ],
+  "src": "概念级"
  },
  {
   "tier": "T3",
-  "rank": "25",
-  "name": "微天元 Micronus Prime",
+  "rank": "27",
+  "name": "黑曜天元 Onyx Prime",
   "system": "变形金刚",
-  "version": "十三天元 · 火种守护者",
-  "ability": "守护火种与微型战士，火种力量的源头",
+  "version": "十三天元 · 野兽形态始祖",
+  "ability": "野兽/恐龙形态与守护者传统的源头",
   "peer": "",
-  "note": "量级压缩：原 210,000 高于黑凤凰 580000／Knull 540000（宇宙级实体），属跨多元宇宙虚高；天元是 Primus 分裂出的神族、单宇宙级造物，故压到 200000，全组落在 T3 中段、宇宙实体之下",
-  "av": "avatar/T3_21_Micronus-Prime.jpeg",
+  "note": "派生实体衰减规则同上：野兽形态始祖，20 万",
+  "av": "avatar/T3_27_Onyx-Prime.jpeg",
   "ty": "",
   "score": {
-   "pow": 74,
-   "spe": 62,
+   "pow": 62,
+   "spe": 60,
    "dur": 62,
-   "enr": 62,
-   "int": 66,
-   "real": 66,
+   "enr": 56,
+   "int": 60,
+   "real": 60,
    "total": 200000,
    "uncapped": false
   },
   "rels": [],
   "missingRels": [],
-  "story": "十三天元 · 火种守护者。守护火种与微型战士，火种力量的源头",
+  "story": "十三天元 · 野兽形态始祖。野兽/恐龙形态与守护者传统的源头",
   "comics": [
    "变形金刚 G1 动画 / IDW 漫画原作"
   ],
   "films": [],
-  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=Micronus%20Prime",
-  "bio": "变形金刚体系，微天元 Micronus Prime（十三天元 · 火种守护者）。守护火种与微型战士，火种力量的源头。",
+  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=Onyx%20Prime",
+  "bio": "变形金刚体系，黑曜天元 Onyx Prime（十三天元 · 野兽形态始祖）。野兽/恐龙形态与守护者传统的源头。",
   "powers": [
-   "守护火种与微型战士",
-   "火种力量的源头"
+   "野兽/恐龙形态与守护者传统的源头"
   ],
-  "moves": []
+  "moves": [],
+  "src": "神族(派生)"
  },
  {
   "tier": "T3",
-  "rank": "26",
+  "rank": "28",
   "name": "GER 黄金体验镇魂曲",
   "system": "日漫(JoJo)",
   "version": "Giorno 镇魂曲态",
@@ -3092,18 +3239,19 @@ const RANK_DATA=[
   "moves": [
    "行动/意志/攻击归零",
    "无限死亡循环"
-  ]
+  ],
+  "src": "规则态"
  },
  {
   "tier": "T3",
-  "rank": "27",
-  "name": "炼金天元 Alchemist Prime",
+  "rank": "29",
+  "name": "智慧天元 Quintus Prime",
   "system": "变形金刚",
-  "version": "十三天元 · 炼金学者",
-  "ability": "精通元素转化与科技的天元",
+  "version": "十三天元 · 智慧创造者",
+  "ability": "赋予生命与智慧，科技与意识塑造者",
   "peer": "",
-  "note": "量级压缩：原 180,000 高于黑凤凰 580000／Knull 540000（宇宙级实体），属跨多元宇宙虚高；天元是 Primus 分裂出的神族、单宇宙级造物，故压到 175000，全组落在 T3 中段、宇宙实体之下",
-  "av": "avatar/T3_23_Alchemist-Prime.jpeg",
+  "note": "派生实体衰减规则同上：智慧创造者，19 万",
+  "av": "avatar/T3_29_Quintus-Prime.jpeg",
   "ty": "",
   "score": {
    "pow": 62,
@@ -3112,26 +3260,64 @@ const RANK_DATA=[
    "enr": 62,
    "int": 78,
    "real": 66,
-   "total": 175000,
+   "total": 190000,
    "uncapped": false
   },
   "rels": [],
   "missingRels": [],
-  "story": "十三天元 · 炼金学者。精通元素转化与科技的天元",
+  "story": "十三天元 · 智慧创造者。赋予生命与智慧，科技与意识塑造者",
   "comics": [
    "变形金刚 G1 动画 / IDW 漫画原作"
   ],
   "films": [],
-  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=Alchemist%20Prime",
-  "bio": "变形金刚体系，炼金天元 Alchemist Prime（十三天元 · 炼金学者）。精通元素转化与科技的天元。",
+  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=Quintus%20Prime",
+  "bio": "变形金刚体系，智慧天元 Quintus Prime（十三天元 · 智慧创造者）。赋予生命与智慧，科技与意识塑造者。",
   "powers": [
-   "精通元素转化与科技的天元"
+   "赋予生命与智慧",
+   "科技与意识塑造者"
   ],
-  "moves": []
+  "moves": [],
+  "src": "神族(派生)"
  },
  {
   "tier": "T3",
-  "rank": "28",
+  "rank": "30",
+  "name": "首领天元 Liege Maximo",
+  "system": "变形金刚",
+  "version": "十三天元 · 权谋者",
+  "ability": "十三天元中的谋略与领袖型存在",
+  "peer": "",
+  "note": "派生实体衰减规则同上：权谋者，18 万",
+  "av": "avatar/T3_30_Liege-Maximo.jpeg",
+  "ty": "",
+  "score": {
+   "pow": 62,
+   "spe": 62,
+   "dur": 62,
+   "enr": 62,
+   "int": 78,
+   "real": 66,
+   "total": 180000,
+   "uncapped": false
+  },
+  "rels": [],
+  "missingRels": [],
+  "story": "十三天元 · 权谋者。十三天元中的谋略与领袖型存在",
+  "comics": [
+   "变形金刚 G1 动画 / IDW 漫画原作"
+  ],
+  "films": [],
+  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=Liege%20Maximo",
+  "bio": "变形金刚体系，首领天元 Liege Maximo（十三天元 · 权谋者）。十三天元中的谋略与领袖型存在。",
+  "powers": [
+   "十三天元中的谋略与领袖型存在"
+  ],
+  "moves": [],
+  "src": "神族(派生)"
+ },
+ {
+  "tier": "T3",
+  "rank": "31",
   "name": "如来佛祖",
   "system": "中国神话(西游/佛教)",
   "version": "峰值",
@@ -3166,11 +3352,12 @@ const RANK_DATA=[
   ],
   "moves": [
    "五指山镇压"
-  ]
+  ],
+  "src": "神话位格"
  },
  {
   "tier": "T3",
-  "rank": "29",
+  "rank": "32",
   "name": "太上老君",
   "system": "中国神话(西游/道教)",
   "version": "道祖",
@@ -3203,117 +3390,50 @@ const RANK_DATA=[
   ],
   "moves": [
    "炼丹与法宝"
-  ]
- },
- {
-  "tier": "T3",
-  "rank": "30",
-  "name": "黑曜天元 Onyx Prime",
-  "system": "变形金刚",
-  "version": "十三天元 · 野兽形态始祖",
-  "ability": "野兽/恐龙形态与守护者传统的源头",
-  "peer": "",
-  "note": "量级压缩：原 130,000 高于黑凤凰 580000／Knull 540000（宇宙级实体），属跨多元宇宙虚高；天元是 Primus 分裂出的神族、单宇宙级造物，故压到 150000，全组落在 T3 中段、宇宙实体之下",
-  "av": "avatar/T3_27_Onyx-Prime.jpeg",
-  "ty": "",
-  "score": {
-   "pow": 62,
-   "spe": 60,
-   "dur": 62,
-   "enr": 56,
-   "int": 60,
-   "real": 60,
-   "total": 150000,
-   "uncapped": false
-  },
-  "rels": [],
-  "missingRels": [],
-  "story": "十三天元 · 野兽形态始祖。野兽/恐龙形态与守护者传统的源头",
-  "comics": [
-   "变形金刚 G1 动画 / IDW 漫画原作"
   ],
-  "films": [],
-  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=Onyx%20Prime",
-  "bio": "变形金刚体系，黑曜天元 Onyx Prime（十三天元 · 野兽形态始祖）。野兽/恐龙形态与守护者传统的源头。",
-  "powers": [
-   "野兽/恐龙形态与守护者传统的源头"
-  ],
-  "moves": []
- },
- {
-  "tier": "T3",
-  "rank": "31",
-  "name": "智慧天元 Quintus Prime",
-  "system": "变形金刚",
-  "version": "十三天元 · 智慧创造者",
-  "ability": "赋予生命与智慧，科技与意识塑造者",
-  "peer": "",
-  "note": "量级压缩：原 120,000 高于黑凤凰 580000／Knull 540000（宇宙级实体），属跨多元宇宙虚高；天元是 Primus 分裂出的神族、单宇宙级造物，故压到 140000，全组落在 T3 中段、宇宙实体之下",
-  "av": "avatar/T3_29_Quintus-Prime.jpeg",
-  "ty": "",
-  "score": {
-   "pow": 62,
-   "spe": 62,
-   "dur": 62,
-   "enr": 62,
-   "int": 78,
-   "real": 66,
-   "total": 140000,
-   "uncapped": false
-  },
-  "rels": [],
-  "missingRels": [],
-  "story": "十三天元 · 智慧创造者。赋予生命与智慧，科技与意识塑造者",
-  "comics": [
-   "变形金刚 G1 动画 / IDW 漫画原作"
-  ],
-  "films": [],
-  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=Quintus%20Prime",
-  "bio": "变形金刚体系，智慧天元 Quintus Prime（十三天元 · 智慧创造者）。赋予生命与智慧，科技与意识塑造者。",
-  "powers": [
-   "赋予生命与智慧",
-   "科技与意识塑造者"
-  ],
-  "moves": []
- },
- {
-  "tier": "T3",
-  "rank": "32",
-  "name": "首领天元 Liege Maximo",
-  "system": "变形金刚",
-  "version": "十三天元 · 权谋者",
-  "ability": "十三天元中的谋略与领袖型存在",
-  "peer": "",
-  "note": "量级压缩：原 110,000 高于黑凤凰 580000／Knull 540000（宇宙级实体），属跨多元宇宙虚高；天元是 Primus 分裂出的神族、单宇宙级造物，故压到 130000，全组落在 T3 中段、宇宙实体之下",
-  "av": "avatar/T3_30_Liege-Maximo.jpeg",
-  "ty": "",
-  "score": {
-   "pow": 62,
-   "spe": 62,
-   "dur": 62,
-   "enr": 62,
-   "int": 78,
-   "real": 66,
-   "total": 130000,
-   "uncapped": false
-  },
-  "rels": [],
-  "missingRels": [],
-  "story": "十三天元 · 权谋者。十三天元中的谋略与领袖型存在",
-  "comics": [
-   "变形金刚 G1 动画 / IDW 漫画原作"
-  ],
-  "films": [],
-  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=Liege%20Maximo",
-  "bio": "变形金刚体系，首领天元 Liege Maximo（十三天元 · 权谋者）。十三天元中的谋略与领袖型存在。",
-  "powers": [
-   "十三天元中的谋略与领袖型存在"
-  ],
-  "moves": []
+  "src": "神话位格"
  },
  {
   "tier": "T3",
   "rank": "33",
+  "name": "第十三天元 Thirteenth Prime",
+  "system": "变形金刚",
+  "version": "十三天元 · 无名第十三员",
+  "ability": "Throne 套装附赠的第十三天元 Prime Master",
+  "peer": "Throne of the Primes 套装 Prime Master",
+  "note": "派生实体衰减规则同上：无名第十三员，16 万",
+  "av": "avatar/T3_31_Thirteenth-Prime.jpeg",
+  "ty": "",
+  "score": {
+   "pow": 56,
+   "spe": 56,
+   "dur": 56,
+   "enr": 54,
+   "int": 60,
+   "real": 58,
+   "total": 160000,
+   "uncapped": false
+  },
+  "rels": [],
+  "missingRels": [
+   "Throne of the Primes 套装 Prime Master"
+  ],
+  "story": "十三天元 · 无名第十三员。Throne 套装附赠的第十三天元 Prime Master",
+  "comics": [
+   "变形金刚 G1 动画 / IDW 漫画原作"
+  ],
+  "films": [],
+  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=Thirteenth%20Prime",
+  "bio": "变形金刚体系，第十三天元 Thirteenth Prime（十三天元 · 无名第十三员）。Throne 套装附赠的第十三天元 Prime Master。在本榜中，Throne of the Primes 套装 Prime Master。",
+  "powers": [
+   "Throne 套装附赠的第十三天元 Prime Master"
+  ],
+  "moves": [],
+  "src": "神族(派生)"
+ },
+ {
+  "tier": "T3",
+  "rank": "34",
   "name": "Divine / God Spawn 峰值",
   "system": "Image Comics",
   "version": "Greenworld + Mother 外挂态",
@@ -3350,44 +3470,8 @@ const RANK_DATA=[
    "掌控大地、吞噬 Urizen、击溃天堂地狱联军、重建地球众生、封印 God 与 Satan",
    "宇宙级现实改写"
   ],
-  "moves": []
- },
- {
-  "tier": "T3",
-  "rank": "34",
-  "name": "第十三天元 Thirteenth Prime",
-  "system": "变形金刚",
-  "version": "十三天元 · 无名第十三员",
-  "ability": "Throne 套装附赠的第十三天元 Prime Master",
-  "peer": "Throne of the Primes 套装 Prime Master",
-  "note": "量级压缩：原 100,000 高于黑凤凰 580000／Knull 540000（宇宙级实体），属跨多元宇宙虚高；天元是 Primus 分裂出的神族、单宇宙级造物，故压到 120000，全组落在 T3 中段、宇宙实体之下",
-  "av": "avatar/T3_31_Thirteenth-Prime.jpeg",
-  "ty": "",
-  "score": {
-   "pow": 56,
-   "spe": 56,
-   "dur": 56,
-   "enr": 54,
-   "int": 60,
-   "real": 58,
-   "total": 120000,
-   "uncapped": false
-  },
-  "rels": [],
-  "missingRels": [
-   "Throne of the Primes 套装 Prime Master"
-  ],
-  "story": "十三天元 · 无名第十三员。Throne 套装附赠的第十三天元 Prime Master",
-  "comics": [
-   "变形金刚 G1 动画 / IDW 漫画原作"
-  ],
-  "films": [],
-  "wiki": "https://transformers.fandom.com/wiki/Special:Search?search=Thirteenth%20Prime",
-  "bio": "变形金刚体系，第十三天元 Thirteenth Prime（十三天元 · 无名第十三员）。Throne 套装附赠的第十三天元 Prime Master。在本榜中，Throne of the Primes 套装 Prime Master。",
-  "powers": [
-   "Throne 套装附赠的第十三天元 Prime Master"
-  ],
-  "moves": []
+  "moves": [],
+  "src": "外挂/融合"
  },
  {
   "tier": "T3",
@@ -3397,7 +3481,7 @@ const RANK_DATA=[
   "version": "One Below All 借体·绿门全开",
   "ability": "绿门不死、One Below All 借体：可毁灭星球并威胁宇宙结构，物理手段无法真正杀死",
   "peer": "对位 Divine / God Spawn 峰值 120000、Knull 540000",
-  "note": "新增：Immortal Hulk 全开时是 One Below All（造物主之敌）的容器，能开启绿门、把死者带回并腐化现实，属单宇宙级毁灭威胁，故置 T3 档11 · 60000——低于 Divine Spawn 120000（单宇宙造物主），远低于 Knull 540000",
+  "note": "部分采纳：One Below All 借体属单宇宙毁灭级，但从 6 万上调至 9 万即止，仍须低于 Divine Spawn 12 万（God Spawn 为地球/宇宙造物主位格，借体浩克输出上限被肉身卡住）。不采纳 18 万方案——那会让借体反超 Divine Spawn，与\"位格差缩小\"的表述自相矛盾",
   "av": "avatar/T3_10_Immortal-Hulk.jpeg",
   "ty": "",
   "score": {
@@ -3407,7 +3491,7 @@ const RANK_DATA=[
    "enr": 92,
    "int": 72,
    "real": 66,
-   "total": 60000,
+   "total": 90000,
    "uncapped": false
   },
   "rels": [],
@@ -3425,7 +3509,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "暴怒蛮力·越伤越强"
-  ]
+  ],
+  "src": "借体"
  },
  {
   "tier": "T4",
@@ -3463,7 +3548,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "符文王雷电·位面级打击"
-  ]
+  ],
+  "src": "外挂/形态"
  },
  {
   "tier": "T4",
@@ -3503,7 +3589,8 @@ const RANK_DATA=[
   "moves": [
    "奥丁之力",
    "永恒之枪（Gungnir）"
-  ]
+  ],
+  "src": "神话位格"
  },
  {
   "tier": "T4",
@@ -3540,7 +3627,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "黑暗维度能量投射"
-  ]
+  ],
+  "src": "维度领主"
  },
  {
   "tier": "T4",
@@ -3578,7 +3666,8 @@ const RANK_DATA=[
   "moves": [
    "阿戈摩托之眼",
    "维山帝魔法·传送与封印"
-  ]
+  ],
+  "src": "外挂/峰值"
  },
  {
   "tier": "T4",
@@ -3617,7 +3706,8 @@ const RANK_DATA=[
   "moves": [
    "时间穿越",
    "纪元科技装备"
-  ]
+  ],
+  "src": "科技/规则"
  },
  {
   "tier": "T4",
@@ -3655,7 +3745,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "未来装甲火力"
-  ]
+  ],
+  "src": "科技/魔力"
  },
  {
   "tier": "T4",
@@ -3693,7 +3784,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "心灵感应控制"
-  ]
+  ],
+  "src": "本源/心灵"
  },
  {
   "tier": "T4",
@@ -3732,7 +3824,8 @@ const RANK_DATA=[
   "moves": [
    "金属磁力操控",
    "磁场球"
-  ]
+  ],
+  "src": "本源/磁力"
  },
  {
   "tier": "T4",
@@ -3770,7 +3863,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "心灵感应/变种人操控"
-  ]
+  ],
+  "src": "本源/心灵"
  },
  {
   "tier": "T4",
@@ -3807,7 +3901,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "游戏规则权能"
-  ]
+  ],
+  "src": "规则态"
  },
  {
   "tier": "T4",
@@ -3845,7 +3940,8 @@ const RANK_DATA=[
   "moves": [
    "自身机械火力",
    "自愈复制"
-  ]
+  ],
+  "src": "科技"
  },
  {
   "tier": "T4",
@@ -3883,7 +3979,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "月神权能"
-  ]
+  ],
+  "src": "神话位格"
  },
  {
   "tier": "T4",
@@ -3922,7 +4019,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "暗黑魔法"
-  ]
+  ],
+  "src": "外挂"
  },
  {
   "tier": "T4",
@@ -3959,7 +4057,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "基因改造装置"
-  ]
+  ],
+  "src": "外挂"
  },
  {
   "tier": "T4",
@@ -3998,7 +4097,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "装甲科技与神秘术"
-  ]
+  ],
+  "src": "科技/魔力"
  },
  {
   "tier": "T4",
@@ -4039,7 +4139,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "宇宙魔力"
-  ]
+  ],
+  "src": "本源/宝石"
  },
  {
   "tier": "T4",
@@ -4076,7 +4177,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "魔法能量投射"
-  ]
+  ],
+  "src": "本源"
  },
  {
   "tier": "T4",
@@ -4114,7 +4216,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "灵魂宝石·宇宙权能"
-  ]
+  ],
+  "src": "外挂"
  },
  {
   "tier": "T4",
@@ -4153,7 +4256,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "欧米茄射线（Omega Beams）"
-  ]
+  ],
+  "src": "神话位格"
  },
  {
   "tier": "T4",
@@ -4191,7 +4295,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "黑暗侵蚀·附身"
-  ]
+  ],
+  "src": "本源"
  },
  {
   "tier": "T4",
@@ -4242,7 +4347,8 @@ const RANK_DATA=[
    "炎帝",
    "斗帝"
   ],
-  "rank": "21"
+  "rank": "21",
+  "src": "神话位格(国漫)"
  },
  {
   "tier": "T4",
@@ -4293,7 +4399,8 @@ const RANK_DATA=[
   "aka": [
    "王敦",
    "统子哥"
-  ]
+  ],
+  "src": "神话位格(国漫)"
  },
  {
   "tier": "T4",
@@ -4330,7 +4437,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "地狱契约·恶魔权能"
-  ]
+  ],
+  "src": "维度领主"
  },
  {
   "tier": "T4",
@@ -4368,7 +4476,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "神能化身·现实裁决"
-  ]
+  ],
+  "src": "神话位格"
  },
  {
   "tier": "T4",
@@ -4408,7 +4517,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "破坏之力"
-  ]
+  ],
+  "src": "神话位格(日漫)"
  },
  {
   "tier": "T4",
@@ -4449,7 +4559,8 @@ const RANK_DATA=[
   "moves": [
    "瞬间移动",
    "天使权杖"
-  ]
+  ],
+  "src": "神话位格(日漫)"
  },
  {
   "tier": "T4",
@@ -4487,7 +4598,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "暴怒蛮力·越伤越强"
-  ]
+  ],
+  "src": "峰值/失控"
  },
  {
   "tier": "T4",
@@ -4527,7 +4639,8 @@ const RANK_DATA=[
   "moves": [
    "虚无（Void）释放",
    "百万恒星爆发"
-  ]
+  ],
+  "src": "峰值/失控"
  },
  {
   "tier": "T4",
@@ -4565,7 +4678,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "暴怒蛮力·越伤越强"
-  ]
+  ],
+  "src": "峰值"
  },
  {
   "tier": "T4",
@@ -4605,7 +4719,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "成长型连击"
-  ]
+  ],
+  "src": "成长型"
  },
  {
   "tier": "T4",
@@ -4656,7 +4771,8 @@ const RANK_DATA=[
    "修罗神",
    "海神"
   ],
-  "rank": "31"
+  "rank": "31",
+  "src": "神话位格(国漫)"
  },
  {
   "tier": "T4",
@@ -4695,7 +4811,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "100% 精神力释放"
-  ]
+  ],
+  "src": "峰值/精神"
  },
  {
   "tier": "T4",
@@ -4732,7 +4849,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "超级蛮力·热视线"
-  ]
+  ],
+  "src": "峰值"
  },
  {
   "tier": "T4",
@@ -4772,7 +4890,8 @@ const RANK_DATA=[
   "moves": [
    "高阶魔法·死亡一指",
    "不死者军团"
-  ]
+  ],
+  "src": "外挂/军团"
  },
  {
   "tier": "T4",
@@ -4815,7 +4934,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "宇宙时间加速重置"
-  ]
+  ],
+  "src": "规则态"
  },
  {
   "tier": "T4",
@@ -4856,7 +4976,8 @@ const RANK_DATA=[
   "moves": [
    "热视线",
    "超级呼吸与速度"
-  ]
+  ],
+  "src": "峰值"
  },
  {
   "tier": "T4",
@@ -4896,7 +5017,8 @@ const RANK_DATA=[
   "moves": [
    "虚无（Void）释放",
    "百万恒星爆发"
-  ]
+  ],
+  "src": "本源/峰值"
  },
  {
   "tier": "T4",
@@ -4936,7 +5058,8 @@ const RANK_DATA=[
   "moves": [
    "时间停止",
    "现实改写·抹除攻击"
-  ]
+  ],
+  "src": "规则态(游戏)"
  },
  {
   "tier": "T4",
@@ -4974,7 +5097,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "暴怒蛮力·越伤越强"
-  ]
+  ],
+  "src": "峰值"
  },
  {
   "tier": "T4",
@@ -5015,7 +5139,8 @@ const RANK_DATA=[
   "moves": [
    "时间停止（约 5 秒）",
    "白金之星·连打"
-  ]
+  ],
+  "src": "规则态"
  },
  {
   "tier": "T4",
@@ -5054,7 +5179,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "时间停止"
-  ]
+  ],
+  "src": "规则态"
  },
  {
   "tier": "T4",
@@ -5100,7 +5226,8 @@ const RANK_DATA=[
   "moves": [
    "能量斧/枪",
    "领导模块"
-  ]
+  ],
+  "src": "外挂/巨大化"
  },
  {
   "tier": "T4",
@@ -5141,7 +5268,8 @@ const RANK_DATA=[
   "moves": [
    "无限回旋",
    "黄金回旋弹"
-  ]
+  ],
+  "src": "规则态"
  },
  {
   "tier": "T4",
@@ -5181,7 +5309,8 @@ const RANK_DATA=[
   "moves": [
    "灾厄转移他人",
    "平行宇宙复制"
-  ]
+  ],
+  "src": "规则态"
  },
  {
   "tier": "T4",
@@ -5221,7 +5350,8 @@ const RANK_DATA=[
   "moves": [
    "七十三变",
    "三尖两刃刀"
-  ]
+  ],
+  "src": "神话位格"
  },
  {
   "tier": "T4",
@@ -5263,7 +5393,8 @@ const RANK_DATA=[
    "七十二变",
    "筋斗云",
    "金刚不坏·金箍棒"
-  ]
+  ],
+  "src": "神话位格"
  },
  {
   "tier": "T4",
@@ -5309,7 +5440,8 @@ const RANK_DATA=[
   "moves": [
    "能量斧/枪",
    "领导模块"
-  ]
+  ],
+  "src": "神性激活"
  },
  {
   "tier": "T4",
@@ -5350,7 +5482,8 @@ const RANK_DATA=[
   "moves": [
    "三头六臂",
    "风火轮·乾坤圈"
-  ]
+  ],
+  "src": "神话位格"
  },
  {
   "tier": "T4",
@@ -5390,7 +5523,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "蛮力·火焰"
-  ]
+  ],
+  "src": "神话位格"
  },
  {
   "tier": "T4",
@@ -5431,7 +5565,8 @@ const RANK_DATA=[
   "moves": [
    "地狱链斧",
    "死灵魔法"
-  ]
+  ],
+  "src": "本源/外挂"
  },
  {
   "tier": "T4",
@@ -5471,7 +5606,8 @@ const RANK_DATA=[
   "moves": [
    "热视线",
    "超级呼吸/速度"
-  ]
+  ],
+  "src": "本源"
  },
  {
   "tier": "T4",
@@ -5511,7 +5647,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "九头擒拿"
-  ]
+  ],
+  "src": "神话位格"
  },
  {
   "tier": "T4",
@@ -5549,7 +5686,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "雷神之锤·雷电召唤"
-  ]
+  ],
+  "src": "神话位格"
  },
  {
   "tier": "T5",
@@ -5591,7 +5729,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "融合炮"
-  ]
+  ],
+  "src": "外挂/改造"
  },
  {
   "tier": "T5",
@@ -5630,7 +5769,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "能量弓"
-  ]
+  ],
+  "src": "神性激活"
  },
  {
   "tier": "T5",
@@ -5672,7 +5812,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "双枪·兽型蛮力"
-  ]
+  ],
+  "src": "神性激活"
  },
  {
   "tier": "T5",
@@ -5710,7 +5851,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "反物质操控"
-  ]
+  ],
+  "src": "本源"
  },
  {
   "tier": "T5",
@@ -5748,7 +5890,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "神力·金牛冲撞"
-  ]
+  ],
+  "src": "神话位格"
  },
  {
   "tier": "T5",
@@ -5794,7 +5937,8 @@ const RANK_DATA=[
   "moves": [
    "能量斧/枪",
    "领导模块"
-  ]
+  ],
+  "src": "外挂/合体"
  },
  {
   "tier": "T5",
@@ -5831,7 +5975,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "力场屏障·隐形"
-  ]
+  ],
+  "src": "峰值"
  },
  {
   "tier": "T5",
@@ -5872,7 +6017,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "组合体蛮力与齐射火力"
-  ]
+  ],
+  "src": "合体"
  },
  {
   "tier": "T5",
@@ -5909,7 +6055,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "收集器科技装置"
-  ]
+  ],
+  "src": "科技/长寿"
  },
  {
   "tier": "T5",
@@ -5948,7 +6095,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "组合体蛮力与齐射火力"
-  ]
+  ],
+  "src": "合体"
  },
  {
   "tier": "T5",
@@ -5988,7 +6136,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "恒星能量操控"
-  ]
+  ],
+  "src": "外挂/形态"
  },
  {
   "tier": "T5",
@@ -6026,7 +6175,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "组合体蛮力与齐射火力"
-  ]
+  ],
+  "src": "合体"
  },
  {
   "tier": "T5",
@@ -6063,7 +6213,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "离子能量投射"
-  ]
+  ],
+  "src": "外挂/离子"
  },
  {
   "tier": "T5",
@@ -6102,7 +6253,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "组合体蛮力与齐射火力"
-  ]
+  ],
+  "src": "合体"
  },
  {
   "tier": "T5",
@@ -6152,7 +6304,8 @@ const RANK_DATA=[
    "黑龙·天",
    "天"
   ],
-  "rank": "15"
+  "rank": "15",
+  "src": "神话位格(国漫)"
  },
  {
   "tier": "T5",
@@ -6189,7 +6342,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "宇宙权杖（Universal Weapon）"
-  ]
+  ],
+  "src": "外挂/武器"
  },
  {
   "tier": "T5",
@@ -6227,7 +6381,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "组合体蛮力与齐射火力"
-  ]
+  ],
+  "src": "合体"
  },
  {
   "tier": "T5",
@@ -6266,7 +6421,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "组合体蛮力与齐射火力"
-  ]
+  ],
+  "src": "合体"
  },
  {
   "tier": "T5",
@@ -6308,7 +6464,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "柱之生物·生物改造"
-  ]
+  ],
+  "src": "生物极限"
  },
  {
   "tier": "T5",
@@ -6348,7 +6505,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "组合体蛮力与齐射火力"
-  ]
+  ],
+  "src": "合体"
  },
  {
   "tier": "T5",
@@ -6386,7 +6544,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "组合体蛮力与齐射火力"
-  ]
+  ],
+  "src": "合体"
  },
  {
   "tier": "T5",
@@ -6423,7 +6582,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "心灵控制"
-  ]
+  ],
+  "src": "本源/精神"
  },
  {
   "tier": "T5",
@@ -6461,7 +6621,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "组合体蛮力与齐射火力"
-  ]
+  ],
+  "src": "合体"
  },
  {
   "tier": "T5",
@@ -6507,7 +6668,8 @@ const RANK_DATA=[
   "moves": [
    "能量斧/枪",
    "领导模块"
-  ]
+  ],
+  "src": "神性激活"
  },
  {
   "tier": "T5",
@@ -6545,7 +6707,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "意念与科技武器"
-  ]
+  ],
+  "src": "本源/科技"
  },
  {
   "tier": "T5",
@@ -6590,7 +6753,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "融合炮"
-  ]
+  ],
+  "src": "科技/领袖"
  },
  {
   "tier": "T5",
@@ -6627,7 +6791,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "火焰喷射·新星爆发"
-  ]
+  ],
+  "src": "本源"
  },
  {
   "tier": "T5",
@@ -6666,7 +6831,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "宇宙能量射线·飞行"
-  ]
+  ],
+  "src": "本源"
  },
  {
   "tier": "T5",
@@ -6706,7 +6872,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "宇宙能量·蛮力"
-  ]
+  ],
+  "src": "本源"
  },
  {
   "tier": "T5",
@@ -6743,7 +6910,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "冰冻分子结构·绝对零度"
-  ]
+  ],
+  "src": "本源/Omega"
  },
  {
   "tier": "T5",
@@ -6780,7 +6948,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "基因改造装置"
-  ]
+  ],
+  "src": "科技"
  },
  {
   "tier": "T5",
@@ -6832,7 +7001,8 @@ const RANK_DATA=[
    "五条悟",
    "Gojo",
    "最强咒术师"
-  ]
+  ],
+  "src": "规则态/峰值"
  },
  {
   "tier": "T5",
@@ -6873,7 +7043,8 @@ const RANK_DATA=[
    "解（斩击）",
    "捌（火焰）",
    "拆神级咒力"
-  ]
+  ],
+  "src": "规则态/峰值"
  },
  {
   "tier": "T5",
@@ -6913,7 +7084,8 @@ const RANK_DATA=[
   "moves": [
    "共杀灰骨",
    "膨胀求道玉"
-  ]
+  ],
+  "src": "神话位格(日漫)"
  },
  {
   "tier": "T5",
@@ -6956,7 +7128,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "机械恐龙蛮力·火焰吐息"
-  ]
+  ],
+  "src": "科技/蛮力"
  },
  {
   "tier": "T5",
@@ -6996,7 +7169,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "灭绝进化·越打越强"
-  ]
+  ],
+  "src": "生物进化"
  },
  {
   "tier": "T5",
@@ -7036,7 +7210,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "六主神力·雷电召唤"
-  ]
+  ],
+  "src": "神话位格"
  },
  {
   "tier": "T5",
@@ -7079,7 +7254,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "变形飞行·导弹"
-  ]
+  ],
+  "src": "科技/空战"
  },
  {
   "tier": "T5",
@@ -7121,7 +7297,8 @@ const RANK_DATA=[
   "moves": [
    "自在极意功",
    "瞬间移动"
-  ]
+  ],
+  "src": "神话位格(日漫)"
  },
  {
   "tier": "T5",
@@ -7173,7 +7350,8 @@ const RANK_DATA=[
    "五条悟",
    "Gojo",
    "最强咒术师"
-  ]
+  ],
+  "src": "规则态"
  },
  {
   "tier": "T5",
@@ -7214,7 +7392,8 @@ const RANK_DATA=[
    "解（斩击）",
    "捌（火焰）",
    "拆神级咒力"
-  ]
+  ],
+  "src": "规则态"
  },
  {
   "tier": "T5",
@@ -7255,7 +7434,8 @@ const RANK_DATA=[
   "moves": [
    "大爆炸攻击",
    "伽马爆裂"
-  ]
+  ],
+  "src": "神话位格(日漫)"
  },
  {
   "tier": "T5",
@@ -7302,7 +7482,8 @@ const RANK_DATA=[
   "moves": [
    "五档·橡胶自由变形",
    "尼卡弹速"
-  ]
+  ],
+  "src": "神话位格(日漫)"
  },
  {
   "tier": "T5",
@@ -7345,7 +7526,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "磁带军团·音波"
-  ]
+  ],
+  "src": "科技/情报"
  },
  {
   "tier": "T5",
@@ -7385,7 +7567,8 @@ const RANK_DATA=[
   "moves": [
    "尾兽玉",
    "须佐能乎/轮回眼·天手力"
-  ]
+  ],
+  "src": "神话位格(日漫)"
  },
  {
   "tier": "T5",
@@ -7435,7 +7618,8 @@ const RANK_DATA=[
    "Jajanken（石头·剪刀·拳头三态）",
    "绝（Zetsu）压制气息",
    "猜猜拳·石头重击"
-  ]
+  ],
+  "src": ""
  },
  {
   "tier": "T5",
@@ -7475,7 +7659,8 @@ const RANK_DATA=[
   "moves": [
    "月牙天冲（终解）",
    "虚化"
-  ]
+  ],
+  "src": "神话位格(日漫)"
  },
  {
   "tier": "T5",
@@ -7515,7 +7700,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "灾祸转嫁（追击者厄运反噬）"
-  ]
+  ],
+  "src": "规则态"
  },
  {
   "tier": "T5",
@@ -7554,7 +7740,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "天气操控"
-  ]
+  ],
+  "src": "规则态"
  },
  {
   "tier": "T5",
@@ -7594,7 +7781,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "九齿钉耙"
-  ]
+  ],
+  "src": "神话位格"
  },
  {
   "tier": "T5",
@@ -7634,7 +7822,8 @@ const RANK_DATA=[
   "moves": [
    "物体炸弹",
    "阵亡回溯（BtD）"
-  ]
+  ],
+  "src": "规则态"
  },
  {
   "tier": "T5",
@@ -7674,7 +7863,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "降妖宝杖"
-  ]
+  ],
+  "src": "神话位格"
  },
  {
   "tier": "T5",
@@ -7714,7 +7904,8 @@ const RANK_DATA=[
   "moves": [
    "时间删除",
    "绯红预知"
-  ]
+  ],
+  "src": "规则态"
  },
  {
   "tier": "T5",
@@ -7762,7 +7953,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "方舟反应炉·掌心/胸口光束"
-  ]
+  ],
+  "src": "科技/峰值"
  },
  {
   "tier": "T5",
@@ -7807,7 +7999,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "装甲火力·重拳"
-  ]
+  ],
+  "src": "科技/重装"
  },
  {
   "tier": "T5",
@@ -7849,7 +8042,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "十戒指能量操控"
-  ]
+  ],
+  "src": "科技/秘术"
  },
  {
   "tier": "T5",
@@ -7891,7 +8085,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "火焰吐息·蛮力"
-  ]
+  ],
+  "src": "生物/巨兽"
  },
  {
   "tier": "T6",
@@ -7931,7 +8126,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "白龙冲撞"
-  ]
+  ],
+  "src": "神话位格"
  },
  {
   "tier": "T6",
@@ -7971,7 +8167,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "海洋操控·超人力气"
-  ]
+  ],
+  "src": "本源"
  },
  {
   "tier": "T6",
@@ -8009,7 +8206,8 @@ const RANK_DATA=[
   "powers": [
    "能量冲击+飞行"
   ],
-  "moves": []
+  "moves": [],
+  "src": "本源"
  },
  {
   "tier": "T6",
@@ -8047,7 +8245,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "石头蛮力"
-  ]
+  ],
+  "src": "本源"
  },
  {
   "tier": "T6",
@@ -8085,7 +8284,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "身体拉伸变形"
-  ]
+  ],
+  "src": "科技/智力"
  },
  {
   "tier": "T6",
@@ -8123,7 +8323,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "暴怒蛮力·越伤越强"
-  ]
+  ],
+  "src": "本源/峰值"
  },
  {
   "tier": "T6",
@@ -8162,7 +8363,8 @@ const RANK_DATA=[
   "moves": [
    "艾德曼钢爪",
    "自愈再生"
-  ]
+  ],
+  "src": "本源/自愈"
  },
  {
   "tier": "T6",
@@ -8200,7 +8402,8 @@ const RANK_DATA=[
   "moves": [
    "蛛丝发射",
    "蜘蛛感应"
-  ]
+  ],
+  "src": "本源"
  },
  {
   "tier": "T6",
@@ -8237,7 +8440,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "蛛丝发射·蜘蛛感应"
-  ]
+  ],
+  "src": "本源"
  },
  {
   "tier": "T6",
@@ -8275,7 +8479,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "蛛丝发射·蜘蛛感应"
-  ]
+  ],
+  "src": "本源"
  },
  {
   "tier": "T6",
@@ -8314,7 +8519,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "蛛丝发射·蜘蛛感应"
-  ]
+  ],
+  "src": "本源/装备"
  },
  {
   "tier": "T6",
@@ -8351,7 +8557,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "捕食吸取·利爪"
-  ]
+  ],
+  "src": "本源/吞噬"
  },
  {
   "tier": "T6",
@@ -8388,7 +8595,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "空间孔洞传送"
-  ]
+  ],
+  "src": "规则态"
  },
  {
   "tier": "T6",
@@ -8427,7 +8635,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "身体变形伸缩"
-  ]
+  ],
+  "src": "本源"
  },
  {
   "tier": "T6",
@@ -8466,7 +8675,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "月神装备·月牙镖"
-  ]
+  ],
+  "src": "神话位格/装备"
  },
  {
   "tier": "T6",
@@ -8503,7 +8713,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "光学冲击射线"
-  ]
+  ],
+  "src": "本源"
  },
  {
   "tier": "T6",
@@ -8542,7 +8753,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "武术宗师·气"
-  ]
+  ],
+  "src": "科技/武术"
  },
  {
   "tier": "T6",
@@ -8583,7 +8795,8 @@ const RANK_DATA=[
   "moves": [
    "皮姆粒子缩放",
    "蚁群通讯"
-  ]
+  ],
+  "src": "科技/装备"
  },
  {
   "tier": "T6",
@@ -8623,7 +8836,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "缩小·蜂针飞行"
-  ]
+  ],
+  "src": "科技/装备"
  },
  {
   "tier": "T6",
@@ -8663,7 +8877,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "缩放与蚁力"
-  ]
+  ],
+  "src": "科技/装备"
  },
  {
   "tier": "T6",
@@ -8700,7 +8915,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "海洋操控·超人力气"
-  ]
+  ],
+  "src": "本源"
  },
  {
   "tier": "T6",
@@ -8737,7 +8953,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "金属磁力"
-  ]
+  ],
+  "src": "本源"
  },
  {
   "tier": "T6",
@@ -8774,7 +8991,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "吸血与风暴"
-  ]
+  ],
+  "src": "本源"
  },
  {
   "tier": "T6",
@@ -8811,7 +9029,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "太阳能火焰"
-  ]
+  ],
+  "src": "本源"
  },
  {
   "tier": "T6",
@@ -8848,7 +9067,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "电流操控"
-  ]
+  ],
+  "src": "本源"
  },
  {
   "tier": "T6",
@@ -8885,7 +9105,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "蜕皮变形"
-  ]
+  ],
+  "src": "本源"
  },
  {
   "tier": "T6",
@@ -8922,7 +9143,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "骨刃投射"
-  ]
+  ],
+  "src": "本源"
  },
  {
   "tier": "T6",
@@ -8960,7 +9182,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "变形伪装"
-  ]
+  ],
+  "src": "本源"
  },
  {
   "tier": "T6",
@@ -8997,7 +9220,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "心灵异能"
-  ]
+  ],
+  "src": "科技"
  },
  {
   "tier": "T6",
@@ -9034,7 +9258,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "空间传送"
-  ]
+  ],
+  "src": "科技/时空"
  },
  {
   "tier": "T6",
@@ -9071,7 +9296,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "变异物质投射"
-  ]
+  ],
+  "src": "本源"
  },
  {
   "tier": "T6",
@@ -9108,7 +9334,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "眩晕场"
-  ]
+  ],
+  "src": "本源/精神"
  },
  {
   "tier": "T6",
@@ -9144,7 +9371,8 @@ const RANK_DATA=[
    "地热装甲+飞行",
    "cyborg 后 T6 中"
   ],
-  "moves": []
+  "moves": [],
+  "src": "科技/装甲"
  },
  {
   "tier": "T6",
@@ -9179,7 +9407,8 @@ const RANK_DATA=[
   "powers": [
    "地热能量与飞行"
   ],
-  "moves": []
+  "moves": [],
+  "src": "科技/装甲"
  },
  {
   "tier": "T6",
@@ -9214,7 +9443,8 @@ const RANK_DATA=[
   "powers": [
    "装备型蜘蛛侠系反派"
   ],
-  "moves": []
+  "moves": [],
+  "src": "科技/装备"
  },
  {
   "tier": "T6",
@@ -9252,7 +9482,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "松鼠通讯·蛮力"
-  ]
+  ],
+  "src": "本源/喜剧外挂"
  },
  {
   "tier": "T6",
@@ -9292,7 +9523,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "月神装备·月牙镖"
-  ]
+  ],
+  "src": "神话位格/人格"
  },
  {
   "tier": "T6",
@@ -9332,7 +9564,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "月神装备·月牙镖"
-  ]
+  ],
+  "src": "科技/人格"
  },
  {
   "tier": "T6",
@@ -9371,7 +9604,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "海神三叉戟·海洋操控"
-  ]
+  ],
+  "src": "本源"
  },
  {
   "tier": "T6",
@@ -9410,7 +9644,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "变形与心灵感应·火星视觉"
-  ]
+  ],
+  "src": "本源"
  },
  {
   "tier": "T6",
@@ -9449,7 +9684,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "绿灯戒指·能量构形"
-  ]
+  ],
+  "src": "科技/戒指"
  },
  {
   "tier": "T6",
@@ -9488,7 +9724,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "神速力奔跑·超级速度"
-  ]
+  ],
+  "src": "本源/神速力"
  },
  {
   "tier": "T6",
@@ -9527,7 +9764,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "热视线·超级力气"
-  ]
+  ],
+  "src": "本源"
  },
  {
   "tier": "T6",
@@ -9567,7 +9805,8 @@ const RANK_DATA=[
   "moves": [
    "装备与战术",
    "钩枪/道具"
-  ]
+  ],
+  "src": "科技/凡人"
  },
  {
   "tier": "T6",
@@ -9609,7 +9848,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "神速力奔跑·超级速度"
-  ]
+  ],
+  "src": "本源/神速力"
  },
  {
   "tier": "T6",
@@ -9651,7 +9891,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "神速力奔跑·超级速度"
-  ]
+  ],
+  "src": "本源/神速力"
  },
  {
   "tier": "T6",
@@ -9691,7 +9932,8 @@ const RANK_DATA=[
   "moves": [
    "龟派气功",
    "瞬间移动"
-  ]
+  ],
+  "src": "神话位格(日漫)"
  },
  {
   "tier": "T6",
@@ -9731,7 +9973,8 @@ const RANK_DATA=[
   "moves": [
    "尾兽玉",
    "须佐能乎/轮回眼·天手力"
-  ]
+  ],
+  "src": "神话位格(日漫)"
  },
  {
   "tier": "T6",
@@ -9775,7 +10018,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "橡胶枪·橡胶火箭"
-  ]
+  ],
+  "src": "神话位格(日漫)"
  },
  {
   "tier": "T6",
@@ -9815,7 +10059,8 @@ const RANK_DATA=[
   "moves": [
    "月牙天冲（终解）",
    "虚化"
-  ]
+  ],
+  "src": "神话位格(日漫)"
  },
  {
   "tier": "T6",
@@ -9857,7 +10102,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "神速力奔跑·超级速度"
-  ]
+  ],
+  "src": "本源/神速力"
  },
  {
   "tier": "T6",
@@ -9896,7 +10142,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "呼吸法·流派招式"
-  ]
+  ],
+  "src": "规则态/剑术"
  },
  {
   "tier": "T6",
@@ -9936,7 +10183,8 @@ const RANK_DATA=[
   "moves": [
    "One For All 100%",
    " Deku 踢击"
-  ]
+  ],
+  "src": "外挂/峰值"
  },
  {
   "tier": "T6",
@@ -9975,7 +10223,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "火龙拳·火炎"
-  ]
+  ],
+  "src": "规则态/魔法"
  },
  {
   "tier": "T6",
@@ -10019,7 +10268,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "时间减速·弹药"
-  ]
+  ],
+  "src": "规则态"
  },
  {
   "tier": "T6",
@@ -10056,7 +10306,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "替身专属能力"
-  ]
+  ],
+  "src": "规则态"
  },
  {
   "tier": "T6",
@@ -10101,7 +10352,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "重装机炮与导弹"
-  ]
+  ],
+  "src": "科技/装甲"
  },
  {
   "tier": "T6",
@@ -10148,7 +10400,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "机械炮拳·连发导弹"
-  ]
+  ],
+  "src": ""
  },
  {
   "tier": "T6",
@@ -10192,7 +10445,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "装甲火力"
-  ]
+  ],
+  "src": "科技/装甲"
  },
  {
   "tier": "T6",
@@ -10236,7 +10490,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "装甲火力"
-  ]
+  ],
+  "src": "科技/装甲"
  },
  {
   "tier": "T6",
@@ -10279,7 +10534,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "装甲火力"
-  ]
+  ],
+  "src": "科技/装甲"
  },
  {
   "tier": "T6",
@@ -10322,7 +10578,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "装甲火力"
-  ]
+  ],
+  "src": "科技/装甲"
  },
  {
   "tier": "T6",
@@ -10363,7 +10620,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "装甲火力"
-  ]
+  ],
+  "src": "科技/装甲"
  },
  {
   "tier": "T6",
@@ -10404,7 +10662,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "装甲火力"
-  ]
+  ],
+  "src": "科技/装甲"
  },
  {
   "tier": "T6",
@@ -10441,7 +10700,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "天兵兵器"
-  ]
+  ],
+  "src": "神话位格"
  },
  {
   "tier": "T7",
@@ -10479,7 +10739,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "身体变形"
-  ]
+  ],
+  "src": "科技/枪手"
  },
  {
   "tier": "T7",
@@ -10517,7 +10778,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "甲壳冲撞"
-  ]
+  ],
+  "src": "生物改造"
  },
  {
   "tier": "T7",
@@ -10555,7 +10817,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "智能道具"
-  ]
+  ],
+  "src": "科技/智力"
  },
  {
   "tier": "T7",
@@ -10592,7 +10855,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "枪械与爆裂装置"
-  ]
+  ],
+  "src": "科技/战术"
  },
  {
   "tier": "T7",
@@ -10630,7 +10894,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "地底怪物军团"
-  ]
+  ],
+  "src": "科技/装备"
  },
  {
   "tier": "T7",
@@ -10667,7 +10932,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "机关陷阱"
-  ]
+  ],
+  "src": "科技/机关"
  },
  {
   "tier": "T7",
@@ -10704,7 +10970,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "电磁鞭"
-  ]
+  ],
+  "src": "科技/武器"
  },
  {
   "tier": "T7",
@@ -10742,7 +11009,8 @@ const RANK_DATA=[
   "moves": [
    "悬浮滑翔",
    "桌面撞击"
-  ]
+  ],
+  "src": ""
  },
  {
   "tier": "T7",
@@ -10780,7 +11048,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "伪装"
-  ]
+  ],
+  "src": "凡人/间谍"
  },
  {
   "tier": "T7",
@@ -10816,7 +11085,8 @@ const RANK_DATA=[
    "10~11 轮回记忆",
    "非不死不灭"
   ],
-  "moves": []
+  "moves": [],
+  "src": "凡人/轮回"
  },
  {
   "tier": "T7",
@@ -10855,7 +11125,8 @@ const RANK_DATA=[
    "神盾特工",
    "凡人战斗"
   ],
-  "moves": []
+  "moves": [],
+  "src": "凡人/特工"
  },
  {
   "tier": "T7",
@@ -10894,7 +11165,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "心灵异能"
-  ]
+  ],
+  "src": "科技(MCU)"
  },
  {
   "tier": "T7",
@@ -10935,7 +11207,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "岩石蛮力·锤击"
-  ]
+  ],
+  "src": "生物(MCU)"
  },
  {
   "tier": "T7",
@@ -10973,7 +11246,8 @@ const RANK_DATA=[
    "喜剧角色",
    "嘴炮为主"
   ],
-  "moves": []
+  "moves": [],
+  "src": "凡人/喜剧"
  },
  {
   "tier": "T7",
@@ -11010,7 +11284,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "战术装备·武士刀"
-  ]
+  ],
+  "src": "凡人/巅峰"
  },
  {
   "tier": "T7",
@@ -11048,7 +11323,8 @@ const RANK_DATA=[
   "powers": [
    "神盾特工"
   ],
-  "moves": []
+  "moves": [],
+  "src": "凡人(MCU)"
  },
  {
   "tier": "T7",
@@ -11083,7 +11359,8 @@ const RANK_DATA=[
   "powers": [
    "地底类人仆从群"
   ],
-  "moves": []
+  "moves": [],
+  "src": "种族/仆从"
  },
  {
   "tier": "T7",
@@ -11118,7 +11395,8 @@ const RANK_DATA=[
   "powers": [
    "常规职业战力"
   ],
-  "moves": []
+  "moves": [],
+  "src": "凡人/职业"
  },
  {
   "tier": "T7",
@@ -11155,7 +11433,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "替身专属能力"
-  ]
+  ],
+  "src": "规则态/弱替身"
  },
  {
   "tier": "T7",
@@ -11190,7 +11469,8 @@ const RANK_DATA=[
   "powers": [
    "精怪与凡人武将"
   ],
-  "moves": []
+  "moves": [],
+  "src": "神话位格/低阶"
  },
  {
   "tier": "T7",
@@ -11228,7 +11508,8 @@ const RANK_DATA=[
   ],
   "moves": [
    "科技与机械苍蝇"
-  ]
+  ],
+  "src": "科技/突变"
  },
  {
   "tier": "T7",
@@ -11269,6 +11550,7 @@ const RANK_DATA=[
    "无战甲无超能力",
    "奠定斯塔克工业与神盾局科技基础"
   ],
-  "moves": []
+  "moves": [],
+  "src": "凡人/天才"
  }
 ];

@@ -8,7 +8,7 @@ const count = document.getElementById('count');
 const modal = document.getElementById('modal');
 const modalBody = document.getElementById('modalBody');
 const toast = document.getElementById('toast');
-const VERSION = 'v1.8.12';
+const VERSION = 'v1.8.13';
 const homeBtn = document.getElementById('homeBtn');
 const backTop = document.getElementById('backTop');
 
@@ -24,6 +24,7 @@ const I18N = {
     total: '共 {n} 名',
     background: '故事背景',
     abilities: '核心能力',
+  peakSource: '峰值来源',
     source: '原作 / 漫画',
     media: '电影 / 动画 / 游戏改编',
     peer: '同级对位',
@@ -164,6 +165,7 @@ const I18N = {
     total: '{n} characters',
     background: 'Background',
     abilities: 'Abilities',
+  peakSource: 'Peak source',
     source: 'Source / Comics',
     media: 'Film / Anime / Game',
     peer: 'Peer',
@@ -423,7 +425,7 @@ function fmtPower(r){const sc=r.score||r;return sc.uncapped?'∞':'×'+Number(sc
 function fmtAxis(v){return v==null?'–':Number(v).toFixed(1);}
 let HIDDEN = loadHidden();
 function isHidden(name){ return HIDDEN.includes(name); }
-function bust(src){return src?src+(src.includes('?')?'&':'?')+'v=20261229p':src;}
+function bust(src){return src?src+(src.includes('?')?'&':'?')+'v=20261229q':src;}
 function avatarHtml(r, cls){
   const src=bust(r.av||'');
   const eager=/cmp-av|modal-av/.test(cls);
@@ -565,7 +567,7 @@ function render(){
       card.innerHTML=`${av}
         <div class="body">
           <div class="name">${esc(dispName(r))}</div>
-          <div class="badges"><span class="badge sys">${esc(sysName(r.system))}</span><span class="badge seq">#${seqMap[r.name]}</span><span class="badge">${esc(r.version)}</span></div>
+          <div class="badges"><span class="badge sys">${esc(sysName(r.system))}</span><span class="badge seq">#${seqMap[r.name]}</span><span class="badge">${esc(r.version)}</span>${r.src?`<span class="badge src">${esc(r.src)}</span>`:''}</div>
           ${scoreLine(r)}
           <p class="ability">${esc(r.ability)}</p>
           ${ty}
@@ -768,6 +770,7 @@ function openDetail(name){
     ${moves?`<div class="modal-section"><b>${t('moves')}</b>${moves}</div>`:''}
     ${comics}
     ${films}
+    ${r.src?`<div class="modal-section"><b>${t('peakSource')}</b><p>${esc(r.src)}</p></div>`:''}
     ${r.peer?`<div class="modal-section"><b>${t('peer')}</b><p>${esc(r.peer)}</p></div>`:''}
     ${(_noteTxt)?`<div class="modal-section"><b>${t('note')}</b><p>${esc(_noteTxt)}</p></div>`:''}
     ${ty}

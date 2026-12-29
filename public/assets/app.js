@@ -8,7 +8,7 @@ const count = document.getElementById('count');
 const modal = document.getElementById('modal');
 const modalBody = document.getElementById('modalBody');
 const toast = document.getElementById('toast');
-const VERSION = 'v1.8.22';
+const VERSION = 'v1.8.23';
 const homeBtn = document.getElementById('homeBtn');
 const backTop = document.getElementById('backTop');
 
@@ -425,7 +425,7 @@ function fmtPower(r){const sc=r.score||r;return sc.uncapped?'∞':'×'+Number(sc
 function fmtAxis(v){return v==null?'–':Number(v).toFixed(1);}
 let HIDDEN = loadHidden();
 function isHidden(name){ return HIDDEN.includes(name); }
-function bust(src){return src?src+(src.includes('?')?'&':'?')+'v=20261229z':src;}
+function bust(src){return src?src+(src.includes('?')?'&':'?')+'v=20261229za':src;}
 function avatarHtml(r, cls){
   const src=bust(r.av||'');
   const eager=/cmp-av|modal-av/.test(cls);
@@ -1615,50 +1615,54 @@ const BOARD_SCENE = {
 };
 
 function actsOf(r, n){
-  const out = (r.powers || []).map(x=>String(x).replace(/\s+/g, ' ').trim()).filter(Boolean);
-  const ab = String(r.power || r.ability || '').split(/[、,，;；]/).map(x=>x.trim()).filter(Boolean);
-  const all = out.concat(ab).filter((x, i, a)=>a.indexOf(x) === i);
-  return all.slice(0, n || 2);
-}
-
-function shortAct(x, cap){
-  const c = cap || 14;
-  return x.length > c ? x.slice(0, c) : x;
+  const raw = [].concat(r.powers || [], r.moves || [], [r.ability || '', r.version || '']);
+  const toks = [];
+  raw.forEach(x=>{
+    String(x).split(/[、,，;；\/|]+/).forEach(t=>{
+      const v = String(t).replace(/[\s。.!！?？]+/g, '').trim();
+      if (v.length >= 2 && v.length <= 12 && !/^(常态|峰值|本体|传说|角色)$/.test(v) && toks.indexOf(v) < 0) toks.push(v);
+    });
+  });
+  return toks.slice(0, n || 4);
 }
 
 function boardScenario(b, r, list, idx){
   const sc = (BOARD_SCENE[b.key] || BOARD_SCENE.support)[lang === 'en' ? 'en' : 'zh'];
-  const me = actsOf(r, 2);
+  const en = lang === 'en';
+  const L = AXIS_LABEL[lang] || AXIS_LABEL.zh;
   const prev = idx > 0 ? list[idx - 1] : null;
   const next = idx < list.length - 1 ? list[idx + 1] : null;
-  const L = AXIS_LABEL[lang] || AXIS_LABEL.zh;
-  const pick = (o, k)=>{
-    const a = actsOf(o, 2);
-    return a[k] ? shortAct(a[k]) : '—';
-  };
-  const one = (o, axisK, ahead)=>{
-    const ov = Number(o.score[b.axis]).toFixed(1), mv = Number(r.score[b.axis]).toFixed(1);
-    const other = Number(o.score[axisK]).toFixed(1), mine = Number(r.score[axisK]).toFixed(1);
-    if (lang === 'en'){
-      return '【vs ' + dispName(o) + '（' + o.tier + ' #' + o.rank + '）】Scenario: ' + sc.scene + '. '
-        + dispName(r) + ' opens with「' + shortAct(me[0] || '—') + '」' + (me[1] ? ' and follows with「' + shortAct(me[1]) + '」' : '') + ', '
-        + dispName(o) + ' can only answer with「' + pick(o, 0) + '」' + (actsOf(o, 2)[1] ? ' /「' + pick(o, 1) + '」' : '') + '. '
-        + 'So the test「' + sc.win + '」is met by ' + (ahead ? dispName(r) : dispName(o)) + ' — that is what the ' + L[b.axis] + ' gap (' + mv + ' vs ' + ov + ') is measuring.';
+  const meTok = actsOf(r, 4);
+  const A = meTok[0] || '—', B = meTok[1] || '';
+  const build = (o, isPrev)=>{
+    const oTok = actsOf(o, 4);
+    const U = oTok[0] || '—', V = oTok[1] || '';
+    const rows = decideAxes(b, r, o);
+    const main = rows[0];
+    const winMe = main.d > 0; // 本角色在该榜口径下占优
+    const mv = Number(r.score[main.k]).toFixed(1), ov = Number(o.score[main.k]).toFixed(1), dd = Math.abs(main.d).toFixed(1);
+    const who = dispName(o) + '（' + o.tier + ' #' + o.rank + '）';
+    if (en){
+      return '【vs ' + who + '】Scenario: ' + sc.scene + '. Step 1 — ' + dispName(r) + ' uses 「' + A + '」' + (B ? ', step 2 — 「' + B + '」 to close it out' : ' (single layer)') + '; ' + dispName(o) + ' answers with 「' + U + '」' + (V ? ' / 「' + V + '」' : '') + '. '
+        + (winMe ? dispName(r) + ' holds two layers and covers「' + sc.win + '」; ' + dispName(o) + ' stays on one layer, so the exchange goes to ' + dispName(r) + '.'
+                 : dispName(o) + ' finishes with 「' + U + '」+「' + V + '」and covers「' + sc.win + '」; ' + dispName(r) + ' only reaches 「' + A + '」, the closing step is missing, so the exchange goes to ' + dispName(o) + '.')
+        + ' This is what ' + L[main.k] + ' ' + mv + ' vs ' + ov + ' (weighted gap ' + dd + ') measures.';
     }
-    return '【对位 ' + dispName(o) + '（' + o.tier + ' #' + o.rank + '）】场景：' + sc.scene + '。'
-      + dispName(r) + '一方的解法是用「' + shortAct(me[0] || '—') + '」' + (me[1] ? '，接「' + shortAct(me[1]) + '」补位' : '') + '；'
-      + dispName(o) + '能拿出的是「' + pick(o, 0) + '」' + (actsOf(o, 2)[1] ? '、「' + pick(o, 1) + '」' : '') + '。'
-      + '按设定对位，「' + sc.win + '」这一关由 ' + (ahead ? dispName(r) : dispName(o)) + ' 解决，'
-      + '这正是 ' + L[b.axis] + ' ' + mv + ' vs ' + ov + ' 的实质差（对方在该维之外的手段仅为「' + pick(o, 0) + '」，覆盖不到该场景）。';
+    return '【对位 ' + who + '】场景：' + sc.scene + '。第一步 ' + dispName(r) + ' 用「' + A + '」' + (B ? '，第二步接「' + B + '」收尾' : '（只有单层手段）') + '；'
+      + dispName(o) + ' 的应对是「' + U + '」' + (V ? '，再接「' + V + '」' : '') + '。'
+      + (winMe
+        ? '两步合起来，' + dispName(r) + ' 能覆盖「' + sc.win + '」；' + dispName(o) + ' 停在「' + U + '」这一层' + (V ? '（另一层「' + V + '」不落在该场景的关键环节）' : '，没有第二层手段') + '，所以这一关判给 ' + dispName(r) + '。'
+        : dispName(o) + ' 用「' + U + '」加「' + V + '」完成「' + sc.win + '」；' + dispName(r) + ' 只能推到「' + A + '」，缺收尾那一步，这一关判给 ' + dispName(o) + '。')
+      + '对应 ' + L[main.k] + ' ' + mv + ' vs ' + ov + '（加权差 ' + dd + '）。';
   };
   const segs = [];
-  if (prev) segs.push(one(prev.r, prev.r.score[b.axis] >= r.score[b.axis] ? b.axis : (b.second || b.axis), false));
-  if (next) segs.push(one(next.r, next.r.score[b.axis] >= r.score[b.axis] ? b.axis : (b.second || b.axis), true));
-  if (!segs.length) segs.push(lang === 'en' ? 'Single-entry board, no adjacent pairing to simulate.' : '本榜仅一条，无可对位推演。');
+  if (prev) segs.push(build(prev.r, true));
+  if (next) segs.push(build(next.r, false));
+  if (!segs.length) segs.push(en ? 'Single-entry board, no adjacent pairing to simulate.' : '本榜仅一条，无可对位推演。');
   return segs.join(' ');
 }
 
-function boardScore(b, r){
+function boardScore(b, r){function boardScore(b, r){
   const s = r.score;
   if (b.key === 'army'){
     const has = !!(kwRx(b) && kwRx(b).test((r.name||'') + (r.ability||'') + (r.note||'') + ((r.powers||[]).join(''))));

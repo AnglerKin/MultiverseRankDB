@@ -8,7 +8,7 @@ const count = document.getElementById('count');
 const modal = document.getElementById('modal');
 const modalBody = document.getElementById('modalBody');
 const toast = document.getElementById('toast');
-const VERSION = 'v1.8.19';
+const VERSION = 'v1.8.20';
 const homeBtn = document.getElementById('homeBtn');
 const backTop = document.getElementById('backTop');
 
@@ -425,7 +425,7 @@ function fmtPower(r){const sc=r.score||r;return sc.uncapped?'∞':'×'+Number(sc
 function fmtAxis(v){return v==null?'–':Number(v).toFixed(1);}
 let HIDDEN = loadHidden();
 function isHidden(name){ return HIDDEN.includes(name); }
-function bust(src){return src?src+(src.includes('?')?'&':'?')+'v=20261229w':src;}
+function bust(src){return src?src+(src.includes('?')?'&':'?')+'v=20261229x':src;}
 function avatarHtml(r, cls){
   const src=bust(r.av||'');
   const eager=/cmp-av|modal-av/.test(cls);
@@ -1577,10 +1577,16 @@ const AXIS_LABEL = {
   en: {pow:'Power', spe:'Speed', dur:'Durability', enr:'Energy', int:'Skill', real:'Reality'}
 };
 
+function kwRx(b){
+  if (!b.kw) return null;
+  if (!b._rx) b._rx = new RegExp(b.kw.source, b.kw.flags.replace('g', ''));
+  return b._rx;
+}
+
 function boardScore(b, r){
   const s = r.score;
   if (b.key === 'army'){
-    const has = b.kw.test((r.name||'') + (r.ability||'') + (r.note||'') + ((r.powers||[]).join('')));
+    const has = !!(kwRx(b) && kwRx(b).test((r.name||'') + (r.ability||'') + (r.note||'') + ((r.powers||[]).join(''))));
     return { v: s.int * (has ? 1.2 : 0.5), army: has };
   }
   if (b.key === 'speed') return { v: s.spe };
@@ -1600,7 +1606,7 @@ function boardCapability(b, r){
   const ax = b.axis, v = r.score[ax];
   const head = L[ax] + ' ' + Number(v).toFixed(1) + (lang === 'en' ? ' (#' + axisRankAll(ax, r) + ' overall)' : '（全表第 ' + axisRankAll(ax, r) + '）');
   const txt = [].concat(r.powers || [], [r.ability || '', r.version || '', r.note || '']).join(' | ');
-  const hits = (txt.match(b.kw) || []).filter((x, i, a)=>a.indexOf(x) === i).slice(0, 4);
+  const hits = (txt.match(kwRx(b) || /$^/) || []).filter((x, i, a)=>a.indexOf(x) === i).slice(0, 4);
   const second = b.second ? (L[b.second] + ' ' + Number(r.score[b.second]).toFixed(1)) : '';
   const tail = hits.length
     ? (lang === 'en' ? '；keywords: ' + hits.join(' / ') : '；对应设定：' + hits.join(' / '))
@@ -1696,7 +1702,8 @@ function boardReason(b, r, list, idx){
 function boardHit(b, r){
   if (!b.kw) return false;
   const txt = [r.name||'', r.ability||'', r.version||'', r.note||'', (r.powers||[]).join(' '), (r.moves||[]).join(' ')].join(' ');
-  return b.kw.test(txt);
+  const rx = kwRx(b);
+  return !!(rx && rx.test(txt));
 }
 
 function boardTop(key, n){

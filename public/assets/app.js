@@ -8,7 +8,7 @@ const count = document.getElementById('count');
 const modal = document.getElementById('modal');
 const modalBody = document.getElementById('modalBody');
 const toast = document.getElementById('toast');
-const VERSION = 'v1.8.14';
+const VERSION = 'v1.8.15';
 const homeBtn = document.getElementById('homeBtn');
 const backTop = document.getElementById('backTop');
 
@@ -425,7 +425,7 @@ function fmtPower(r){const sc=r.score||r;return sc.uncapped?'∞':'×'+Number(sc
 function fmtAxis(v){return v==null?'–':Number(v).toFixed(1);}
 let HIDDEN = loadHidden();
 function isHidden(name){ return HIDDEN.includes(name); }
-function bust(src){return src?src+(src.includes('?')?'&':'?')+'v=20261229r':src;}
+function bust(src){return src?src+(src.includes('?')?'&':'?')+'v=20261229s':src;}
 function avatarHtml(r, cls){
   const src=bust(r.av||'');
   const eager=/cmp-av|modal-av/.test(cls);
@@ -1540,4 +1540,51 @@ sysFilter.addEventListener('change',render);
 countryFilter.addEventListener('change',()=>{buildSystemOptions('');render();});
 applyLang();
 
+// ===== 专项榜（辅助/控制/爆发/速度/耐久/智谋/军势）=====
+const BOARDS = [
+  {key:'support', zh:'辅助能力榜', en:'Support', calc:r=>r.score.int*0.6+r.score.enr*0.4,
+   desc:{zh:'治疗、增益与续航的综合权重（int 0.6 + enr 0.4）', en:'Healing, buffs and sustain weight (int .6 + enr .4)'}},
+  {key:'control', zh:'控场与规则榜', en:'Control & Rules', calc:r=>r.score.real*0.7+r.score.int*0.3,
+   desc:{zh:'规则/现实改写与场域控制权重（real 0.7 + int 0.3）', en:'Rule and reality-warping control weight (real .7 + int .3)'}},
+  {key:'burst', zh:'爆发输出榜', en:'Burst', calc:r=>r.score.enr*0.6+r.score.pow*0.4,
+   desc:{zh:'瞬时破坏力权重（enr 0.6 + pow 0.4）', en:'Instant destructive output (enr .6 + pow .4)'}},
+  {key:'speed', zh:'速度榜', en:'Speed', calc:r=>r.score.spe,
+   desc:{zh:'机动与反应速度（spe）', en:'Mobility and reaction (spe)'}},
+  {key:'tank', zh:'防御耐久榜', en:'Durability', calc:r=>r.score.dur,
+   desc:{zh:'抗打击、护甲与再生（dur）', en:'Damage soak, armor and regen (dur)'}},
+  {key:'tactics', zh:'智谋榜', en:'Tactics', calc:r=>r.score.int,
+   desc:{zh:'战术、科技与谋略（int）', en:'Tactics, tech and strategy (int)'}},
+  {key:'army', zh:'军势统率榜', en:'Command',
+   calc:r=>(/军团|军队|帝国|王国|势力|种族|统治|仆从|大军|部下/.test((r.name||'')+(r.ability||'')+(r.note||'')) ? r.score.int*1.2 : r.score.int*0.5),
+   desc:{zh:'带军团/种族/势力者 int×1.2，无军势者 int×0.5', en:'Command weight: int x1.2 with army keywords, x0.5 without'}}
+];
 
+function boardRows(key){
+  const b = BOARDS.find(x=>x.key===key);
+  return RANK_DATA.filter(r=>r && r.score && !isHidden(r.name))
+    .map(r=>({r, v:b.calc(r)}))
+    .sort((a,z)=>z.v-a.v).slice(0,12);
+}
+
+function openBoards(key){
+  const active = key || 'support';
+  const b = BOARDS.find(x=>x.key===active);
+  const tabs = BOARDS.map(x=>'<button class="board-tab'+(x.key===active?' on':'')+'" data-board="'+x.key+'" type="button">'+(lang==='en'?x.en:x.zh)+'</button>').join('');
+  const rows = boardRows(active).map((x,i)=>{
+    const r = x.r;
+    return '<tr><td class="bd-rank">'+(i+1)+'</td>'+
+      '<td class="bd-name"><img class="bd-av" src="'+esc(bust(r.av))+'" alt=""><span>'+esc(dispName(r))+'</span></td>'+
+      '<td class="bd-tier">'+r.tier+' #'+r.rank+'</td>'+
+      '<td class="bd-v">'+x.v.toFixed(1)+'</td>'+
+      '<td class="bd-ax">'+[r.score.pow,r.score.spe,r.score.dur,r.score.enr,r.score.int,r.score.real].map(fmtAxis).join(' / ')+'</td></tr>';
+  }).join('');
+  modalBody.innerHTML = '<h2 class="modal-h">'+(lang==='en'?'Specialty Boards':'专项榜')+'</h2>'+
+    '<div class="board-tabs">'+tabs+'</div>'+
+    '<p class="board-desc">'+(lang==='en'?b.desc.en:b.desc.zh)+'</p>'+
+    '<table class="board-table"><thead><tr><th>#</th><th>'+(lang==='en'?'Character':'角色')+'</th><th>'+(lang==='en'?'Tier':'梯队')+'</th><th>'+(lang==='en'?'Score':'分值')+'</th><th>'+(lang==='en'?'pow/spe/dur/enr/int/real':'六维 力/速/耐/能/技/规')+'</th></tr></thead><tbody>'+rows+'</tbody></table>';
+  modal.classList.remove('hidden');
+  modalBody.querySelectorAll('.board-tab').forEach(el=>el.addEventListener('click',()=>openBoards(el.dataset.board)));
+}
+
+const boardBtn = document.getElementById('boardBtn');
+if (boardBtn) boardBtn.addEventListener('click',()=>openBoards('support'));

@@ -8,7 +8,7 @@ const count = document.getElementById('count');
 const modal = document.getElementById('modal');
 const modalBody = document.getElementById('modalBody');
 const toast = document.getElementById('toast');
-const VERSION = 'v1.9.1';
+const VERSION = 'v1.9.2';
 const homeBtn = document.getElementById('homeBtn');
 const backTop = document.getElementById('backTop');
 
@@ -425,7 +425,7 @@ function fmtPower(r){const sc=r.score||r;return sc.uncapped?'∞':'×'+Number(sc
 function fmtAxis(v){return v==null?'–':Number(v).toFixed(1);}
 let HIDDEN = loadHidden();
 function isHidden(name){ return HIDDEN.includes(name); }
-function bust(src){return src?src+(src.includes('?')?'&':'?')+'v=20261229zf':src;}
+function bust(src){return src?src+(src.includes('?')?'&':'?')+'v=20261229zg':src;}
 function avatarHtml(r, cls){
   const src=bust(r.av||'');
   const eager=/cmp-av|modal-av/.test(cls);
@@ -1872,12 +1872,17 @@ function boardAIRequest(b, list, done){
     if (!j || !Array.isArray(j.items) || !j.items.length) throw 0;
     return j;
   });
-  Promise.all(chunks.map(ask))
-    .then(list2=>{
+  Promise.allSettled(chunks.map(ask))
+    .then(rs=>{
       const merged = [];
       let model = '';
-      list2.forEach(j=>{ merged.push.apply(merged, j.items); if (!model && j.model) model = j.model; });
-      boardAISet(b, list, { items: merged, model: model || 'Groq' });
+      rs.forEach(r=>{
+        if (r.status !== 'fulfilled' || !r.value) return;
+        merged.push.apply(merged, r.value.items);
+        if (!model && r.value.model) model = r.value.model;
+      });
+      if (!merged.length) { done(false); return; }
+      boardAISet(b, list, { items: merged, model: model || 'Groq', partial: merged.length < list.length });
       done(true);
     })
     .catch(()=>done(false))

@@ -51,8 +51,8 @@ function buildPrompt(data){
     ? 'You are a ranking reviewer for a cross-universe power-tier site. Reason only from the supplied six-axis scores, stated abilities and the board criterion. Never invent canon feats, issue numbers or dates, never mention being an AI, and avoid fixed template phrasing such as "two-step loop" or "cannot reach that layer". Interpret, do not merely translate the formula.'
     : '你是跨体系战力排行站的榜单评审。只依据本次给出的六维分值、定位、核心手段与榜单判据写"可复核的上榜理由"，不编造原著战绩、期号、年份，不提自己是 AI，不用"两步闭环""够不到那一层""本角色占优"这类模板句，也不能只把算式翻译一遍。';
   const want = en
-    ? 'For EVERY item output: 1) capability — one sentence on why it qualifies for THIS board, citing the leading axis value and one concrete ability (<=35 words). 2) reason — 3-5 sentences: say what the score arithmetic means, then compare with the item directly above and below inside this board criterion: what each can actually do, where the lower one breaks down, how that becomes the gap; conditional reasoning ("if X opens with ..., Y can/cannot ...") is welcome. 3) sim — a concrete 25-60 word combat vignette that shows the rank difference in action.'
-    : '对每一条都要输出：1) capability（专项能力）——一句话说明它凭什么进这个榜，要点出主导维数值和一个具体手段（不超过 40 字）。2) reason（上榜理由）——3–5 句：先把算式用文字讲清楚，再做推演式对比，分别说明它与上一名、下一名在这个榜单判据下各自能做什么、分数较低那一边的链条断在哪一步、这个断点怎样变成分值差；可以用"若…则…"的条件推演。禁止套话，禁止只翻译算式。3) sim（推演举例）——一段 25–60 字的具体交锋画面，让名次差在动作里显形。';
+    ? 'For EVERY item output: 1) capability — one sentence on why it qualifies for THIS board, citing the leading axis value and one concrete ability (<=35 words). 2) reason — 3-4 sentences: say what the score arithmetic means, then compare with the item directly above and below inside this board criterion: what each can actually do, where the lower one breaks down, how that becomes the gap; conditional reasoning ("if X opens with ..., Y can/cannot ...") is welcome. 3) sim — a concrete 25-60 word combat vignette that shows the rank difference in action.'
+    : '对每一条都要输出：1) capability（专项能力）——一句话说明它凭什么进这个榜，要点出主导维数值和一个具体手段（不超过 40 字）。2) reason（上榜理由）——3–4 句，总长控制在 160 字内：先把算式用文字讲清楚，再做推演式对比，分别说明它与上一名、下一名在这个榜单判据下各自能做什么、分数较低那一边的链条断在哪一步、这个断点怎样变成分值差；可以用"若…则…"的条件推演。禁止套话，禁止只翻译算式。3) sim（推演举例）——一段 25–60 字的具体交锋画面，让名次差在动作里显形。';
   const schema = en
     ? 'Output STRICT JSON only: {"items":[{"name":"...","capability":"...","reason":"...","sim":"..."}]}. Same count and order as input; copy each name exactly.'
     : '只输出严格 JSON：{"items":[{"name":"...","capability":"...","reason":"...","sim":"..."}]}，条数与顺序与输入一致，name 原样复制。';
@@ -67,7 +67,7 @@ function buildPrompt(data){
   return { sys, user };
 }
 
-async function callGroq(prompt, key, model){
+async function postGroq(prompt, key, model, jsonMode){
   const useReasoning = model.startsWith('openai/gpt-oss');
   const g = await fetch(GROQ_URL, {
     method: 'POST',
@@ -75,10 +75,10 @@ async function callGroq(prompt, key, model){
     body: JSON.stringify({
       model,
       messages: [{ role: 'system', content: prompt.sys }, { role: 'user', content: prompt.user }],
-      temperature: 0.8,
-      max_tokens: 2200,
-      response_format: { type: 'json_object' },
-      ...(useReasoning ? { reasoning_effort: 'medium', reasoning_format: 'hidden' } : {})
+      temperature: 0.75,
+      max_tokens: 2000,
+      ...(jsonMode ? { response_format: { type: 'json_object' } } : {}),
+      ...(useReasoning ? { reasoning_effort: 'low', reasoning_format: 'hidden' } : {})
     }),
     signal: AbortSignal.timeout(TIMEOUT_MS)
   });
@@ -87,6 +87,16 @@ async function callGroq(prompt, key, model){
   const text = (((j.choices && j.choices[0]) || {}).message || {}).content || '';
   if (!String(text).trim()) throw { status: 502, detail: 'empty_completion' };
   return { text: String(text).trim(), quota: readQuota(g.headers, model), model };
+}
+
+async function callGroq(prompt, key, model){
+  try {
+    return await postGroq(prompt, key, model, true);
+  } catch (e) {
+    const d = String((e && e.detail) || '');
+    if (!/validate JSON|json_validate_failed|failed_generation/i.test(d)) throw e;
+    return await postGroq(prompt, key, model, false);
+  }
 }
 
 function parseItems(text){

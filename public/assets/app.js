@@ -8,7 +8,7 @@ const count = document.getElementById('count');
 const modal = document.getElementById('modal');
 const modalBody = document.getElementById('modalBody');
 const toast = document.getElementById('toast');
-const VERSION = 'v1.9.2';
+const VERSION = 'v1.9.3';
 const homeBtn = document.getElementById('homeBtn');
 const backTop = document.getElementById('backTop');
 
@@ -425,7 +425,7 @@ function fmtPower(r){const sc=r.score||r;return sc.uncapped?'∞':'×'+Number(sc
 function fmtAxis(v){return v==null?'–':Number(v).toFixed(1);}
 let HIDDEN = loadHidden();
 function isHidden(name){ return HIDDEN.includes(name); }
-function bust(src){return src?src+(src.includes('?')?'&':'?')+'v=20261229zg':src;}
+function bust(src){return src?src+(src.includes('?')?'&':'?')+'v=20261229zh':src;}
 function avatarHtml(r, cls){
   const src=bust(r.av||'');
   const eager=/cmp-av|modal-av/.test(cls);
@@ -1857,36 +1857,48 @@ function boardAIRequest(b, list, done){
   const key = b.key + '|' + lang;
   if (BOARD_AI_BUSY[key]) return;
   BOARD_AI_BUSY[key] = true;
-  const size = 4;
-  const chunks = [];
-  for (let i = 0; i < list.length; i += size) chunks.push(list.slice(i, i + size).map((x, j)=>({ x: x, at: i + j })));
-  const ask = (group)=>fetch('/api/board', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify((function(){
-      const payload = boardPayload(b, list);
-      payload.items = payload.items.filter(o => group.some(g => String(dispName(g.x.r)).trim() === o.name));
-      return payload;
-    })())
-  }).then(r=>r.ok ? r.json() : Promise.reject(r.status)).then(j=>{
-    if (!j || !Array.isArray(j.items) || !j.items.length) throw 0;
-    return j;
-  });
-  Promise.allSettled(chunks.map(ask))
-    .then(rs=>{
-      const merged = [];
-      let model = '';
-      rs.forEach(r=>{
-        if (r.status !== 'fulfilled' || !r.value) return;
-        merged.push.apply(merged, r.value.items);
-        if (!model && r.value.model) model = r.value.model;
+  const size = 3;
+  const groups = [];
+  for (let i = 0; i < list.length; i += size) groups.push(list.slice(i, i + size));
+  const base = boardPayload(b, list);
+  const ask = (group)=>{
+    const names = group.map(g => String(dispName(g.r)).trim());
+    const payload = Object.assign({}, base, { items: base.items.filter(o => names.indexOf(o.name) >= 0) });
+    return fetch('/api/board', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    }).then(r=>r.ok ? r.json() : Promise.reject(r.status))
+      .then(j=>{
+        if (!j || !Array.isArray(j.items) || !j.items.length) throw 0;
+        return j;
       });
-      if (!merged.length) { done(false); return; }
-      boardAISet(b, list, { items: merged, model: model || 'Groq', partial: merged.length < list.length });
-      done(true);
-    })
-    .catch(()=>done(false))
-    .then(()=>{ BOARD_AI_BUSY[key] = false; });
+  };
+  const pause = (ms)=>new Promise(r=>setTimeout(r, ms));
+  const merged = [];
+  let model = '';
+  const step = (i)=>{
+    if (i >= groups.length) {
+      if (merged.length) {
+        boardAISet(b, list, { items: merged, model: model || 'Groq', partial: merged.length < list.length });
+        done(true);
+      } else {
+        done(false);
+      }
+      BOARD_AI_BUSY[key] = false;
+      return;
+    }
+    ask(groups[i])
+      .catch(()=>pause(1600).then(()=>ask(groups[i])))
+      .then(j=>{
+        merged.push.apply(merged, j.items);
+        if (!model && j.model) model = j.model;
+        return pause(400);
+      })
+      .catch(()=>null)
+      .then(()=>step(i + 1));
+  };
+  step(0);
 }
 
 function boardItemHTML(b, list, aiMap, i){
